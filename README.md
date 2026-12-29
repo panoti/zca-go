@@ -131,52 +131,18 @@ info, err := client.GetGroupInfo(ctx, groupID)
 
 ## Example
 
-A bot that answers "ping" with "pong", using a session saved by [`examples/login`](examples/login/main.go):
+Answer "ping" with "pong":
 
 ```go
-package main
-
-import (
-	"context"
-	"encoding/json"
-	"log"
-	"os"
-
-	zca "github.com/panoti/zca-go"
-	"github.com/panoti/zca-go/model"
-)
-
-func main() {
-	ctx := context.Background()
-	data, err := os.ReadFile("session.json")
-	if err != nil {
-		log.Fatal(err)
+client.Listen(ctx, func(event zca.Event) {
+	if m, ok := event.(*model.Message); ok && !m.IsSelf && m.Data.Content.Text == "ping" {
+		client.SendMessage(ctx, model.MessageContent{Msg: "pong"}, m.ThreadID, m.Type)
 	}
-	var credentials zca.Credentials
-	if err := json.Unmarshal(data, &credentials); err != nil {
-		log.Fatal(err)
-	}
-	client, err := zca.Login(ctx, credentials, zca.Options{})
-	if err != nil {
-		log.Fatal(err)
-	}
-	log.Fatal(client.Listen(ctx, func(event zca.Event) {
-		m, ok := event.(*model.Message)
-		if !ok || m.IsSelf || m.Data.Content.Text != "ping" {
-			return
-		}
-		reply := model.MessageContent{Msg: "pong", Quote: model.NewQuote(m)}
-		if _, err := client.SendMessage(ctx, reply, m.ThreadID, m.Type); err != nil {
-			log.Print(err)
-		}
-	}))
-}
+})
 ```
 
-| More | |
-|---|---|
-| [`examples/login`](examples/login/main.go) | QR login, saves the session: `go run ./examples/login` |
-| [`examples/listen`](examples/listen/main.go) | Prints what arrives: `go run ./examples/listen` |
+Complete programs: [`examples/login`](examples/login/main.go) saves a session, [`examples/listen`](examples/listen/main.go) prints
+what arrives.
 
 ## Thanks
 
