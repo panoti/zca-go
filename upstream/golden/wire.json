@@ -1,0 +1,98 @@
+{
+  "secret": "MDEyMzQ1Njc4OWFiY2RlZg==",
+  "text": "{\"a\":\"xin chào 😀\",\"b\":1}",
+  "signatures": [
+    {
+      "type": "getlogininfo",
+      "params": {
+        "imei": "made-up-imei",
+        "type": 30,
+        "client_version": 695
+      },
+      "signature": "50dfb3107f28a9f77969287f09d22c6e"
+    },
+    {
+      "type": "getserverinfo",
+      "params": {
+        "sp_mtn": -1,
+        "bkt": -1,
+        "imei": "x",
+        "computer_name": "Web",
+        "_a": "1",
+        "Z": "2"
+      },
+      "signature": "28cda48d9daedb63d476c476c76706f3"
+    }
+  ],
+  "loginKeys": [
+    {
+      "type": 30,
+      "imei": "made-up-imei",
+      "firstLaunchTime": 1750000000000,
+      "zcid": "42F4DE21D8FD340F0F65E2FFBCBB77E2CF1B4FE7163E74AE51A2EF758C57057B",
+      "zcid_ext": "6b851eb8",
+      "enc_ver": "v2",
+      "key": "414697BC4FD2DF3006EFB57C5F21E4E6",
+      "sealed": "pJuWk8C6lOeHTVTiAk0HW+CiHDrNr3REn+p0wJ0XAh8="
+    },
+    {
+      "type": 31,
+      "imei": "12345678-1234-1234-1234-123456789012-0123456789abcdef0123456789abcdef",
+      "firstLaunchTime": 1750000000001,
+      "zcid": "A4584A9C7A3828FEFE7E763E4609952C126CE3A4ADCB124BD49E39BB24411F39A3983225F6DE56C06660E24BFF2E4FDB39A95ED483CA51071447EF91A65FEAEA7278EBFF4FC546D18288B48C7CD3C68BACA15A92FF4284398D4C9208FDBB0F43",
+      "zcid_ext": "6b851eb8",
+      "enc_ver": "v2",
+      "key": "414697BCA549732FF7733FBD82CD942F",
+      "sealed": "8XdxrClw6s9AK1t8dfF5vPQ+9R8eoBgtniGwKvFg+cM="
+    }
+  ],
+  "sealed": "euauwHe+mI2yhltcV7/3vjXvAJNXC9Ttgz2GIm6VhPE=",
+  "events": [
+    {
+      "encrypt": 0,
+      "data": "{\"id\":999000000000000001,\"text\":\"xin chào 😀\"}",
+      "opened": {
+        "id": 999000000000000000,
+        "text": "xin chào 😀"
+      }
+    },
+    {
+      "encrypt": 1,
+      "data": "eJyrVspMUbKytLQ0QAGGOkolqRUlSlZKFZl5CskZhxfkK3yYP6NBqRYAQAcPRg==",
+      "opened": {
+        "id": "999000000000000001",
+        "text": "xin chào 😀"
+      }
+    },
+    {
+      "encrypt": 2,
+      "data": "AQEBAQEBAQEBAQEBAQEBAQICAgICAgICAgICAgICAgJGhJ5bXhs9O76%2BnmNzGC%2B1NrzWuKlpnbzHlkuUifsdICVvOTERzTbQnZNT23p2Bxqp8Q%2BO5255Xkh9wCzJpg%3D%3D",
+      "opened": {
+        "id": "999000000000000001",
+        "text": "xin chào 😀"
+      }
+    },
+    {
+      "encrypt": 3,
+      "data": "AQEBAQEBAQEBAQEBAQEBAQICAgICAgICAgICAgICAgJFOlxptm1VsDU6GmcDKZm%2FTKlPnbwT%2B8f%2BLUb7OJa4DeM8LMcODR%2B6K%2FwzLOqoZPE7X0ZR%2BtEjKfOcb8ahh9qQFQ%3D%3D",
+      "opened": {
+        "id": "999000000000000001",
+        "text": "xin chào 😀"
+      }
+    }
+  ],
+  "messageTypes": {
+    "webchat": 1,
+    "chat.voice": 31,
+    "chat.photo": 32,
+    "chat.sticker": 36,
+    "chat.doodle": 37,
+    "chat.recommended": 38,
+    "chat.link": 38,
+    "chat.video.msg": 44,
+    "share.file": 46,
+    "chat.gif": 49,
+    "chat.location.new": 43,
+    "something.new": 1
+  }
+}

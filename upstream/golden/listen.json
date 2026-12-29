@@ -1,0 +1,2788 @@
+{
+  "uid": "999000000000000001",
+  "key": "MDEyMzQ1Njc4OWFiY2RlZg==",
+  "frames": [
+    {
+      "title": "text from a person",
+      "cmd": 501,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "own text from the phone",
+      "cmd": 501,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "0",
+              "idTo": "999000000000000002",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000001",
+                "idTo": "999000000000000002",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "two messages, the other command",
+      "cmd": 551,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            },
+            {
+              "actionId": "1",
+              "msgId": "9990000000102",
+              "cliMsgId": "1749999990001",
+              "msgType": "chat.photo",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": {
+                "title": "",
+                "description": "",
+                "href": "https://photo.zalo.test/a.jpg",
+                "thumb": "https://photo.zalo.test/a_t.jpg",
+                "childnumber": 0,
+                "action": "",
+                "params": "{\"width\":1}",
+                "type": ""
+              },
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        },
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000102",
+                "cliMsgId": "1749999990001",
+                "msgType": "chat.photo",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": {
+                  "title": "",
+                  "description": "",
+                  "href": "https://photo.zalo.test/a.jpg",
+                  "thumb": "https://photo.zalo.test/a_t.jpg",
+                  "childnumber": 0,
+                  "action": "",
+                  "params": "{\"width\":1}",
+                  "type": ""
+                },
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "reply with ids as numbers",
+      "cmd": 501,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0",
+              "quote": {
+                "ownerId": 999000000000000000,
+                "cliMsgId": 1749999990001,
+                "globalMsgId": 9990000000101,
+                "cliMsgType": 1,
+                "ts": 1749999990000,
+                "msg": "really?",
+                "attach": "",
+                "fromD": "An",
+                "ttl": 0
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0",
+                "quote": {
+                  "ownerId": "999000000000000000",
+                  "cliMsgId": 1749999990001,
+                  "globalMsgId": 9990000000101,
+                  "cliMsgType": 1,
+                  "ts": 1749999990000,
+                  "msg": "really?",
+                  "attach": "",
+                  "fromD": "An",
+                  "ttl": 0
+                }
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "reply with ids as text",
+      "cmd": 501,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0",
+              "quote": {
+                "ownerId": "999000000000000001",
+                "cliMsgId": "1749999990001",
+                "globalMsgId": "9990000000101",
+                "cliMsgType": 1,
+                "ts": "1749999990000",
+                "msg": "really?",
+                "attach": "",
+                "fromD": "An",
+                "ttl": 0
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0",
+                "quote": {
+                  "ownerId": "999000000000000001",
+                  "cliMsgId": "1749999990001",
+                  "globalMsgId": "9990000000101",
+                  "cliMsgType": 1,
+                  "ts": "1749999990000",
+                  "msg": "really?",
+                  "attach": "",
+                  "fromD": "An",
+                  "ttl": 0
+                }
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "text in a group with a mention",
+      "cmd": 521,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "groupMsgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "999000000000000100",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0",
+              "mentions": [
+                {
+                  "uid": "999000000000000001",
+                  "pos": 3,
+                  "len": 3,
+                  "type": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 1,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000100",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0",
+                "mentions": [
+                  {
+                    "uid": "999000000000000001",
+                    "pos": 3,
+                    "len": 3,
+                    "type": 0
+                  }
+                ]
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "own text in a group",
+      "cmd": 521,
+      "subCmd": 0,
+      "encrypt": 1,
+      "data": {
+        "data": {
+          "groupMsgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "0",
+              "idTo": "999000000000000100",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "message",
+          "args": [
+            {
+              "type": 1,
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "webchat",
+                "uidFrom": "999000000000000001",
+                "idTo": "999000000000000100",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": "xin chào 😀",
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "recall by a person",
+      "cmd": 501,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "chat.undo",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": {
+                "globalMsgId": 9990000000101,
+                "cliMsgId": 1749999990001,
+                "deleteMsg": 1,
+                "srcId": 0,
+                "destId": 0
+              },
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "undo",
+          "args": [
+            {
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "chat.undo",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": {
+                  "globalMsgId": 9990000000101,
+                  "cliMsgId": 1749999990001,
+                  "deleteMsg": 1,
+                  "srcId": 0,
+                  "destId": 0
+                },
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false,
+              "isGroup": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "own recall in a group",
+      "cmd": 521,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "groupMsgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "chat.undo",
+              "uidFrom": "0",
+              "idTo": "999000000000000100",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": {
+                "globalMsgId": 9990000000101,
+                "cliMsgId": 1749999990001,
+                "deleteMsg": 1,
+                "srcId": 0,
+                "destId": 0
+              },
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "undo",
+          "args": [
+            {
+              "data": {
+                "actionId": "1",
+                "msgId": "9990000000101",
+                "cliMsgId": "1749999990001",
+                "msgType": "chat.undo",
+                "uidFrom": "999000000000000001",
+                "idTo": "999000000000000100",
+                "dName": "An",
+                "ts": "1749999990000",
+                "status": 1,
+                "content": {
+                  "globalMsgId": 9990000000101,
+                  "cliMsgId": 1749999990001,
+                  "deleteMsg": 1,
+                  "srcId": 0,
+                  "destId": 0
+                },
+                "notify": "1",
+                "ttl": 0,
+                "userId": "0",
+                "uin": "0",
+                "propertyExt": {
+                  "color": 0,
+                  "size": 0,
+                  "type": 0,
+                  "subType": 0,
+                  "ext": "{\"shouldParseLinkOrContact\":0}"
+                },
+                "paramsExt": {
+                  "countUnread": 1,
+                  "containType": 0,
+                  "platformType": 1
+                },
+                "cmd": 501,
+                "st": 3,
+                "at": 0,
+                "realMsgId": "0"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true,
+              "isGroup": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "reactions from a person and in a group",
+      "cmd": 612,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "reacts": [
+            {
+              "actionId": "2",
+              "msgId": "9990000000201",
+              "cliMsgId": "1749999990002",
+              "msgType": "chat.reaction",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "ts": "1749999990000",
+              "ttl": 0
+            }
+          ],
+          "reactGroups": [
+            {
+              "actionId": "2",
+              "msgId": "9990000000201",
+              "cliMsgId": "1749999990002",
+              "msgType": "chat.reaction",
+              "uidFrom": "0",
+              "idTo": "999000000000000100",
+              "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "ts": "1749999990000",
+              "ttl": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "reaction",
+          "args": [
+            {
+              "data": {
+                "actionId": "2",
+                "msgId": "9990000000201",
+                "cliMsgId": "1749999990002",
+                "msgType": "chat.reaction",
+                "uidFrom": "999000000000000002",
+                "idTo": "999000000000000001",
+                "content": {
+                  "rMsg": [
+                    {
+                      "gMsgID": 9990000000101,
+                      "cMsgID": 1749999990001,
+                      "msgType": 1
+                    }
+                  ],
+                  "rIcon": "/-heart",
+                  "rType": 5,
+                  "source": 6
+                },
+                "ts": "1749999990000",
+                "ttl": 0
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false,
+              "isGroup": false
+            }
+          ]
+        },
+        {
+          "event": "reaction",
+          "args": [
+            {
+              "data": {
+                "actionId": "2",
+                "msgId": "9990000000201",
+                "cliMsgId": "1749999990002",
+                "msgType": "chat.reaction",
+                "uidFrom": "999000000000000001",
+                "idTo": "999000000000000100",
+                "content": {
+                  "rMsg": [
+                    {
+                      "gMsgID": 9990000000101,
+                      "cMsgID": 1749999990001,
+                      "msgType": 1
+                    }
+                  ],
+                  "rIcon": "/-heart",
+                  "rType": 5,
+                  "source": 6
+                },
+                "ts": "1749999990000",
+                "ttl": 0
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true,
+              "isGroup": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "older reactions of people",
+      "cmd": 610,
+      "subCmd": 1,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "reacts": [
+            {
+              "actionId": "2",
+              "msgId": "9990000000201",
+              "cliMsgId": "1749999990002",
+              "msgType": "chat.reaction",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "ts": "1749999990000",
+              "ttl": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "old_reactions",
+          "args": [
+            [
+              {
+                "data": {
+                  "actionId": "2",
+                  "msgId": "9990000000201",
+                  "cliMsgId": "1749999990002",
+                  "msgType": "chat.reaction",
+                  "uidFrom": "999000000000000002",
+                  "idTo": "999000000000000001",
+                  "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+                  "ts": "1749999990000",
+                  "ttl": 0
+                },
+                "threadId": "999000000000000002",
+                "isSelf": false,
+                "isGroup": false
+              }
+            ],
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "title": "older reactions in groups",
+      "cmd": 611,
+      "subCmd": 1,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "reactGroups": [
+            {
+              "actionId": "2",
+              "msgId": "9990000000201",
+              "cliMsgId": "1749999990002",
+              "msgType": "chat.reaction",
+              "uidFrom": "999000000000000002",
+              "idTo": "999000000000000100",
+              "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "ts": "1749999990000",
+              "ttl": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "old_reactions",
+          "args": [
+            [
+              {
+                "data": {
+                  "actionId": "2",
+                  "msgId": "9990000000201",
+                  "cliMsgId": "1749999990002",
+                  "msgType": "chat.reaction",
+                  "uidFrom": "999000000000000002",
+                  "idTo": "999000000000000100",
+                  "content": "{\"rMsg\":[{\"gMsgID\":9990000000101,\"cMsgID\":1749999990001,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+                  "ts": "1749999990000",
+                  "ttl": 0
+                },
+                "threadId": "999000000000000100",
+                "isSelf": false,
+                "isGroup": true
+              }
+            ],
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "title": "older messages of people",
+      "cmd": 510,
+      "subCmd": 1,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "msgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "0",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            },
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "0",
+              "idTo": "999000000000000002",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "old_messages",
+          "args": [
+            [
+              {
+                "type": 0,
+                "data": {
+                  "actionId": "1",
+                  "msgId": "9990000000101",
+                  "cliMsgId": "1749999990001",
+                  "msgType": "webchat",
+                  "uidFrom": "999000000000000002",
+                  "idTo": "999000000000000001",
+                  "dName": "An",
+                  "ts": "1749999990000",
+                  "status": 1,
+                  "content": "xin chào 😀",
+                  "notify": "1",
+                  "ttl": 0,
+                  "userId": "0",
+                  "uin": "0",
+                  "propertyExt": {
+                    "color": 0,
+                    "size": 0,
+                    "type": 0,
+                    "subType": 0,
+                    "ext": "{\"shouldParseLinkOrContact\":0}"
+                  },
+                  "paramsExt": {
+                    "countUnread": 1,
+                    "containType": 0,
+                    "platformType": 1
+                  },
+                  "cmd": 501,
+                  "st": 3,
+                  "at": 0,
+                  "realMsgId": "0"
+                },
+                "threadId": "999000000000000002",
+                "isSelf": false
+              },
+              {
+                "type": 0,
+                "data": {
+                  "actionId": "1",
+                  "msgId": "9990000000101",
+                  "cliMsgId": "1749999990001",
+                  "msgType": "webchat",
+                  "uidFrom": "999000000000000001",
+                  "idTo": "999000000000000002",
+                  "dName": "An",
+                  "ts": "1749999990000",
+                  "status": 1,
+                  "content": "xin chào 😀",
+                  "notify": "1",
+                  "ttl": 0,
+                  "userId": "0",
+                  "uin": "0",
+                  "propertyExt": {
+                    "color": 0,
+                    "size": 0,
+                    "type": 0,
+                    "subType": 0,
+                    "ext": "{\"shouldParseLinkOrContact\":0}"
+                  },
+                  "paramsExt": {
+                    "countUnread": 1,
+                    "containType": 0,
+                    "platformType": 1
+                  },
+                  "cmd": 501,
+                  "st": 3,
+                  "at": 0,
+                  "realMsgId": "0"
+                },
+                "threadId": "999000000000000002",
+                "isSelf": true
+              }
+            ],
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "older messages in groups",
+      "cmd": 511,
+      "subCmd": 1,
+      "encrypt": 3,
+      "data": {
+        "data": {
+          "groupMsgs": [
+            {
+              "actionId": "1",
+              "msgId": "9990000000101",
+              "cliMsgId": "1749999990001",
+              "msgType": "webchat",
+              "uidFrom": "999000000000000002",
+              "idTo": "999000000000000100",
+              "dName": "An",
+              "ts": "1749999990000",
+              "status": 1,
+              "content": "xin chào 😀",
+              "notify": "1",
+              "ttl": 0,
+              "userId": "0",
+              "uin": "0",
+              "propertyExt": {
+                "color": 0,
+                "size": 0,
+                "type": 0,
+                "subType": 0,
+                "ext": "{\"shouldParseLinkOrContact\":0}"
+              },
+              "paramsExt": {
+                "countUnread": 1,
+                "containType": 0,
+                "platformType": 1
+              },
+              "cmd": 501,
+              "st": 3,
+              "at": 0,
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "old_messages",
+          "args": [
+            [
+              {
+                "type": 1,
+                "data": {
+                  "actionId": "1",
+                  "msgId": "9990000000101",
+                  "cliMsgId": "1749999990001",
+                  "msgType": "webchat",
+                  "uidFrom": "999000000000000002",
+                  "idTo": "999000000000000100",
+                  "dName": "An",
+                  "ts": "1749999990000",
+                  "status": 1,
+                  "content": "xin chào 😀",
+                  "notify": "1",
+                  "ttl": 0,
+                  "userId": "0",
+                  "uin": "0",
+                  "propertyExt": {
+                    "color": 0,
+                    "size": 0,
+                    "type": 0,
+                    "subType": 0,
+                    "ext": "{\"shouldParseLinkOrContact\":0}"
+                  },
+                  "paramsExt": {
+                    "countUnread": 1,
+                    "containType": 0,
+                    "platformType": 1
+                  },
+                  "cmd": 501,
+                  "st": 3,
+                  "at": 0,
+                  "realMsgId": "0"
+                },
+                "threadId": "999000000000000100",
+                "isSelf": false
+              }
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "title": "typing",
+      "cmd": 602,
+      "subCmd": 0,
+      "encrypt": 0,
+      "data": {
+        "data": {
+          "actions": [
+            {
+              "act_type": "typing",
+              "act": "typing",
+              "data": "\"uid\":\"999000000000000002\",\"ts\":\"1749999990000\",\"isPC\":0"
+            },
+            {
+              "act_type": "typing",
+              "act": "gtyping",
+              "data": "\"uid\":\"999000000000000002\",\"ts\":\"1749999990000\",\"isPC\":1,\"gid\":\"999000000000000100\""
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "typing",
+          "args": [
+            {
+              "type": 0,
+              "data": {
+                "uid": "999000000000000002",
+                "ts": "1749999990000",
+                "isPC": 0
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        },
+        {
+          "event": "typing",
+          "args": [
+            {
+              "type": 1,
+              "data": {
+                "uid": "999000000000000002",
+                "ts": "1749999990000",
+                "isPC": 1,
+                "gid": "999000000000000100"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "delivered and seen by a person",
+      "cmd": 502,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "delivereds": [
+            {
+              "msgId": "9990000000101",
+              "seen": 0,
+              "deliveredUids": [
+                "999000000000000002"
+              ],
+              "seenUids": [],
+              "realMsgId": "0",
+              "mSTs": 1749999990000
+            }
+          ],
+          "seens": [
+            {
+              "idTo": "999000000000000002",
+              "msgId": "9990000000101",
+              "realMsgId": "0"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "delivered_messages",
+          "args": [
+            [
+              {
+                "type": 0,
+                "data": {
+                  "msgId": "9990000000101",
+                  "seen": 0,
+                  "deliveredUids": [
+                    "999000000000000002"
+                  ],
+                  "seenUids": [],
+                  "realMsgId": "0",
+                  "mSTs": 1749999990000
+                },
+                "threadId": "999000000000000002",
+                "isSelf": false
+              }
+            ]
+          ]
+        },
+        {
+          "event": "seen_messages",
+          "args": [
+            [
+              {
+                "type": 0,
+                "data": {
+                  "idTo": "999000000000000002",
+                  "msgId": "9990000000101",
+                  "realMsgId": "0"
+                },
+                "threadId": "999000000000000002",
+                "isSelf": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "delivered and seen in a group",
+      "cmd": 522,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "delivereds": [
+            {
+              "groupId": "999000000000000100",
+              "msgId": "9990000000101",
+              "seen": 0,
+              "deliveredUids": [
+                "999000000000000002"
+              ],
+              "seenUids": [],
+              "realMsgId": "0",
+              "mSTs": 1749999990000
+            }
+          ],
+          "groupSeens": [
+            {
+              "msgId": "9990000000101",
+              "groupId": "999000000000000100",
+              "seenUids": [
+                "999000000000000001",
+                "999000000000000002"
+              ]
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "delivered_messages",
+          "args": [
+            [
+              {
+                "type": 1,
+                "data": {
+                  "groupId": "999000000000000100",
+                  "msgId": "9990000000101",
+                  "seen": 0,
+                  "deliveredUids": [
+                    "999000000000000002"
+                  ],
+                  "seenUids": [],
+                  "realMsgId": "0",
+                  "mSTs": 1749999990000
+                },
+                "threadId": "999000000000000100",
+                "isSelf": false
+              }
+            ]
+          ]
+        },
+        {
+          "event": "seen_messages",
+          "args": [
+            [
+              {
+                "type": 1,
+                "data": {
+                  "msgId": "9990000000101",
+                  "groupId": "999000000000000100",
+                  "seenUids": [
+                    "999000000000000001",
+                    "999000000000000002"
+                  ]
+                },
+                "threadId": "999000000000000100",
+                "isSelf": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "uploaded file is ready",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "file_done",
+                "fileId": 9990000000301,
+                "data": {
+                  "url": "https://file.zalo.test/a"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "upload_attachment",
+          "args": [
+            {
+              "fileUrl": "https://file.zalo.test/a",
+              "fileId": 9990000000301
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "someone joined",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "join",
+                "data": {
+                  "subType": 1,
+                  "groupId": "999000000000000100",
+                  "creatorId": "999000000000000002",
+                  "groupName": "Group",
+                  "sourceId": "999000000000000002",
+                  "updateMembers": [
+                    {
+                      "id": "999000000000000002",
+                      "dName": "An",
+                      "avatar": "",
+                      "type": 0,
+                      "avatar_25": ""
+                    }
+                  ],
+                  "groupSetting": null,
+                  "groupTopic": null,
+                  "info": {
+                    "group_link": ""
+                  },
+                  "extraData": null,
+                  "time": "1749999990000",
+                  "avt": null,
+                  "fullAvt": null,
+                  "isAdd": 1,
+                  "hideGroupInfo": 0,
+                  "version": "3",
+                  "groupType": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "join",
+              "act": "join",
+              "data": {
+                "subType": 1,
+                "groupId": "999000000000000100",
+                "creatorId": "999000000000000002",
+                "groupName": "Group",
+                "sourceId": "999000000000000002",
+                "updateMembers": [
+                  {
+                    "id": "999000000000000002",
+                    "dName": "An",
+                    "avatar": "",
+                    "type": 0,
+                    "avatar_25": ""
+                  }
+                ],
+                "groupSetting": null,
+                "groupTopic": null,
+                "info": {
+                  "group_link": ""
+                },
+                "extraData": null,
+                "time": "1749999990000",
+                "avt": null,
+                "fullAvt": null,
+                "isAdd": 1,
+                "hideGroupInfo": 0,
+                "version": "3",
+                "groupType": 1
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "someone joined, data as text",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "join",
+                "data": "{\"subType\": 1, \"groupId\": \"999000000000000100\", \"creatorId\": \"999000000000000002\", \"groupName\": \"Group\", \"sourceId\": \"999000000000000001\", \"updateMembers\": [{\"id\": \"999000000000000002\", \"dName\": \"An\", \"avatar\": \"\", \"type\": 0, \"avatar_25\": \"\"}], \"groupSetting\": null, \"groupTopic\": null, \"info\": {\"group_link\": \"\"}, \"extraData\": null, \"time\": \"1749999990000\", \"avt\": null, \"fullAvt\": null, \"isAdd\": 1, \"hideGroupInfo\": 0, \"version\": \"3\", \"groupType\": 1}"
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "join",
+              "act": "join",
+              "data": {
+                "subType": 1,
+                "groupId": "999000000000000100",
+                "creatorId": "999000000000000002",
+                "groupName": "Group",
+                "sourceId": "999000000000000001",
+                "updateMembers": [
+                  {
+                    "id": "999000000000000002",
+                    "dName": "An",
+                    "avatar": "",
+                    "type": 0,
+                    "avatar_25": ""
+                  }
+                ],
+                "groupSetting": null,
+                "groupTopic": null,
+                "info": {
+                  "group_link": ""
+                },
+                "extraData": null,
+                "time": "1749999990000",
+                "avt": null,
+                "fullAvt": null,
+                "isAdd": 1,
+                "hideGroupInfo": 0,
+                "version": "3",
+                "groupType": 1
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "rejected join is ignored",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "join_reject",
+                "data": {
+                  "subType": 1,
+                  "groupId": "999000000000000100",
+                  "creatorId": "999000000000000002",
+                  "groupName": "Group",
+                  "sourceId": "999000000000000002",
+                  "updateMembers": [
+                    {
+                      "id": "999000000000000002",
+                      "dName": "An",
+                      "avatar": "",
+                      "type": 0,
+                      "avatar_25": ""
+                    }
+                  ],
+                  "groupSetting": null,
+                  "groupTopic": null,
+                  "info": {
+                    "group_link": ""
+                  },
+                  "extraData": null,
+                  "time": "1749999990000",
+                  "avt": null,
+                  "fullAvt": null,
+                  "isAdd": 1,
+                  "hideGroupInfo": 0,
+                  "version": "3",
+                  "groupType": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": []
+    },
+    {
+      "title": "asks to join",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "join_request",
+                "data": {
+                  "uids": [
+                    "999000000000000002"
+                  ],
+                  "totalPending": 1,
+                  "groupId": "999000000000000100",
+                  "time": "1749999990000"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "join_request",
+              "act": "join_request",
+              "data": {
+                "uids": [
+                  "999000000000000002"
+                ],
+                "totalPending": 1,
+                "groupId": "999000000000000100",
+                "time": "1749999990000"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pinned in a group",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "new_pin_topic",
+                "data": {
+                  "oldBoardVersion": 1,
+                  "boardVersion": 2,
+                  "topic": {
+                    "type": 2,
+                    "color": -1,
+                    "emoji": "",
+                    "startTime": 0,
+                    "duration": 0,
+                    "params": "{\"senderUid\":\"999000000000000002\",\"senderName\":\"An\",\"client_msg_id\":\"1749999990001\",\"global_msg_id\":\"9990000000101\",\"msg_type\":1,\"title\":\"hi\"}",
+                    "id": "9995",
+                    "creatorId": "999000000000000002",
+                    "createTime": 1,
+                    "editorId": "999000000000000002",
+                    "editTime": 1,
+                    "repeat": 0,
+                    "action": 0
+                  },
+                  "actorId": "999000000000000001",
+                  "groupId": "999000000000000100"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "new_pin_topic",
+              "act": "new_pin_topic",
+              "data": {
+                "oldBoardVersion": 1,
+                "boardVersion": 2,
+                "topic": {
+                  "type": 2,
+                  "color": -1,
+                  "emoji": "",
+                  "startTime": 0,
+                  "duration": 0,
+                  "params": "{\"senderUid\":\"999000000000000002\",\"senderName\":\"An\",\"client_msg_id\":\"1749999990001\",\"global_msg_id\":\"9990000000101\",\"msg_type\":1,\"title\":\"hi\"}",
+                  "id": "9995",
+                  "creatorId": "999000000000000002",
+                  "createTime": 1,
+                  "editorId": "999000000000000002",
+                  "editTime": 1,
+                  "repeat": 0,
+                  "action": 0
+                },
+                "actorId": "999000000000000001",
+                "groupId": "999000000000000100"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pins in a new order",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "reorder_pin_topic",
+                "data": {
+                  "oldBoardVersion": 1,
+                  "actorId": "999000000000000002",
+                  "topics": [
+                    {
+                      "topicId": "9995",
+                      "topicType": 2
+                    }
+                  ],
+                  "groupId": "999000000000000100",
+                  "boardVersion": 2,
+                  "topic": null
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "reorder_pin_topic",
+              "act": "reorder_pin_topic",
+              "data": {
+                "oldBoardVersion": 1,
+                "actorId": "999000000000000002",
+                "topics": [
+                  {
+                    "topicId": "9995",
+                    "topicType": 2
+                  }
+                ],
+                "groupId": "999000000000000100",
+                "boardVersion": 2,
+                "topic": null
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "board changed",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "update_board",
+                "data": {
+                  "sourceId": "999000000000000001",
+                  "groupName": "Group",
+                  "groupTopic": {
+                    "type": 2,
+                    "color": -1,
+                    "emoji": "",
+                    "startTime": 0,
+                    "duration": 0,
+                    "params": "{\"senderUid\":\"999000000000000002\",\"senderName\":\"An\",\"client_msg_id\":\"1749999990001\",\"global_msg_id\":\"9990000000101\",\"msg_type\":1,\"title\":\"hi\"}",
+                    "id": "9995",
+                    "creatorId": "999000000000000002",
+                    "createTime": 1,
+                    "editorId": "999000000000000002",
+                    "editTime": 1,
+                    "repeat": 0,
+                    "action": 0
+                  },
+                  "groupId": "999000000000000100",
+                  "creatorId": "999000000000000002"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "update_board",
+              "act": "update_board",
+              "data": {
+                "sourceId": "999000000000000001",
+                "groupName": "Group",
+                "groupTopic": {
+                  "type": 2,
+                  "color": -1,
+                  "emoji": "",
+                  "startTime": 0,
+                  "duration": 0,
+                  "params": "{\"senderUid\":\"999000000000000002\",\"senderName\":\"An\",\"client_msg_id\":\"1749999990001\",\"global_msg_id\":\"9990000000101\",\"msg_type\":1,\"title\":\"hi\"}",
+                  "id": "9995",
+                  "creatorId": "999000000000000002",
+                  "createTime": 1,
+                  "editorId": "999000000000000002",
+                  "editTime": 1,
+                  "repeat": 0,
+                  "action": 0
+                },
+                "groupId": "999000000000000100",
+                "creatorId": "999000000000000002"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "accepts a reminder",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "accept_remind",
+                "data": {
+                  "topicId": "9995",
+                  "updateMembers": [
+                    "999000000000000001"
+                  ],
+                  "groupId": "999000000000000100",
+                  "time": "1749999990000"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "accept_remind",
+              "act": "accept_remind",
+              "data": {
+                "topicId": "9995",
+                "updateMembers": [
+                  "999000000000000001"
+                ],
+                "groupId": "999000000000000100",
+                "time": "1749999990000"
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "reminder is due",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "remind_topic",
+                "data": {
+                  "msg": "tea",
+                  "editorId": "999000000000000002",
+                  "color": "-1",
+                  "emoji": "",
+                  "creatorId": "999000000000000001",
+                  "editTime": 1,
+                  "type": 0,
+                  "duration": 0,
+                  "group_id": "999000000000000100",
+                  "createTime": 1,
+                  "repeat": 0,
+                  "startTime": 1,
+                  "time": 1,
+                  "remindType": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "remind_topic",
+              "act": "remind_topic",
+              "data": {
+                "msg": "tea",
+                "editorId": "999000000000000002",
+                "color": "-1",
+                "emoji": "",
+                "creatorId": "999000000000000001",
+                "editTime": 1,
+                "type": 0,
+                "duration": 0,
+                "group_id": "999000000000000100",
+                "createTime": 1,
+                "repeat": 0,
+                "startTime": 1,
+                "time": 1,
+                "remindType": 0
+              },
+              "threadId": "999000000000000100",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "something new in a group",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "group",
+                "act": "brand_new",
+                "data": {
+                  "subType": 1,
+                  "groupId": "999000000000000100",
+                  "creatorId": "999000000000000002",
+                  "groupName": "Group",
+                  "sourceId": "999000000000000002",
+                  "updateMembers": [
+                    {
+                      "id": "999000000000000002",
+                      "dName": "An",
+                      "avatar": "",
+                      "type": 0,
+                      "avatar_25": ""
+                    }
+                  ],
+                  "groupSetting": null,
+                  "groupTopic": null,
+                  "info": {
+                    "group_link": ""
+                  },
+                  "extraData": null,
+                  "time": "1749999990000",
+                  "avt": null,
+                  "fullAvt": null,
+                  "isAdd": 1,
+                  "hideGroupInfo": 0,
+                  "version": "3",
+                  "groupType": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "group_event",
+          "args": [
+            {
+              "type": "unknown",
+              "act": "brand_new",
+              "data": {
+                "subType": 1,
+                "groupId": "999000000000000100",
+                "creatorId": "999000000000000002",
+                "groupName": "Group",
+                "sourceId": "999000000000000002",
+                "updateMembers": [
+                  {
+                    "id": "999000000000000002",
+                    "dName": "An",
+                    "avatar": "",
+                    "type": 0,
+                    "avatar_25": ""
+                  }
+                ],
+                "groupSetting": null,
+                "groupTopic": null,
+                "info": {
+                  "group_link": ""
+                },
+                "extraData": null,
+                "time": "1749999990000",
+                "avt": null,
+                "fullAvt": null,
+                "isAdd": 1,
+                "hideGroupInfo": 0,
+                "version": "3",
+                "groupType": 1
+              },
+              "threadId": "999000000000000100",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "new friend, id as text",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "add",
+                "data": "999000000000000002"
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 0,
+              "data": "999000000000000002",
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "blocked someone",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "block",
+                "data": "999000000000000002"
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 6,
+              "data": "999000000000000002",
+              "threadId": "999000000000000002",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "friend request",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "req_v2",
+                "data": "{\"toUid\": \"999000000000000001\", \"fromUid\": \"999000000000000002\", \"src\": 30, \"message\": \"hi\"}"
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 2,
+              "data": {
+                "toUid": "999000000000000001",
+                "fromUid": "999000000000000002",
+                "src": 30,
+                "message": "hi"
+              },
+              "threadId": "999000000000000001",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "first copy of a friend request is ignored",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "req",
+                "data": {
+                  "toUid": "999000000000000001",
+                  "fromUid": "999000000000000002",
+                  "src": 30,
+                  "message": "hi"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": []
+    },
+    {
+      "title": "took back a friend request",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "undo_req",
+                "data": {
+                  "toUid": "999000000000000002",
+                  "fromUid": "999000000000000001"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 3,
+              "data": {
+                "toUid": "999000000000000002",
+                "fromUid": "999000000000000001"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "seen friend requests",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "seen_fr_req",
+                "data": [
+                  "999000000000000002"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 5,
+              "data": [
+                "999000000000000002"
+              ],
+              "threadId": "999000000000000001",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pinned with a person",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "pin_create",
+                "data": {
+                  "topic": {
+                    "type": 2,
+                    "color": -1,
+                    "emoji": "",
+                    "startTime": 0,
+                    "duration": 0,
+                    "params": "{\"senderUid\":\"999000000000000002\",\"senderName\":\"An\",\"client_msg_id\":\"1749999990001\",\"global_msg_id\":\"9990000000101\",\"msg_type\":1,\"title\":\"hi\"}",
+                    "id": "9995",
+                    "creatorId": "999000000000000002",
+                    "createTime": 1,
+                    "editorId": "999000000000000002",
+                    "editTime": 1,
+                    "repeat": 0,
+                    "action": 0
+                  },
+                  "actorId": "999000000000000001",
+                  "oldVersion": 1,
+                  "version": 2,
+                  "conversationId": "999000000000000002"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 11,
+              "data": {
+                "topic": {
+                  "type": 2,
+                  "color": -1,
+                  "emoji": "",
+                  "startTime": 0,
+                  "duration": 0,
+                  "params": {
+                    "senderUid": "999000000000000002",
+                    "senderName": "An",
+                    "client_msg_id": "1749999990001",
+                    "global_msg_id": "9990000000101",
+                    "msg_type": 1,
+                    "title": "hi"
+                  },
+                  "id": "9995",
+                  "creatorId": "999000000000000002",
+                  "createTime": 1,
+                  "editorId": "999000000000000002",
+                  "editTime": 1,
+                  "repeat": 0,
+                  "action": 0
+                },
+                "actorId": "999000000000000001",
+                "oldVersion": 1,
+                "version": 2,
+                "conversationId": "999000000000000002"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "unpinned with a person",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "pin_unpin",
+                "data": {
+                  "topic": {
+                    "topicId": "9995",
+                    "topicType": 2
+                  },
+                  "actorId": "999000000000000002",
+                  "oldVersion": 1,
+                  "version": 2,
+                  "conversationId": "999000000000000002"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 10,
+              "data": {
+                "topic": {
+                  "topicId": "9995",
+                  "topicType": 2
+                },
+                "actorId": "999000000000000002",
+                "oldVersion": 1,
+                "version": 2,
+                "conversationId": "999000000000000002"
+              },
+              "threadId": "999000000000000002",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "something new about a friend",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "fr",
+                "act": "brand_new",
+                "data": {
+                  "a": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "friend_event",
+          "args": [
+            {
+              "type": 12,
+              "data": "{\"a\":1}",
+              "threadId": "",
+              "isSelf": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "phone history signal",
+      "cmd": 601,
+      "subCmd": 0,
+      "encrypt": 2,
+      "data": {
+        "data": {
+          "controls": [
+            {
+              "content": {
+                "act_type": "transfer_sync2",
+                "act": "device_status",
+                "data": "{\"status\":1}"
+              }
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "sync_event",
+          "args": [
+            {
+              "act": "device_status",
+              "data": {
+                "status": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sent": [
+    {
+      "header": [
+        1,
+        254,
+        1,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": "9990001",
+        "preIds": [],
+        "req_id": "req_0"
+      }
+    },
+    {
+      "header": [
+        1,
+        254,
+        1,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": null,
+        "preIds": [],
+        "req_id": "req_1"
+      }
+    },
+    {
+      "header": [
+        1,
+        98,
+        2,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": "9990002",
+        "preIds": [],
+        "req_id": "req_2"
+      }
+    },
+    {
+      "header": [
+        1,
+        255,
+        1,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": "9990001",
+        "preIds": [],
+        "req_id": "req_3"
+      }
+    },
+    {
+      "header": [
+        1,
+        255,
+        1,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": null,
+        "preIds": [],
+        "req_id": "req_4"
+      }
+    },
+    {
+      "header": [
+        1,
+        99,
+        2,
+        1
+      ],
+      "data": {
+        "first": true,
+        "lastId": "9990002",
+        "preIds": [],
+        "req_id": "req_5"
+      }
+    }
+  ]
+}

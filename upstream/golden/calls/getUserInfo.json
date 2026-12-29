@@ -1,0 +1,65 @@
+[
+  {
+    "title": "one person",
+    "args": [
+      [
+        "999000000000000002"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/friend/getprofiles/v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "phonebook_version": 7,
+          "friend_pversion_map": [
+            "999000000000000002_0"
+          ],
+          "avatar_size": 120,
+          "language": "vi",
+          "show_online_status": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two people, one with a version, medium pictures",
+    "args": [
+      [
+        "999000000000000002",
+        "999000000000000003_12"
+      ],
+      160
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/friend/getprofiles/v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "phonebook_version": 7,
+          "friend_pversion_map": [
+            "999000000000000002_0",
+            "999000000000000003_12"
+          ],
+          "avatar_size": 160,
+          "language": "vi",
+          "show_online_status": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

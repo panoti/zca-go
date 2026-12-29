@@ -1,0 +1,6 @@
+# Sessions and QR codes give access to an account.
+session*.json
+*.session.json
+qr*.png
+.env
+/coverage.out

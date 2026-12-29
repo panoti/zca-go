@@ -1,0 +1,18 @@
+[
+  {
+    "title": "all groups",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-poll.zalo.test/api/group/getlg/v4",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,651 @@
+[
+  {
+    "title": "text to a person",
+    "args": [
+      "xin chào <b> & 😀",
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/sms",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "xin chào <b> & 😀",
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "ttl": 0,
+          "toid": "999000000000000002"
+        }
+      }
+    ]
+  },
+  {
+    "title": "text to a group",
+    "args": [
+      {
+        "msg": "hello"
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/sendmsg",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "hello",
+          "clientId": 1750000000000,
+          "ttl": 0,
+          "visibility": 0,
+          "grid": "999000000000000100"
+        }
+      }
+    ]
+  },
+  {
+    "title": "disappearing and urgent",
+    "args": [
+      {
+        "msg": "hello",
+        "ttl": 60000,
+        "urgency": 2
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/sms",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "hello",
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "ttl": 60000,
+          "toid": "999000000000000002",
+          "metaData": {
+            "urgency": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "title": "mentions after an emoji, one for everyone",
+    "args": [
+      {
+        "msg": "😀 @An @All hi",
+        "mentions": [
+          {
+            "pos": 3,
+            "uid": "999000000000000002",
+            "len": 3
+          },
+          {
+            "pos": 7,
+            "uid": "-1",
+            "len": 4
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/mention",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "😀 @An @All hi",
+          "clientId": 1750000000000,
+          "mentionInfo": "[{\"pos\":3,\"uid\":\"999000000000000002\",\"len\":3,\"type\":0},{\"pos\":7,\"uid\":\"-1\",\"len\":4,\"type\":1}]",
+          "ttl": 0,
+          "visibility": 0,
+          "grid": "999000000000000100"
+        }
+      }
+    ]
+  },
+  {
+    "title": "useless mentions are dropped",
+    "args": [
+      {
+        "msg": "hello",
+        "mentions": [
+          {
+            "pos": -1,
+            "uid": "999000000000000002",
+            "len": 2
+          },
+          {
+            "pos": 0,
+            "uid": "",
+            "len": 2
+          },
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 0
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/sendmsg",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "hello",
+          "clientId": 1750000000000,
+          "ttl": 0,
+          "visibility": 0,
+          "grid": "999000000000000100"
+        }
+      }
+    ]
+  },
+  {
+    "title": "mentions to a person are dropped",
+    "args": [
+      {
+        "msg": "@An hi",
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/sms",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "@An hi",
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "ttl": 0,
+          "toid": "999000000000000002"
+        }
+      }
+    ]
+  },
+  {
+    "title": "mentions longer than the text",
+    "args": [
+      {
+        "msg": "hi",
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "styles",
+    "args": [
+      {
+        "msg": "bold red list",
+        "styles": [
+          {
+            "start": 0,
+            "len": 4,
+            "st": "b"
+          },
+          {
+            "start": 5,
+            "len": 3,
+            "st": "c_db342e"
+          },
+          {
+            "start": 9,
+            "len": 4,
+            "st": "ind_$",
+            "indentSize": 2
+          },
+          {
+            "start": 9,
+            "len": 4,
+            "st": "ind_$"
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/sms",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "message": "bold red list",
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "ttl": 0,
+          "toid": "999000000000000002",
+          "textProperties": "{\"styles\":[{\"start\":0,\"len\":4,\"st\":\"b\"},{\"start\":5,\"len\":3,\"st\":\"c_db342e\"},{\"start\":9,\"len\":4,\"st\":\"ind_20\"},{\"start\":9,\"len\":4,\"st\":\"ind_10\"}],\"ver\":0}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a text of a person",
+    "args": [
+      {
+        "msg": "yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "propertyExt": {
+            "color": 0,
+            "size": 0,
+            "type": 0,
+            "subType": 0,
+            "ext": "{\"shouldParseLinkOrContact\":0}"
+          },
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "999000000000000002",
+          "message": "yes",
+          "clientId": 1750000000000,
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 1,
+          "qmsgTs": "1749999990000",
+          "qmsg": "really?",
+          "imei": "made-up-imei",
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a text in a group, with a mention",
+    "args": [
+      {
+        "msg": "@An yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "propertyExt": {
+            "color": 0,
+            "size": 0,
+            "type": 0,
+            "subType": 0,
+            "ext": "{\"shouldParseLinkOrContact\":0}"
+          },
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        },
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "999000000000000100",
+          "message": "@An yes",
+          "clientId": 1750000000000,
+          "mentionInfo": "[{\"pos\":0,\"uid\":\"999000000000000002\",\"len\":3,\"type\":0}]",
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 1,
+          "qmsgTs": "1749999990000",
+          "qmsg": "really?",
+          "visibility": 0,
+          "qmsgAttach": "{\"color\":0,\"size\":0,\"type\":0,\"subType\":0,\"ext\":\"{\\\"shouldParseLinkOrContact\\\":0}\"}",
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a text without properties in a group",
+    "args": [
+      {
+        "msg": "yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "999000000000000100",
+          "message": "yes",
+          "clientId": 1750000000000,
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 1,
+          "qmsgTs": "1749999990000",
+          "qmsg": "really?",
+          "visibility": 0,
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a photo in a group",
+    "args": [
+      {
+        "msg": "nice",
+        "quote": {
+          "content": {
+            "title": "",
+            "description": "",
+            "href": "https://photo.zalo.test/a.jpg",
+            "thumb": "https://photo.zalo.test/a_t.jpg",
+            "childnumber": 0,
+            "action": "",
+            "params": "{\"width\":1}",
+            "type": ""
+          },
+          "msgType": "chat.photo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "999000000000000100",
+          "message": "nice",
+          "clientId": 1750000000000,
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 32,
+          "qmsgTs": "1749999990000",
+          "qmsg": "",
+          "visibility": 0,
+          "qmsgAttach": "{\"title\":\"\",\"description\":\"\",\"href\":\"https://photo.zalo.test/a.jpg\",\"thumb\":\"https://photo.zalo.test/a_t.jpg\",\"childnumber\":0,\"action\":\"\",\"params\":\"{\\\"width\\\":1}\",\"type\":\"\",\"thumbUrl\":\"https://photo.zalo.test/a_t.jpg\",\"oriUrl\":\"https://photo.zalo.test/a.jpg\",\"normalUrl\":\"https://photo.zalo.test/a.jpg\"}",
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a photo of a person",
+    "args": [
+      {
+        "msg": "nice",
+        "quote": {
+          "content": {
+            "title": "",
+            "description": "",
+            "href": "https://photo.zalo.test/a.jpg",
+            "thumb": "https://photo.zalo.test/a_t.jpg",
+            "childnumber": 0,
+            "action": "",
+            "params": "{\"width\":1}",
+            "type": ""
+          },
+          "msgType": "chat.photo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "999000000000000002",
+          "message": "nice",
+          "clientId": 1750000000000,
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 32,
+          "qmsgTs": "1749999990000",
+          "qmsg": "",
+          "imei": "made-up-imei",
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a task",
+    "args": [
+      {
+        "msg": "done",
+        "quote": {
+          "content": {
+            "params": "{\"item\":{\"content\":\"buy milk\"}}"
+          },
+          "msgType": "chat.todo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/quote",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "999000000000000100",
+          "message": "done",
+          "clientId": 1750000000000,
+          "qmsgOwner": "999000000000000002",
+          "qmsgId": "9990000000101",
+          "qmsgCliId": "1749999990001",
+          "qmsgType": 1,
+          "qmsgTs": "1749999990000",
+          "qmsg": "buy milk",
+          "visibility": 0,
+          "qmsgAttach": "{\"properties\":{\"color\":0,\"size\":0,\"type\":0,\"subType\":0,\"ext\":\"{\\\"shouldParseLinkOrContact\\\":0}\"}}",
+          "qmsgTTL": 0,
+          "ttl": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "reply to a poll is refused",
+    "args": [
+      {
+        "msg": "done",
+        "quote": {
+          "content": {
+            "params": ""
+          },
+          "msgType": "group.poll",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "no text",
+    "args": [
+      {
+        "msg": ""
+      },
+      "999000000000000002",
+      0
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

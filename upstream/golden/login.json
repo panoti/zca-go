@@ -1,0 +1,1558 @@
+{
+  "session": [
+    {
+      "method": "GET",
+      "url": "https://wpa.chat.zalo.me/api/login/getServerInfo",
+      "query": {
+        "imei": "made-up-imei",
+        "type": "30",
+        "client_version": "695",
+        "computer_name": "Web",
+        "sp_mtn": "-1",
+        "bkt": "-1",
+        "viewerKey": "made-up-viewer",
+        "signkey": "222d0a7ab83d94a8f4f3871de99ec565"
+      },
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "en-US,en;q=0.9",
+        "content-type": "application/x-www-form-urlencoded",
+        "cookie": "",
+        "origin": "https://chat.zalo.me",
+        "referer": "https://chat.zalo.me/",
+        "user-agent": "made-up-agent"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://wpa.chat.zalo.me/api/login/getLoginInfo",
+      "query": {
+        "zcid": "42F4DE21D8FD340F0F65E2FFBCBB77E2CF1B4FE7163E74AE51A2EF758C57057B",
+        "zcid_ext": "6b851eb8",
+        "enc_ver": "v2",
+        "params": "cm25R5oc7MqXW0gdAK1AwsASqt6SIOZpkqyKRrYcwYidqAI2DJqya1GZh6rSBuTjW1KnOUhmmDTxjhSKD6Zot8OUSEwB4nhe7ATp+B950aBxrg6a/JotPM4IP6BALR94",
+        "type": "30",
+        "client_version": "695",
+        "signkey": "0bd30c3c5f54e9ba2ca489a2d873c948",
+        "nretry": "0",
+        "zpw_ver": "695",
+        "zpw_type": "30"
+      },
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "en-US,en;q=0.9",
+        "content-type": "application/x-www-form-urlencoded",
+        "cookie": "",
+        "origin": "https://chat.zalo.me",
+        "referer": "https://chat.zalo.me/",
+        "user-agent": "made-up-agent"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://wpa.chat.zalo.me/api/login/getServerInfo",
+      "query": {
+        "imei": "made-up-imei",
+        "type": "30",
+        "client_version": "695",
+        "computer_name": "Web",
+        "sp_mtn": "3",
+        "bkt": "4",
+        "floatMenuPos": "null",
+        "signkey": "53f2a6717880dc691f428ea7800b19c6"
+      },
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "en-US,en;q=0.9",
+        "content-type": "application/x-www-form-urlencoded",
+        "cookie": "",
+        "origin": "https://chat.zalo.me",
+        "referer": "https://chat.zalo.me/",
+        "user-agent": "made-up-agent"
+      }
+    }
+  ],
+  "qr": {
+    "scanned and confirmed, both after waiting": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 8,
+            "error_message": "wait"
+          },
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "https://avatar.zalo.test/a",
+              "display_name": "An"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": [
+          {
+            "error_code": 8,
+            "error_message": "wait"
+          },
+          {
+            "error_code": 0,
+            "data": null
+          }
+        ],
+        "/account/checksession": [
+          "ok"
+        ],
+        "/jr/userinfo": [
+          {
+            "error_code": 0,
+            "data": {
+              "logged": true,
+              "session_chat_valid": true,
+              "info": {
+                "name": "An",
+                "avatar": "https://avatar.zalo.test/a"
+              }
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "type": 2,
+          "data": {
+            "avatar": "https://avatar.zalo.test/a",
+            "display_name": "An"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account/checksession",
+          "query": {
+            "continue": "https://chat.zalo.me/index.html"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-origin",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jr.chat.zalo.me/jr/userinfo",
+          "query": {},
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-site",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    },
+    "second scan": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "",
+              "display_name": "An",
+              "status": 4,
+              "code": "code-2",
+              "token": "token-2",
+              "image": "data:image/png;base64,aW1hZ2U2"
+            }
+          },
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "https://avatar.zalo.test/a",
+              "display_name": "An"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": [
+          {
+            "error_code": 0,
+            "data": null
+          }
+        ],
+        "/account/checksession": [
+          "ok"
+        ],
+        "/jr/userinfo": [
+          {
+            "error_code": 0,
+            "data": {
+              "logged": true,
+              "session_chat_valid": true,
+              "info": {
+                "name": "An",
+                "avatar": "https://avatar.zalo.test/a"
+              }
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "type": 0,
+          "data": {
+            "code": "code-2",
+            "image": "aW1hZ2U2",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-2"
+          }
+        },
+        {
+          "type": 2,
+          "data": {
+            "avatar": "https://avatar.zalo.test/a",
+            "display_name": "An"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-2",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-2",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account/checksession",
+          "query": {
+            "continue": "https://chat.zalo.me/index.html"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-origin",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jr.chat.zalo.me/jr/userinfo",
+          "query": {},
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-site",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    },
+    "failed scan": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "",
+              "display_name": "An",
+              "status": 5
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": []
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "error": "ZcaApiError"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    },
+    "declined on the phone": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "https://avatar.zalo.test/a",
+              "display_name": "An"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": [
+          {
+            "error_code": -13,
+            "error_message": "declined"
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "type": 2,
+          "data": {
+            "avatar": "https://avatar.zalo.test/a",
+            "display_name": "An"
+          }
+        },
+        {
+          "type": 3,
+          "data": {
+            "code": "code-1"
+          }
+        },
+        {
+          "error": "ZaloApiLoginQRAborted"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    },
+    "expired after the scan": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "https://avatar.zalo.test/a",
+              "display_name": "An"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": [
+          {
+            "error_code": -14,
+            "error_message": "expired"
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "type": 2,
+          "data": {
+            "avatar": "https://avatar.zalo.test/a",
+            "display_name": "An"
+          }
+        },
+        {
+          "type": 1,
+          "data": null
+        },
+        {
+          "error": "ZaloApiLoginQRAborted"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    },
+    "page to finish given by Zalo": {
+      "answers": {
+        "/account": [
+          "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+        ],
+        "/account/logininfo": [
+          {
+            "error_code": 0,
+            "data": {}
+          }
+        ],
+        "/account/authen/qr/generate": [
+          {
+            "error_code": 0,
+            "data": {
+              "code": "code-1",
+              "image": "data:image/png;base64,aW1hZ2U1",
+              "options": {
+                "enabledCheckOCR": false,
+                "enabledMultiLayer": false
+              },
+              "token": "token-1"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-scan": [
+          {
+            "error_code": 0,
+            "data": {
+              "avatar": "https://avatar.zalo.test/a",
+              "display_name": "An"
+            }
+          }
+        ],
+        "/account/authen/qr/waiting-confirm": [
+          {
+            "error_code": 0,
+            "data": {
+              "url": "https://id.zalo.me/account/finish?x=1"
+            }
+          }
+        ],
+        "/account/checksession": [
+          "ok"
+        ],
+        "/jr/userinfo": [
+          {
+            "error_code": 0,
+            "data": {
+              "logged": true,
+              "session_chat_valid": true,
+              "info": {
+                "name": "An",
+                "avatar": "https://avatar.zalo.test/a"
+              }
+            }
+          }
+        ],
+        "/account/finish": [
+          "ok"
+        ]
+      },
+      "events": [
+        {
+          "type": 0,
+          "data": {
+            "code": "code-1",
+            "image": "aW1hZ2U1",
+            "options": {
+              "enabledCheckOCR": false,
+              "enabledMultiLayer": false
+            },
+            "token": "token-1"
+          }
+        },
+        {
+          "type": 2,
+          "data": {
+            "avatar": "https://avatar.zalo.test/a",
+            "display_name": "An"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account",
+          "query": {
+            "continue": "https://chat.zalo.me/"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "cache-control": "max-age=0",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-site",
+            "sec-fetch-user": "?1",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/logininfo",
+          "query": {},
+          "form": {
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/generate",
+          "query": {},
+          "form": {
+            "cliGenQR": "0",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-scan",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://id.zalo.me/account/authen/qr/waiting-confirm",
+          "query": {},
+          "form": {
+            "code": "code-1",
+            "continue": "https://chat.zalo.me/",
+            "v": "5.6.7"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-origin",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://id.zalo.me/account/finish",
+          "query": {
+            "x": "1"
+          },
+          "headers": {
+            "accept": "application/json, text/plain, */*, text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=0, i",
+            "referer": "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "same-origin",
+            "upgrade-insecure-requests": "1",
+            "user-agent": "made-up-agent"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jr.chat.zalo.me/jr/userinfo",
+          "query": {},
+          "headers": {
+            "accept": "application/json, text/plain, */*, */*",
+            "accept-language": "en-US,en;q=0.9, vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+            "content-type": "application/x-www-form-urlencoded",
+            "cookie": "",
+            "origin": "https://chat.zalo.me",
+            "priority": "u=1, i",
+            "referer": "https://chat.zalo.me/",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "sec-ch-ua": "\"Chromium\";v=\"130\", \"Google Chrome\";v=\"130\", \"Not?A_Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "same-site",
+            "user-agent": "made-up-agent"
+          }
+        }
+      ]
+    }
+  }
+}

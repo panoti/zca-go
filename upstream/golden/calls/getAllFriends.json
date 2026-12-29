@@ -1,0 +1,52 @@
+[
+  {
+    "title": "defaults",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/friend/getfriends",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "incInvalid": 1,
+          "page": 1,
+          "count": 20000,
+          "avatar_size": 120,
+          "actiontime": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "second page, large pictures",
+    "args": [
+      50,
+      2,
+      240
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/friend/getfriends",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "incInvalid": 1,
+          "page": 2,
+          "count": 50,
+          "avatar_size": 240,
+          "actiontime": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "text": "{\"a\":\"xin chào 😀\",\"b\":1}",
+  "event": "{\"id\":999000000000000001,\"text\":\"xin chào 😀\"}",
+  "signatures": [
+    {
+      "type": "getlogininfo",
+      "params": {
+        "imei": "made-up-imei",
+        "type": 30,
+        "client_version": 695
+      }
+    },
+    {
+      "type": "getserverinfo",
+      "params": {
+        "sp_mtn": -1,
+        "bkt": -1,
+        "imei": "x",
+        "computer_name": "Web",
+        "_a": "1",
+        "Z": "2"
+      }
+    }
+  ],
+  "loginKeys": [
+    {
+      "type": 30,
+      "imei": "made-up-imei",
+      "firstLaunchTime": 1750000000000
+    },
+    {
+      "type": 31,
+      "imei": "12345678-1234-1234-1234-123456789012-0123456789abcdef0123456789abcdef",
+      "firstLaunchTime": 1750000000001
+    }
+  ],
+  "messageTypes": [
+    "webchat",
+    "chat.voice",
+    "chat.photo",
+    "chat.sticker",
+    "chat.doodle",
+    "chat.recommended",
+    "chat.link",
+    "chat.video.msg",
+    "share.file",
+    "chat.gif",
+    "chat.location.new",
+    "something.new"
+  ]
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "title": "newest page",
+    "args": [
+      "999000000000000100"
+    ]
+  },
+  {
+    "title": "older page, from the old storage, with messages we have",
+    "args": [
+      "999000000000000100",
+      "9990000000101",
+      {
+        "isOld": 1,
+        "localMsgIds": [
+          "9990000000102"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "own cloud, id with a g",
+    "args": [
+      "g999000000000000100",
+      null,
+      {
+        "isOA": true
+      }
+    ]
+  }
+]

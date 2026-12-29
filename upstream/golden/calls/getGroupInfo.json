@@ -1,0 +1,49 @@
+[
+  {
+    "title": "one group",
+    "args": [
+      [
+        "999000000000000100"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/getmg-v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "gridVerMap": "{\"999000000000000100\":0}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two groups",
+    "args": [
+      [
+        "999000000000000100",
+        "999000000000000101"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/getmg-v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "gridVerMap": "{\"999000000000000100\":0,\"999000000000000101\":0}"
+        }
+      }
+    ]
+  }
+]

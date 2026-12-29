@@ -1,0 +1,310 @@
+{
+  "scanned and confirmed, both after waiting": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 8,
+        "error_message": "wait"
+      },
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "https://avatar.zalo.test/a",
+          "display_name": "An"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": [
+      {
+        "error_code": 8,
+        "error_message": "wait"
+      },
+      {
+        "error_code": 0,
+        "data": null
+      }
+    ],
+    "/account/checksession": [
+      "ok"
+    ],
+    "/jr/userinfo": [
+      {
+        "error_code": 0,
+        "data": {
+          "logged": true,
+          "session_chat_valid": true,
+          "info": {
+            "name": "An",
+            "avatar": "https://avatar.zalo.test/a"
+          }
+        }
+      }
+    ]
+  },
+  "second scan": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "",
+          "display_name": "An",
+          "status": 4,
+          "code": "code-2",
+          "token": "token-2",
+          "image": "data:image/png;base64,aW1hZ2U2"
+        }
+      },
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "https://avatar.zalo.test/a",
+          "display_name": "An"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": [
+      {
+        "error_code": 0,
+        "data": null
+      }
+    ],
+    "/account/checksession": [
+      "ok"
+    ],
+    "/jr/userinfo": [
+      {
+        "error_code": 0,
+        "data": {
+          "logged": true,
+          "session_chat_valid": true,
+          "info": {
+            "name": "An",
+            "avatar": "https://avatar.zalo.test/a"
+          }
+        }
+      }
+    ]
+  },
+  "failed scan": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "",
+          "display_name": "An",
+          "status": 5
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": []
+  },
+  "declined on the phone": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "https://avatar.zalo.test/a",
+          "display_name": "An"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": [
+      {
+        "error_code": -13,
+        "error_message": "declined"
+      }
+    ]
+  },
+  "expired after the scan": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "https://avatar.zalo.test/a",
+          "display_name": "An"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": [
+      {
+        "error_code": -14,
+        "error_message": "expired"
+      }
+    ]
+  },
+  "page to finish given by Zalo": {
+    "/account": [
+      "<script src=\"https://stc-zlogin.zdn.vn/main-5.6.7.js\"></script>"
+    ],
+    "/account/logininfo": [
+      {
+        "error_code": 0,
+        "data": {}
+      }
+    ],
+    "/account/authen/qr/generate": [
+      {
+        "error_code": 0,
+        "data": {
+          "code": "code-1",
+          "image": "data:image/png;base64,aW1hZ2U1",
+          "options": {
+            "enabledCheckOCR": false,
+            "enabledMultiLayer": false
+          },
+          "token": "token-1"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-scan": [
+      {
+        "error_code": 0,
+        "data": {
+          "avatar": "https://avatar.zalo.test/a",
+          "display_name": "An"
+        }
+      }
+    ],
+    "/account/authen/qr/waiting-confirm": [
+      {
+        "error_code": 0,
+        "data": {
+          "url": "https://id.zalo.me/account/finish?x=1"
+        }
+      }
+    ],
+    "/account/checksession": [
+      "ok"
+    ],
+    "/jr/userinfo": [
+      {
+        "error_code": 0,
+        "data": {
+          "logged": true,
+          "session_chat_valid": true,
+          "info": {
+            "name": "An",
+            "avatar": "https://avatar.zalo.test/a"
+          }
+        }
+      }
+    ],
+    "/account/finish": [
+      "ok"
+    ]
+  }
+}

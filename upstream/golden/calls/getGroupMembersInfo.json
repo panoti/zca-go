@@ -1,0 +1,28 @@
+[
+  {
+    "title": "two members, one with a version",
+    "args": [
+      [
+        "999000000000000002",
+        "999000000000000003_0"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/group/members",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "friend_pversion_map": [
+            "999000000000000002_0",
+            "999000000000000003_0"
+          ]
+        }
+      }
+    ]
+  }
+]

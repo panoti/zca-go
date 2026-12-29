@@ -1,0 +1,76 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", stable]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+      - run: go vet ./... && go vet -tags e2e ./...
+      - run: go test -race -count=3 ./...
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          check-latest: true
+      - name: gofmt
+        run: |
+          files=$(gofmt -l .)
+          test -z "$files" || { echo "run gofmt -w on: $files"; exit 1; }
+      - run: go mod tidy -diff
+      - run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 -tags e2e ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  # The recordings in upstream/golden must be what the zca-js commit in upstream/files.json really sends.
+  zca-js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: pinned
+        run: echo "commit=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' upstream/files.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: RFS-ADRENO/zca-js
+          ref: ${{ steps.pinned.outputs.commit }}
+          path: .zca-js
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npx tsc
+        working-directory: .zca-js
+      - run: node upstream/record.mjs .zca-js "$RUNNER_TEMP/recorded"
+      - run: go run ./upstream/check -src .zca-js -recorded "$RUNNER_TEMP/recorded" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

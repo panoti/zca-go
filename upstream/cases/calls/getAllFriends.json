@@ -1,0 +1,14 @@
+[
+  {
+    "title": "defaults",
+    "args": []
+  },
+  {
+    "title": "second page, large pictures",
+    "args": [
+      50,
+      2,
+      240
+    ]
+  }
+]

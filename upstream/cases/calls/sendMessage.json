@@ -1,0 +1,334 @@
+[
+  {
+    "title": "text to a person",
+    "args": [
+      "xin chào <b> & 😀",
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "text to a group",
+    "args": [
+      {
+        "msg": "hello"
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "disappearing and urgent",
+    "args": [
+      {
+        "msg": "hello",
+        "ttl": 60000,
+        "urgency": 2
+      },
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "mentions after an emoji, one for everyone",
+    "args": [
+      {
+        "msg": "😀 @An @All hi",
+        "mentions": [
+          {
+            "pos": 3,
+            "uid": "999000000000000002",
+            "len": 3
+          },
+          {
+            "pos": 7,
+            "uid": "-1",
+            "len": 4
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "useless mentions are dropped",
+    "args": [
+      {
+        "msg": "hello",
+        "mentions": [
+          {
+            "pos": -1,
+            "uid": "999000000000000002",
+            "len": 2
+          },
+          {
+            "pos": 0,
+            "uid": "",
+            "len": 2
+          },
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 0
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "mentions to a person are dropped",
+    "args": [
+      {
+        "msg": "@An hi",
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "mentions longer than the text",
+    "args": [
+      {
+        "msg": "hi",
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "styles",
+    "args": [
+      {
+        "msg": "bold red list",
+        "styles": [
+          {
+            "start": 0,
+            "len": 4,
+            "st": "b"
+          },
+          {
+            "start": 5,
+            "len": 3,
+            "st": "c_db342e"
+          },
+          {
+            "start": 9,
+            "len": 4,
+            "st": "ind_$",
+            "indentSize": 2
+          },
+          {
+            "start": 9,
+            "len": 4,
+            "st": "ind_$"
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "reply to a text of a person",
+    "args": [
+      {
+        "msg": "yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "propertyExt": {
+            "color": 0,
+            "size": 0,
+            "type": 0,
+            "subType": 0,
+            "ext": "{\"shouldParseLinkOrContact\":0}"
+          },
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "reply to a text in a group, with a mention",
+    "args": [
+      {
+        "msg": "@An yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "propertyExt": {
+            "color": 0,
+            "size": 0,
+            "type": 0,
+            "subType": 0,
+            "ext": "{\"shouldParseLinkOrContact\":0}"
+          },
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        },
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "reply to a text without properties in a group",
+    "args": [
+      {
+        "msg": "yes",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "reply to a photo in a group",
+    "args": [
+      {
+        "msg": "nice",
+        "quote": {
+          "content": {
+            "title": "",
+            "description": "",
+            "href": "https://photo.zalo.test/a.jpg",
+            "thumb": "https://photo.zalo.test/a_t.jpg",
+            "childnumber": 0,
+            "action": "",
+            "params": "{\"width\":1}",
+            "type": ""
+          },
+          "msgType": "chat.photo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "reply to a photo of a person",
+    "args": [
+      {
+        "msg": "nice",
+        "quote": {
+          "content": {
+            "title": "",
+            "description": "",
+            "href": "https://photo.zalo.test/a.jpg",
+            "thumb": "https://photo.zalo.test/a_t.jpg",
+            "childnumber": 0,
+            "action": "",
+            "params": "{\"width\":1}",
+            "type": ""
+          },
+          "msgType": "chat.photo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000002",
+      0
+    ]
+  },
+  {
+    "title": "reply to a task",
+    "args": [
+      {
+        "msg": "done",
+        "quote": {
+          "content": {
+            "params": "{\"item\":{\"content\":\"buy milk\"}}"
+          },
+          "msgType": "chat.todo",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "reply to a poll is refused",
+    "args": [
+      {
+        "msg": "done",
+        "quote": {
+          "content": {
+            "params": ""
+          },
+          "msgType": "group.poll",
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        }
+      },
+      "999000000000000100",
+      1
+    ]
+  },
+  {
+    "title": "no text",
+    "args": [
+      {
+        "msg": ""
+      },
+      "999000000000000002",
+      0
+    ]
+  }
+]
