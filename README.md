@@ -11,8 +11,9 @@ accounts by acting as Zalo Web.
 > Don't use it for mass messages, advertising or friend requests to strangers.
 
 > [!NOTE]
-> **Early version, not tried with the real Zalo yet.** It is tested against recordings of zca-js and a pretend Zalo. The API can
-> still change.
+> **Early version, the API can still change.** Tried with the real Zalo in December 2026: both logins, receiving in chats and
+> groups, sending plain text, catching up after being offline, and reading friends and groups. The rest is only tested against
+> recordings of zca-js and a pretend Zalo.
 
 | Works | Not there yet |
 |---|---|
@@ -26,7 +27,7 @@ accounts by acting as Zalo Web.
 Needs Go 1.26 or newer.
 
 ```sh
-go get github.com/panoti/zca-go@main
+go get github.com/panoti/zca-go
 ```
 
 ## Documentation

@@ -474,8 +474,9 @@ func write(ctx context.Context, conn *websocket.Conn, frame []byte) error {
 	return conn.Write(ctx, websocket.MessageBinary, frame)
 }
 
-// RequestOldMessages asks for recent messages of all chats with people, or of all groups, older than lastMsgID; empty
-// means the newest. The answer comes through Listen as *model.OldMessages.
+// RequestOldMessages asks for the messages of all chats with people, or of all groups, that came after lastMsgID, oldest
+// first. Empty means all that Zalo keeps for this session: in our tests nothing from before its QR login. Use it to catch up
+// after being offline. The answer comes through Listen as *model.OldMessages.
 func (c *Client) RequestOldMessages(ctx context.Context, threadType model.ThreadType, lastMsgID model.ID) error {
 	return c.requestOld(ctx, map[model.ThreadType]uint16{model.ThreadUser: cmdOldUserMessages, model.ThreadGroup: cmdOldGroupMsgs}[threadType], lastMsgID)
 }
