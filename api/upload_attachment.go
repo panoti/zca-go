@@ -154,7 +154,7 @@ func (c *Client) upload(ctx context.Context, source model.AttachmentSource, file
 		file.FileID = answer.FileID
 	}
 	if !done || file.PhotoID == "" && file.FileID == "" {
-		return errors.New("Zalo gave no id for the file")
+		return errors.New("no id for the file in the answer")
 	}
 	if file.FileType == FileImage {
 		return nil
