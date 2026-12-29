@@ -188,12 +188,12 @@ func TestSyncMessages(t *testing.T) {
 	}
 	phone.send(r,
 		str(2, str(1, "group/GR")+
-			str(2, str(1, "AN")+num(2, 21)+num(3, 5)+num(4, 1)+num(5, 1750000002000)+num(6, 12)+str(7, "@Tôi ơi")+
+			str(2, str(1, "AN")+num(2, 21)+num(3, 5)+num(4, 0)+num(5, 1750000002000)+num(6, 12)+str(7, "@Tôi ơi")+
 				str(8, str(2, str(1, "ME")+num(3, 4))+str(2, str(1, "-1")+num(2, 5)+num(3, 2))+str(4, str(2, "ME")+num(6, 13)+str(7, "cũ")+str(4, "Tôi"))))+
-			str(2, str(1, "ME")+num(2, 23)+num(4, 32)+num(5, 1750000001500)+num(6, 13)+str(8, str(1, str(6, "https://example.com/a.jpg")+str(4, "{}")))))+
-			str(2, str(1, "oneone/AN")+str(2, str(1, "ME")+num(2, 24)+num(4, 1)+num(5, 1750000001000)+num(6, 11)+str(7, `{"a":1}`))),
+			str(2, str(1, "ME")+num(2, 23)+num(4, 4)+num(5, 1750000001500)+str(6, "13")+str(8, str(1, str(6, "https://example.com/a.jpg")+str(4, "{}")))))+
+			str(2, str(1, "oneone/AN")+str(2, str(1, "ME")+num(2, 24)+num(5, 1750000001000)+num(6, 11)+str(7, `{"a":1}`)+str(8, str(1, str(5, `{"a":1}`))))),
 		// A message that comes twice, and one that only the phone knows, of a kind we don't know.
-		str(2, str(1, "group/GR")+str(2, str(1, "ME")+num(2, 23)+num(4, 32)+num(5, 1750000001500)+num(6, 13))+
+		str(2, str(1, "group/GR")+str(2, str(1, "ME")+num(2, 23)+num(4, 4)+num(5, 1750000001500)+num(6, 13))+
 			str(2, str(1, "AN")+num(2, 29)+num(4, 77)+num(5, 1750000001600)+str(7, `{"b":2}`))))
 	phone.next(0)
 	got := <-ended
@@ -232,6 +232,30 @@ func TestSyncMessages(t *testing.T) {
 	}
 	if live := client.currentLive(); len(live.syncs) != 0 || len(live.asked) != 0 {
 		t.Error("something is left behind")
+	}
+}
+
+func TestSyncedMessage(t *testing.T) {
+	read := func(m msgsync.Message) SyncedMessage {
+		return syncedMessage("9990", SyncedConversation{ThreadID: "9991"}, m, map[string]model.ID{"AN": "9991"})
+	}
+	attached := func(kind int, a msgsync.Attachment) msgsync.Message {
+		return msgsync.Message{SenderID: "AN", Type: kind, Meta: msgsync.Meta{Attachments: []msgsync.Attachment{a}}}
+	}
+	if m := read(attached(0, msgsync.Attachment{Title: "chào"})); m.Data.MsgType != "webchat" || !m.Data.Content.IsText() || m.Data.Content.Text != "chào" {
+		t.Errorf("text: %+v", m)
+	}
+	styled := read(attached(0, msgsync.Attachment{Title: "chào", Action: "rtf", Params: `{"styles":[]}`}))
+	if a, ok := styled.Data.Content.Attachment(); !ok || a.Action != "rtf" || a.Title != "chào" || styled.Data.MsgType != "webchat" {
+		t.Errorf("text with styles: %+v", styled)
+	}
+	for kind, want := range map[int]string{4: "chat.photo", 6: "chat.voice", 19: "chat.video.msg", 22: "share.file", 20: "phone.20"} {
+		if m := read(attached(kind, msgsync.Attachment{})); m.Data.MsgType != want || m.Recalled {
+			t.Errorf("%d: %+v", kind, m)
+		}
+	}
+	if m := read(attached(36, msgsync.Attachment{})); !m.Recalled {
+		t.Errorf("recalled: %+v", m)
 	}
 }
 

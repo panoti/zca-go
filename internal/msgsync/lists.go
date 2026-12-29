@@ -6,6 +6,7 @@ import (
 	"io"
 	"math"
 	"strconv"
+	"strings"
 
 	"github.com/klauspost/compress/zstd"
 
@@ -267,6 +268,9 @@ type field struct {
 
 // id is empty for 0, which means that the phone doesn't know it.
 func (f field) id() model.ID {
+	if text := string(f.bytes); text != "" && text != "0" && strings.Trim(text, "0123456789") == "" {
+		return model.ID(text)
+	}
 	if f.value == 0 || f.value > math.MaxInt64 {
 		return ""
 	}

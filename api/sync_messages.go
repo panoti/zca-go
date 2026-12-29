@@ -72,12 +72,15 @@ type SyncMessagesOptions struct {
 	OnProgress func(SyncProgress)
 }
 
-// SyncedMessage is a message from the phone, in the form of a received one. Data.MsgID is empty if the phone doesn't know it.
+// SyncedMessage is a message from the phone, in the form of a received one. Data.MsgID is empty if the phone doesn't know it,
+// which is common; Data.CliMsgID is always there.
 type SyncedMessage struct {
 	model.Message
 	// PhoneType is the phone's number for the kind of message. Data.MsgType is made from it, and "phone.<number>" if we
 	// don't know it.
 	PhoneType int
+	// Recalled means that the message was taken back or deleted.
+	Recalled bool
 	// Status is 1 not sent, 2 being sent, 3 sent, 4 received, 5 seen.
 	Status int
 }
@@ -253,11 +256,18 @@ func syncedConversation(uid model.ID, chat msgsync.Conversation, messages []msgs
 	return result
 }
 
-// syncedTypes are the kinds of messages whose number we know, as wire.ClientMessageType has them.
+// syncedTypes are the phone's own numbers for the kinds of messages. They are not those of wire.ClientMessageType.
 var syncedTypes = map[int]string{
-	1: "webchat", 31: "chat.voice", 32: "chat.photo", 36: "chat.sticker", 37: "chat.doodle", 38: "chat.recommended",
-	43: "chat.location.new", 44: "chat.video.msg", 46: "share.file", 49: "chat.gif",
+	phoneText: "webchat", 2: "chat.photo", 3: "chat.photo", 4: "chat.photo", 6: "chat.voice", 10: "chat.sticker",
+	12: "chat.recommended", 18: "chat.location.new", 19: "chat.video.msg", 22: "share.file", 23: "chat.gif", 25: "chat.video.msg",
+	26: "group.poll", 31: "chat.photo",
 }
+
+const (
+	phoneText     = 0
+	phoneDeleted  = 33
+	phoneRecalled = 36
+)
 
 func syncedMessage(uid model.ID, chat SyncedConversation, m msgsync.Message, ids map[string]model.ID) SyncedMessage {
 	usual := func(id string) model.ID {
@@ -274,7 +284,12 @@ func syncedMessage(uid model.ID, chat SyncedConversation, m msgsync.Message, ids
 	if chat.Type == model.ThreadUser && sender != uid {
 		data.IDTo = uid
 	}
-	if len(m.Meta.Attachments) > 0 {
+	if m.Type == phoneText && (len(m.Meta.Attachments) == 0 || m.Meta.Attachments[0].Action != "rtf") {
+		// The phone puts the text into an attachment too.
+		if data.Content.Text == "" && len(m.Meta.Attachments) > 0 {
+			data.Content.Text = m.Meta.Attachments[0].Title
+		}
+	} else if len(m.Meta.Attachments) > 0 {
 		// The same names as in a live event.
 		a := m.Meta.Attachments[0]
 		object, err := wire.EncodeJSON(map[string]any{
@@ -285,7 +300,7 @@ func syncedMessage(uid model.ID, chat SyncedConversation, m msgsync.Message, ids
 		if err == nil {
 			data.Content = model.Content{Object: object}
 		}
-	} else if text := strings.TrimSpace(m.Content); m.Type != 1 && strings.HasPrefix(text, "{") && json.Valid([]byte(text)) {
+	} else if text := strings.TrimSpace(m.Content); strings.HasPrefix(text, "{") && json.Valid([]byte(text)) {
 		data.Content = model.Content{Object: json.RawMessage(text)}
 	}
 	for _, mention := range m.Meta.Mentions {
@@ -301,7 +316,7 @@ func syncedMessage(uid model.ID, chat SyncedConversation, m msgsync.Message, ids
 	}
 	return SyncedMessage{
 		Message:   model.Message{Type: chat.Type, ThreadID: chat.ThreadID, IsSelf: sender != "" && sender == uid, Data: data},
-		PhoneType: m.Type, Status: m.Status,
+		PhoneType: m.Type, Status: m.Status, Recalled: m.Type == phoneDeleted || m.Type == phoneRecalled,
 	}
 }
 
