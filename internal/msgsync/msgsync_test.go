@@ -27,7 +27,7 @@ func (k recordedKey) key(t *testing.T) *ecdh.PrivateKey {
 
 // The recordings are made with Zalo's own module, by upstream/record_sync.mjs.
 func TestDecrypt(t *testing.T) {
-	data, err := os.ReadFile("../../upstream/golden/msgsync.json")
+	data, err := os.ReadFile("testdata/recorded.json")
 	if err != nil {
 		t.Fatal(err)
 	}

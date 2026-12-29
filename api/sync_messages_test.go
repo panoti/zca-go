@@ -295,6 +295,30 @@ func TestSyncMessagesFails(t *testing.T) {
 		}
 	})
 
+	t.Run("only some chats", func(t *testing.T) {
+		t.Parallel()
+		client, phone := startPhone(t)
+		ended := make(chan SyncMessagesResponse, 1)
+		go func() {
+			result, err := client.SyncMessages(t.Context(), SyncMessagesOptions{MaxConversations: 1})
+			if err != nil {
+				t.Error(err)
+			}
+			ended <- result
+		}()
+		phone.send(phone.next(0), str(2, str(1, "AN")+num(2, 1)+num(4, 1))+str(2, str(1, "GR")+num(2, 2)+num(4, 2)))
+		phone.next(0)
+		r := phone.next(0)
+		if len(r.Request.Queries) != 1 || r.Request.Queries[0].Partition != "group/GR" {
+			t.Errorf("asked for %+v", r.Request.Queries)
+		}
+		phone.send(r, "")
+		phone.next(0)
+		if got := <-ended; len(got.Conversations) != 1 || got.Conversations[0].Type != model.ThreadGroup {
+			t.Errorf("got %+v", got)
+		}
+	})
+
 	t.Run("not listening", func(t *testing.T) {
 		client := login(t, fakezalo.New(t))
 		if _, err := client.SyncMessages(t.Context(), quick); !errors.Is(err, errs.ErrNotListening) {

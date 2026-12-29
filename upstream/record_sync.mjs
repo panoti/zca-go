@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
-const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "golden", "msgsync.json");
+const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "../internal/msgsync/testdata/recorded.json");
 
 async function download() {
     const site = "https://chat.zalo.me/";

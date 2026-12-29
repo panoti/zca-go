@@ -60,6 +60,8 @@ type SyncMessagesOptions struct {
 	From time.Time
 	// DeviceName is shown on the phone. Empty means "Chrome - Windows".
 	DeviceName string
+	// MaxConversations is how many chats to get, the ones with the newest messages. 0 means all.
+	MaxConversations int
 	// ConversationsOnly leaves out the messages.
 	ConversationsOnly bool
 	// ConfirmTimeout is how long the owner may take to say yes on the phone. 0 means 2 minutes.
@@ -154,6 +156,12 @@ func (c *Client) SyncMessages(ctx context.Context, options SyncMessagesOptions) 
 	names := slices.SortedFunc(maps.Keys(chats), func(a, b string) int {
 		return cmp.Or(chats[b].LastTS.Time().Compare(chats[a].LastTS.Time()), strings.Compare(a, b))
 	})
+	if options.MaxConversations > 0 && len(names) > options.MaxConversations {
+		for _, name := range names[options.MaxConversations:] {
+			delete(chats, name)
+		}
+		names = names[:options.MaxConversations]
+	}
 	options.OnProgress(SyncProgress{Conversations: len(names)})
 
 	messages := map[string][]msgsync.Message{}
