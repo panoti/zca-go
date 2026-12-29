@@ -113,7 +113,7 @@ func (p *phone) send(r phoneRequest, lists ...string) {
 			_, _ = w.Write(content)
 		})
 		p.signal("upload_batch", map[string]any{
-			"syncId": r.SyncID, "idx": i, "isLast": i == 1, "err": 0, "msgUrl": "https://" + place + "?sig=a%2Fb&b=1",
+			"syncId": r.SyncID, "idx": i, "isLast": i, "err": 0, "msgUrl": "https://" + place + "?sig=a%2Fb&b=1",
 			"batchType": 2 - i, "scopes": []any{},
 		})
 	}
@@ -253,6 +253,12 @@ func TestSyncMessagesFails(t *testing.T) {
 			p.signal("upload_batch", map[string]any{"syncId": r.SyncID, "idx": 0, "isLast": false, "batchType": 2})
 		}, want: errSyncStopped},
 		"refused": {play: func(*phone, phoneRequest) {}, refuse: 211},
+		"fails as a whole": {play: func(p *phone, r phoneRequest) {
+			p.signal("transfer_error", map[string]any{"syncId": r.SyncID, "errorCode": "211"})
+		}},
+		"no keys": {play: func(p *phone, r phoneRequest) {
+			p.signal("upload_batch", map[string]any{"syncId": r.SyncID, "idx": 0, "batchType": 2, "err": 211})
+		}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -292,6 +298,24 @@ func TestSyncMessagesFails(t *testing.T) {
 		// The last part of the phone was number 1, so number 2 came on top.
 		if got := <-ended; got.Failed != 1 || len(got.Conversations) != 1 {
 			t.Errorf("got %+v", got)
+		}
+	})
+
+	t.Run("nothing to send", func(t *testing.T) {
+		t.Parallel()
+		client, phone := startPhone(t)
+		ended := make(chan error, 1)
+		go func() {
+			result, err := client.SyncMessages(t.Context(), SyncMessagesOptions{})
+			if len(result.Conversations) != 0 {
+				t.Errorf("got %+v", result)
+			}
+			ended <- err
+		}()
+		phone.signal("upload_batch", map[string]any{"syncId": phone.next(0).SyncID, "isLast": "1"})
+		phone.next(0)
+		if err := <-ended; err != nil {
+			t.Error(err)
 		}
 	})
 

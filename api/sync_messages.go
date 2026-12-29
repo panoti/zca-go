@@ -323,15 +323,18 @@ type syncQuery struct {
 }
 
 type syncBatch struct {
-	Idx       *int      `json:"idx"`
-	IsLast    bool      `json:"isLast"`
-	Err       model.Int `json:"err"`
-	ErrorCode model.Int `json:"errorCode"`
-	MsgURL    string    `json:"msgUrl"`
+	// Numbers and flags come as 1, "1" or true.
+	Idx       *model.Int `json:"idx"`
+	IsLast    model.Int  `json:"isLast"`
+	Err       model.Int  `json:"err"`
+	ErrorCode model.Int  `json:"errorCode"`
+	MsgURL    string     `json:"msgUrl"`
 	// BatchType is 1 for messages and 2 for the part with the keys for them.
 	BatchType model.Int `json:"batchType"`
 	Status    model.Int `json:"status"`
 }
+
+const batchKeys = 2
 
 type syncSignal struct {
 	act   string
@@ -436,15 +439,24 @@ func (r *syncRun) collect(ctx context.Context, id string, signals <-chan syncSig
 		case "transfer_error":
 			batch.Err = cmp.Or(batch.ErrorCode, batch.Err, -1)
 		case "upload_batch":
+			batch.Err = cmp.Or(batch.Err, batch.ErrorCode)
 		default:
 			continue
 		}
+		if batch.Err != 0 && (batch.Idx == nil || batch.BatchType == batchKeys) {
+			// Not about one part, or about the one that the others can't be read without.
+			return nil, &errs.APIError{Code: int(batch.Err), Message: "the phone failed to send its data"}
+		}
 		if batch.Idx == nil {
+			if batch.IsLast != 0 {
+				total = len(batches) // nothing more comes
+			}
 			continue
 		}
-		batches[*batch.Idx] = batch
-		if batch.IsLast {
-			total = *batch.Idx + 1
+		index := int(*batch.Idx)
+		batches[index] = batch
+		if batch.IsLast != 0 {
+			total = index + 1
 		}
 		wait(r.options.BatchTimeout, errSyncStopped)
 	}
@@ -466,16 +478,16 @@ func (r *syncRun) read(ctx context.Context, batches []syncBatch, ephemeral *ecdh
 		}
 		answer, err := r.c.s.Do(ctx, session.Request{Method: http.MethodGet, URL: batch.MsgURL, Bare: true})
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("zalo: a file of the phone can't be fetched: %w", err)
 		}
 		if err := answer.Check(); err != nil {
-			return nil, err
+			return nil, fmt.Errorf("zalo: a file of the phone can't be fetched: %w", err)
 		}
 		parts, err := msgsync.Parts(answer.Body)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("zalo: a file of the phone can't be read: %w", err)
 		}
-		if batch.BatchType == 2 {
+		if batch.BatchType == batchKeys {
 			keys = append(keys, parts...)
 		} else {
 			messages = append(messages, parts...)
@@ -485,7 +497,7 @@ func (r *syncRun) read(ctx context.Context, batches []syncBatch, ephemeral *ecdh
 	for _, part := range keys {
 		s, data, err := msgsync.OpenMetadata(part, r.identity, ephemeral)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("zalo: the phone's keys can't be opened: %w", err)
 		}
 		if opened = s; len(data) > 0 {
 			plain = append(plain, data)
@@ -497,7 +509,7 @@ func (r *syncRun) read(ctx context.Context, batches []syncBatch, ephemeral *ecdh
 		}
 		data, err := opened.OpenMessage(part)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("zalo: the phone's data can't be decrypted: %w", err)
 		}
 		plain = append(plain, data)
 	}
