@@ -131,18 +131,8 @@ info, err := client.GetGroupInfo(ctx, groupID)
 
 ## Example
 
-Answer "ping" with "pong":
-
-```go
-client.Listen(ctx, func(event zca.Event) {
-	if m, ok := event.(*model.Message); ok && !m.IsSelf && m.Data.Content.Text == "ping" {
-		client.SendMessage(ctx, model.MessageContent{Msg: "pong"}, m.ThreadID, m.Type)
-	}
-})
-```
-
-Complete programs: [`examples/login`](examples/login/main.go) saves a session, [`examples/listen`](examples/listen/main.go) prints
-what arrives.
+- [`examples/login`](examples/login/main.go): log in with a QR code and save the session.
+- [`examples/listen`](examples/listen/main.go): log in with the saved session and print what arrives.
 
 ## Thanks
 
