@@ -1,0 +1,52 @@
+[
+  {
+    "title": "one person",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/mget-qr",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9991"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "two people",
+    "args": [
+      [
+        "9991",
+        "9992"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/mget-qr",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9991",
+            "9992"
+          ]
+        }
+      }
+    ]
+  }
+]

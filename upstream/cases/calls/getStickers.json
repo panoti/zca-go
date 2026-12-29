@@ -1,0 +1,4 @@
+[
+    {"title": "a word", "args": ["hello"], "answer": {"sugg_sticker": [{"sticker_id": 7}, {"sticker_id": 8}]}},
+    {"title": "no word", "args": [""]}
+]

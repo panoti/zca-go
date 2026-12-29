@@ -1,0 +1,26 @@
+[
+  {
+    "title": "a member",
+    "args": [
+      "9991",
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/change-owner",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "newAdminId": "9991",
+          "imei": "made-up-imei",
+          "language": "vi"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "title": "the first page",
+    "args": [
+      {},
+      "9998"
+    ],
+    "answer": {
+      "items": [
+        {
+          "boardType": 3,
+          "data": {
+            "question": "Made up?"
+          }
+        },
+        {
+          "boardType": 1,
+          "data": {
+            "params": "{\"title\":\"made up\"}"
+          }
+        }
+      ],
+      "count": 2
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-board.zalo.test/api/board/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "group_id": "9998",
+          "board_type": 0,
+          "page": 1,
+          "count": 20,
+          "last_id": 0,
+          "last_type": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      {
+        "page": 2,
+        "count": 5
+      },
+      "9998"
+    ],
+    "answer": {
+      "items": [
+        {
+          "boardType": 3,
+          "data": {
+            "question": "Made up?"
+          }
+        },
+        {
+          "boardType": 1,
+          "data": {
+            "params": {
+              "title": "made up"
+            }
+          }
+        }
+      ],
+      "count": 2
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-board.zalo.test/api/board/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "group_id": "9998",
+          "board_type": 0,
+          "page": 2,
+          "count": 5,
+          "last_id": 0,
+          "last_type": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

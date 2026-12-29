@@ -1,0 +1,4 @@
+[
+    {"title": "one person", "args": ["9991"]},
+    {"title": "two people", "args": [["9991", "9992"]]}
+]

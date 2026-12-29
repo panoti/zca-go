@@ -1,0 +1,24 @@
+[
+  {
+    "title": "one",
+    "args": [
+      7
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://auto-reply.zalo.test/api/autoreply/delete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "cliLang": "vi",
+          "id": 7
+        }
+      }
+    ]
+  }
+]

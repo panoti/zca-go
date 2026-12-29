@@ -1,0 +1,81 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/typing",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "destType": 3,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a page",
+    "args": [
+      "9991",
+      0,
+      5
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/typing",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "destType": 5,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group",
+    "args": [
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/typing",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to nobody",
+    "args": [
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "title": "for a person",
+    "args": [
+      {
+        "title": "made up",
+        "topicId": "9995"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/oneone/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "objectData": "{\"toUid\":\"9991\",\"type\":0,\"color\":-16777216,\"emoji\":\"\",\"startTime\":1750000000000,\"duration\":-1,\"params\":{\"title\":\"made up\"},\"needPin\":false,\"reminderId\":\"9995\",\"repeat\":0}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "for a person, everything set",
+    "args": [
+      {
+        "title": "made up",
+        "topicId": "9995",
+        "emoji": "🎂",
+        "startTime": 1750000900000,
+        "repeat": 2
+      },
+      "9991",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/oneone/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "objectData": "{\"toUid\":\"9991\",\"type\":0,\"color\":-16777216,\"emoji\":\"🎂\",\"startTime\":1750000900000,\"duration\":-1,\"params\":{\"title\":\"made up\"},\"needPin\":false,\"reminderId\":\"9995\",\"repeat\":2}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "for a group",
+    "args": [
+      {
+        "title": "made up",
+        "topicId": "9995"
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/topic/updatev2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "type": 0,
+          "color": -16777216,
+          "emoji": "",
+          "startTime": 1750000000000,
+          "duration": -1,
+          "params": "{\"title\":\"made up\"}",
+          "topicId": "9995",
+          "repeat": 0,
+          "imei": "made-up-imei",
+          "pinAct": 2
+        }
+      }
+    ]
+  },
+  {
+    "title": "for a group, everything set",
+    "args": [
+      {
+        "title": "made up",
+        "topicId": "9995",
+        "emoji": "🎂",
+        "startTime": 1750000900000,
+        "repeat": 3
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/topic/updatev2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "type": 0,
+          "color": -16777216,
+          "emoji": "🎂",
+          "startTime": 1750000900000,
+          "duration": -1,
+          "params": "{\"title\":\"made up\"}",
+          "topicId": "9995",
+          "repeat": 3,
+          "imei": "made-up-imei",
+          "pinAct": 2
+        }
+      }
+    ]
+  }
+]

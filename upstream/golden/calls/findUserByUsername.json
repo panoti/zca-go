@@ -1,0 +1,45 @@
+[
+  {
+    "title": "a name",
+    "args": [
+      "made.up"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/search/by-user-name",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "user_name": "made.up",
+          "avatar_size": 240
+        }
+      }
+    ]
+  },
+  {
+    "title": "a small picture",
+    "args": [
+      "made.up",
+      120
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/search/by-user-name",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "user_name": "made.up",
+          "avatar_size": 120
+        }
+      }
+    ]
+  }
+]

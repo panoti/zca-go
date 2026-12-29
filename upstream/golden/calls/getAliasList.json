@@ -1,0 +1,45 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://alias.zalo.test/api/alias/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 1,
+          "count": 100,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      20,
+      3
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://alias.zalo.test/api/alias/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 3,
+          "count": 20,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

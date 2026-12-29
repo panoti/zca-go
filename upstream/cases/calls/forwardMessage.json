@@ -1,0 +1,6 @@
+[
+    {"title": "to two people", "args": [{"message": "hello"}, ["9991", "9992"]]},
+    {"title": "to a group, from another chat", "args": [{"message": "hello", "ttl": 60000, "reference": {"id": "9990001", "ts": 1749999990000, "logSrcType": 1, "fwLvl": 1}}, ["9998"], 1]},
+    {"title": "no text", "args": [{"message": ""}, ["9991"]]},
+    {"title": "nobody", "args": [{"message": "hello"}, []]}
+]

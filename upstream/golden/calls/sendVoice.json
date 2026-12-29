@@ -1,0 +1,77 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      {
+        "voiceUrl": "https://files.example.test/a.m4a"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "HEAD",
+        "url": "https://files.example.test/a.m4a",
+        "query": {},
+        "params": null
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toId": "9991",
+          "ttl": 0,
+          "zsource": -1,
+          "msgType": 3,
+          "clientId": "1750000000000",
+          "msgInfo": "{\"voiceUrl\":\"https://files.example.test/a.m4a\",\"m4aUrl\":\"https://files.example.test/a.m4a\",\"fileSize\":4321}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group",
+    "args": [
+      {
+        "voiceUrl": "https://files.example.test/a.m4a",
+        "ttl": 60000
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "HEAD",
+        "url": "https://files.example.test/a.m4a",
+        "query": {},
+        "params": null
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "visibility": 0,
+          "ttl": 60000,
+          "zsource": -1,
+          "msgType": 3,
+          "clientId": "1750000000000",
+          "msgInfo": "{\"voiceUrl\":\"https://files.example.test/a.m4a\",\"m4aUrl\":\"https://files.example.test/a.m4a\",\"fileSize\":4321}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

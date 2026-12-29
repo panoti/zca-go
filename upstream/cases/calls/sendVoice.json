@@ -1,0 +1,4 @@
+[
+    {"title": "to a person", "args": [{"voiceUrl": "https://files.example.test/a.m4a"}, "9991"]},
+    {"title": "to a group", "args": [{"voiceUrl": "https://files.example.test/a.m4a", "ttl": 60000}, "9998", 1]}
+]

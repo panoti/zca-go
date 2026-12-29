@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -70,12 +71,28 @@ func (s *Session) NewClientID() int64 {
 // Settings are Zalo's own rules for its web client.
 type Settings struct {
 	Features struct {
-		Socket   SocketSettings `json:"socket"`
-		DRConfig *struct {
+		Socket SocketSettings `json:"socket"`
+		// ShareFile are the limits for files we send.
+		ShareFile ShareFile `json:"sharefile"`
+		DRConfig  *struct {
 			SupportMaintenance *model.Int `json:"supportMaintenance"`
 			BucketID           *model.Int `json:"bucketId"`
 		} `json:"dr_config"`
 	} `json:"features"`
+}
+
+// ShareFile are the limits for files we send.
+type ShareFile struct {
+	MaxFile           model.Int      `json:"max_file"`
+	MaxSizeV3         model.Int      `json:"max_size_share_file_v3"` // in megabytes
+	ChunkSize         model.Int      `json:"chunk_size_file"`
+	RestrictedExtFile model.JSONText `json:"restricted_ext_file"`
+}
+
+// Restricts says whether files with this ending are refused.
+func (s ShareFile) Restricts(extension string) bool {
+	var list []string
+	return json.Unmarshal(s.RestrictedExtFile, &list) == nil && slices.Contains(list, extension)
 }
 
 // SocketSettings say how the live connection behaves.

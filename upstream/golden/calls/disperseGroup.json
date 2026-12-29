@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a group",
+    "args": [
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/disperse",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

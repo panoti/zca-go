@@ -1,0 +1,4 @@
+[
+    {"title": "one group", "args": ["9991", "9998"]},
+    {"title": "two groups", "args": ["9991", ["9998", "9997"]]}
+]

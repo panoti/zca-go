@@ -1,0 +1,5 @@
+[
+    {"title": "one answer", "args": [9991, 1]},
+    {"title": "two answers", "args": [9991, [1, 2]]},
+    {"title": "take the vote back", "args": [9991, []]}
+]

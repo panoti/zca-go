@@ -1,0 +1,18 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/friend/getclosedfriends",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {}
+      }
+    ]
+  }
+]

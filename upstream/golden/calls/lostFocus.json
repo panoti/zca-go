@@ -1,0 +1,19 @@
+[
+  {
+    "title": "the call",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/changefgtobg",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {}
+      }
+    ]
+  }
+]

@@ -18,9 +18,16 @@ const out = path.resolve(process.argv[3] ?? path.join(here, "golden"));
 const load = (file) => import(pathToFileURL(path.join(root, "dist", file)).href);
 const need = createRequire(path.join(root, "package.json"));
 
+// Some calls use the local time.
+process.env.TZ = "UTC";
 const NOW = 1750000000000;
 const RealDate = Date;
 globalThis.fetch = () => { throw new Error("no network while recording"); };
+globalThis.Date = class extends Date {
+    constructor(...args) {
+        super(...(args.length ? args : [NOW]));
+    }
+};
 Date.now = () => NOW;
 Math.random = () => 0.42;
 
@@ -58,7 +65,7 @@ function newContext(requests, answer) {
         settings: {
             features: {
                 socket: { retries: {}, close_and_retry_codes: [], rotate_error_codes: [], ping_interval: 1e6 },
-                sharefile: { max_file: 50, max_size_share_file_v3: 1000, chunk_size_file: 4, restricted_ext_file: [] },
+                sharefile: { max_file: 50, max_size_share_file_v3: 1000, chunk_size_file: 4, restricted_ext_file: ["exe"] },
             },
         },
     });
@@ -68,12 +75,39 @@ function newContext(requests, answer) {
         const query = Object.fromEntries(u.searchParams);
         const request = { method: options.method ?? "GET", url: u.origin + u.pathname, query };
         if (options.body instanceof URLSearchParams) request.form = Object.fromEntries(options.body);
-        else if (options.body) request.body = "other";
+        else if (options.body) request.file = readFile(options);
         request.headers = Object.fromEntries(new Headers(options.headers).entries());
         requests.push(request);
         return answer(request);
     };
     return ctx;
+}
+
+/** The one file in a multipart body. */
+function readFile({ headers, body }) {
+    const boundary = "--" + /boundary=(.*)$/.exec(headers["content-type"])[1];
+    const text = body.toString("latin1");
+    const start = text.indexOf("\r\n\r\n") + 4;
+    const head = Buffer.from(text.slice(0, start), "latin1").toString();
+    const content = body.subarray(start, text.lastIndexOf("\r\n" + boundary));
+    return {
+        field: / name="([^"]*)"/.exec(head)[1],
+        name: /filename="([^"]*)"/.exec(head)[1],
+        type: /Content-Type: (.*)\r/i.exec(head)[1],
+        md5: crypto.createHash("md5").update(content).digest("hex"),
+    };
+}
+
+/** Cases are JSON. "$undefined" is a missing argument, {"$file": name, "size": n} a file that has n times the letter a. */
+function toArguments(value) {
+    if (value === "$undefined") return undefined;
+    if (Array.isArray(value)) return value.map(toArguments);
+    if (value === null || typeof value != "object") return value;
+    if ("$file" in value) {
+        const { $file: filename, size, width, height } = value;
+        return { data: Buffer.alloc(size, "a"), filename, metadata: { totalSize: size, width, height } };
+    }
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toArguments(v)]));
 }
 
 const json = (value, init) => new Response(JSON.stringify(value), { headers: { "content-type": "application/json" }, ...init });
@@ -98,16 +132,29 @@ async function recordCalls() {
     for (const file of names) {
         const name = file.slice(0, -5);
         const recorded = [];
-        for (const { title, args } of readCase(`calls/${file}`)) {
+        for (const { title, args, answer, plain } of readCase(`calls/${file}`)) {
             const requests = [];
-            const ctx = newContext(requests, () => json({ error_code: 0, data: utils.encodeAES(SECRET, '{"error_code":0,"data":{}}') }));
+            const data = { error_code: 0, data: answer ?? {} };
+            const ctx = newContext(requests, (r) => {
+                if (r.method == "HEAD") return new Response(null, { headers: { "content-length": "4321" } });
+                return json(plain ? data : { error_code: 0, data: utils.encodeAES(SECRET, JSON.stringify(data)) });
+            });
+            ctx.loginInfo = { send2me_id: "9995" };
+            // Zalo says over the live connection that a file has arrived.
+            const files = setInterval(() => {
+                for (const [fileId, done] of ctx.uploadCallbacks) {
+                    ctx.uploadCallbacks.delete(fileId);
+                    done({ fileId, fileUrl: `https://files.zalo.test/${fileId}` });
+                }
+            }, 1);
             const api = new API(ctx, services, ["wss://ws.zalo.test/"]);
             if (typeof api[name] != "function") throw new Error(`zca-js has no call ${name}`);
             let error;
-            await api[name](...structuredClone(args)).catch((e) => (error = e));
+            await api[name](...args.map(toArguments)).catch((e) => (error = e));
+            clearInterval(files);
             // A call that is refused before anything is sent is a result too; anything else is a broken case.
             if (error && requests.length > 0) throw error;
-            recorded.push({ title, args, refused: !!error, requests: requests.map((r) => comparable(r, { params: true })) });
+            recorded.push({ title, args, answer, plain, refused: !!error, requests: requests.map((r) => comparable(r, { params: true })) });
         }
         write(`calls/${file}`, recorded);
     }

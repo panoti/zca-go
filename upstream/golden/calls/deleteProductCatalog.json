@@ -1,0 +1,33 @@
+[
+  {
+    "title": "two",
+    "args": [
+      {
+        "productIds": [
+          "9993",
+          "9994"
+        ],
+        "catalogId": "9995"
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/product/mdelete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "product_ids": [
+            "9993",
+            "9994"
+          ],
+          "catalog_id": "9995"
+        }
+      }
+    ]
+  }
+]

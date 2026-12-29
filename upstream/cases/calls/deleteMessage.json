@@ -1,0 +1,7 @@
+[
+    {"title": "for us, in a chat", "args": [{"data": {"cliMsgId": "9990002", "msgId": "9990001", "uidFrom": "9991"}, "threadId": "9991"}, true]},
+    {"title": "for us, in a group", "args": [{"data": {"cliMsgId": "9990002", "msgId": "9990001", "uidFrom": "9991"}, "threadId": "9998", "type": 1}, true]},
+    {"title": "for everyone, in a group", "args": [{"data": {"cliMsgId": "9990002", "msgId": "9990001", "uidFrom": "9991"}, "threadId": "9998", "type": 1}, false]},
+    {"title": "for everyone, in a chat", "args": [{"data": {"cliMsgId": "9990002", "msgId": "9990001", "uidFrom": "9991"}, "threadId": "9991"}]},
+    {"title": "an own one for everyone", "args": [{"data": {"cliMsgId": "9990002", "msgId": "9990001", "uidFrom": "999000000000000001"}, "threadId": "9998", "type": 1}]}
+]

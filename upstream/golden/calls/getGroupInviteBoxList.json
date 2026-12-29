@@ -1,0 +1,57 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "mpage": 1,
+          "page": 0,
+          "invPerPage": 12,
+          "mcount": 10,
+          "lastGroupId": null,
+          "avatar_size": 120,
+          "member_avatar_size": 120
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      {
+        "mpage": 2,
+        "page": 3,
+        "invPerPage": 4,
+        "mcount": 5
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "mpage": 2,
+          "page": 3,
+          "invPerPage": 4,
+          "mcount": 5,
+          "lastGroupId": null,
+          "avatar_size": 120,
+          "member_avatar_size": 120
+        }
+      }
+    ]
+  }
+]

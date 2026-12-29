@@ -1,0 +1,153 @@
+[
+  {
+    "title": "for us, in a chat",
+    "args": [
+      {
+        "data": {
+          "cliMsgId": "9990002",
+          "msgId": "9990001",
+          "uidFrom": "9991"
+        },
+        "threadId": "9991"
+      },
+      true
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/delete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "cliMsgId": 1750000000000,
+          "msgs": [
+            {
+              "cliMsgId": "9990002",
+              "globalMsgId": "9990001",
+              "ownerId": "9991",
+              "destId": "9991"
+            }
+          ],
+          "onlyMe": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "for us, in a group",
+    "args": [
+      {
+        "data": {
+          "cliMsgId": "9990002",
+          "msgId": "9990001",
+          "uidFrom": "9991"
+        },
+        "threadId": "9998",
+        "type": 1
+      },
+      true
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/deletemsg",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "cliMsgId": 1750000000000,
+          "msgs": [
+            {
+              "cliMsgId": "9990002",
+              "globalMsgId": "9990001",
+              "ownerId": "9991",
+              "destId": "9998"
+            }
+          ],
+          "onlyMe": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "for everyone, in a group",
+    "args": [
+      {
+        "data": {
+          "cliMsgId": "9990002",
+          "msgId": "9990001",
+          "uidFrom": "9991"
+        },
+        "threadId": "9998",
+        "type": 1
+      },
+      false
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/deletemsg",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "cliMsgId": 1750000000000,
+          "msgs": [
+            {
+              "cliMsgId": "9990002",
+              "globalMsgId": "9990001",
+              "ownerId": "9991",
+              "destId": "9998"
+            }
+          ],
+          "onlyMe": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "for everyone, in a chat",
+    "args": [
+      {
+        "data": {
+          "cliMsgId": "9990002",
+          "msgId": "9990001",
+          "uidFrom": "9991"
+        },
+        "threadId": "9991"
+      }
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "an own one for everyone",
+    "args": [
+      {
+        "data": {
+          "cliMsgId": "9990002",
+          "msgId": "9990001",
+          "uidFrom": "999000000000000001"
+        },
+        "threadId": "9998",
+        "type": 1
+      }
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

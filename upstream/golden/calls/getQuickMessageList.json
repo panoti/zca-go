@@ -1,0 +1,22 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://quick-message.zalo.test/api/quickmessage/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "version": 0,
+          "lang": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

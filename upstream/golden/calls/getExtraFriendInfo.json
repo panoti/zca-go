@@ -1,0 +1,62 @@
+[
+  {
+    "title": "one friend",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/context/multiget",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9991"
+          ],
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two friends",
+    "args": [
+      [
+        "9991",
+        "9992"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/context/multiget",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9991",
+            "9992"
+          ],
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "nobody",
+    "args": [
+      "$undefined"
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

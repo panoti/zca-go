@@ -1,0 +1,4 @@
+[
+    {"title": "one friend", "args": ["9991"]},
+    {"title": "two friends", "args": [["9991", "9992"]]}
+]

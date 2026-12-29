@@ -1,0 +1,23 @@
+[
+  {
+    "title": "a set",
+    "args": [
+      7
+    ],
+    "answer": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/category/sticker_detail",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "cid": 7
+        }
+      }
+    ]
+  }
+]

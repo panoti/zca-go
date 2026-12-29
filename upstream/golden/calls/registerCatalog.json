@@ -1,0 +1,44 @@
+[
+  {
+    "title": "on",
+    "args": [
+      true
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/catalog/register",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "enable": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "off",
+    "args": [
+      false
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/catalog/register",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "enable": 0
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+    {"title": "to a person", "args": [{"id": 7, "cateId": 0, "type": 7}, "9991"]},
+    {"title": "to a group", "args": [{"id": 7, "cateId": 3, "type": 7}, "9998", 1]},
+    {"title": "no sticker", "args": [{"id": 0, "cateId": 3, "type": 7}, "9998", 1]},
+    {"title": "no type", "args": [{"id": 7, "cateId": 3, "type": 0}, "9998", 1]},
+    {"title": "no chat", "args": [{"id": 7, "cateId": 3, "type": 7}, ""]}
+]

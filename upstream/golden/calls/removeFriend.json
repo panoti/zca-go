@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a friend",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fid": "9991",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

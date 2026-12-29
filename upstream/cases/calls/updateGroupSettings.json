@@ -1,0 +1,5 @@
+[
+    {"title": "everything off", "args": [{}, "9998"]},
+    {"title": "name and history", "args": [{"blockName": true, "enableMsgHistory": true, "lockCreatePoll": true, "lockViewMember": true}, "9998"]},
+    {"title": "the others", "args": [{"signAdminMsg": true, "setTopicOnly": true, "joinAppr": true, "lockCreatePost": true, "lockSendMsg": true}, "9998"]}
+]

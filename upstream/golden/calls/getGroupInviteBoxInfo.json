@@ -1,0 +1,72 @@
+[
+  {
+    "title": "a group",
+    "args": [
+      {
+        "groupId": "9998"
+      }
+    ],
+    "answer": {
+      "groupInfo": {
+        "groupId": "9998",
+        "topic": {
+          "params": "{\"title\":\"made up\",\"extra\":\"{\\\"a\\\":1}\"}"
+        }
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/inv-info",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grId": "9998",
+          "mcount": 10,
+          "mpage": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "the next members",
+    "args": [
+      {
+        "groupId": "9998",
+        "mpage": 2,
+        "mcount": 5
+      }
+    ],
+    "answer": {
+      "groupInfo": {
+        "topic": {
+          "params": {
+            "title": "made up",
+            "extra": {
+              "a": 1
+            }
+          }
+        }
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/inv-info",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grId": "9998",
+          "mcount": 5,
+          "mpage": 2
+        }
+      }
+    ]
+  }
+]

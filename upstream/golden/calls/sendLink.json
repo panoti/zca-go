@@ -1,0 +1,192 @@
+[
+  {
+    "title": "only the link",
+    "args": [
+      {
+        "link": "https://example.test/a"
+      },
+      "9991"
+    ],
+    "answer": {
+      "data": {
+        "thumb": "https://example.test/t",
+        "title": "made up",
+        "desc": "a page",
+        "src": "example.test",
+        "href": "https://example.test/a",
+        "media": {
+          "type": 0,
+          "count": 0,
+          "mediaTitle": ""
+        }
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://file.zalo.test/api/message/parselink",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://example.test/a",
+          "version": 1,
+          "imei": "made-up-imei"
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/link",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msg": "https://example.test/a",
+          "href": "https://example.test/a",
+          "src": "example.test",
+          "title": "made up",
+          "desc": "a page",
+          "thumb": "https://example.test/t",
+          "type": 2,
+          "media": "{\"type\":0,\"count\":0,\"mediaTitle\":\"\"}",
+          "ttl": 0,
+          "clientId": 1750000000000,
+          "toId": "9991",
+          "mentionInfo": ""
+        }
+      }
+    ]
+  },
+  {
+    "title": "with a text to a group",
+    "args": [
+      {
+        "link": "https://example.test/a",
+        "msg": "look:",
+        "ttl": 60000
+      },
+      "9998",
+      1
+    ],
+    "answer": {
+      "data": {
+        "thumb": "",
+        "title": "made up",
+        "desc": "",
+        "src": "example.test",
+        "href": "https://example.test/a",
+        "media": {
+          "type": 0
+        }
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://file.zalo.test/api/message/parselink",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://example.test/a",
+          "version": 1,
+          "imei": "made-up-imei"
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/sendlink",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msg": "look: https://example.test/a",
+          "href": "https://example.test/a",
+          "src": "example.test",
+          "title": "made up",
+          "desc": "",
+          "thumb": "",
+          "type": 2,
+          "media": "{\"type\":0}",
+          "ttl": 60000,
+          "clientId": 1750000000000,
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "the text has the link",
+    "args": [
+      {
+        "link": "https://example.test/a",
+        "msg": "https://example.test/a is good"
+      },
+      "9998",
+      1
+    ],
+    "answer": {
+      "data": {
+        "thumb": "",
+        "title": "made up",
+        "desc": "",
+        "src": "example.test",
+        "href": "https://example.test/a",
+        "media": {
+          "type": 0
+        }
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://file.zalo.test/api/message/parselink",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://example.test/a",
+          "version": 1,
+          "imei": "made-up-imei"
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/sendlink",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msg": "https://example.test/a is good",
+          "href": "https://example.test/a",
+          "src": "example.test",
+          "title": "made up",
+          "desc": "",
+          "thumb": "",
+          "type": 2,
+          "media": "{\"type\":0}",
+          "ttl": 0,
+          "clientId": 1750000000000,
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

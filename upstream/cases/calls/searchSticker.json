@@ -1,0 +1,4 @@
+[
+    {"title": "a word", "args": ["hello"], "answer": []},
+    {"title": "only a few", "args": ["hello", 5], "answer": []}
+]

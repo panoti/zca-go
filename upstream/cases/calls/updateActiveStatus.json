@@ -1,0 +1,4 @@
+[
+    {"title": "online", "args": [true]},
+    {"title": "offline", "args": [false]}
+]

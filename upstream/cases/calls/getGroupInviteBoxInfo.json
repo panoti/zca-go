@@ -1,0 +1,4 @@
+[
+    {"title": "a group", "args": [{"groupId": "9998"}], "answer": {"groupInfo": {"groupId": "9998", "topic": {"params": "{\"title\":\"made up\",\"extra\":\"{\\\"a\\\":1}\"}"}}}},
+    {"title": "the next members", "args": [{"groupId": "9998", "mpage": 2, "mcount": 5}], "answer": {"groupInfo": {"topic": {"params": {"title": "made up", "extra": {"a": 1}}}}}}
+]

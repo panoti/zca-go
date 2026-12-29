@@ -1,0 +1,6 @@
+[
+    {"title": "accents", "args": [{"binBank": 970425, "numAccBank": "0000000001", "nameAccBank": "Đặng  Thị-Mỹ Ướt đỗ"}]},
+    {"title": "accents on their own", "args": [{"binBank": 970425, "numAccBank": "0000000001", "nameAccBank": "Nguyễn Giả"}]},
+    {"title": "other letters", "args": [{"binBank": 970425, "numAccBank": "0000000001", "nameAccBank": "Jürgen Ñandú 7, 東"}]},
+    {"title": "too short", "args": [{"binBank": 970425, "numAccBank": "0000000001", "nameAccBank": "An"}]}
+]

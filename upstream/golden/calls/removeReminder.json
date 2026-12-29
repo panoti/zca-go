@@ -1,0 +1,50 @@
+[
+  {
+    "title": "for a person",
+    "args": [
+      "9995",
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/oneone/remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "uid": "9991",
+          "reminderId": "9995"
+        }
+      }
+    ]
+  },
+  {
+    "title": "for a group",
+    "args": [
+      "9995",
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/topic/remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "topicId": "9995",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+[
+    {"title": "for a person", "args": [{"title": "made up"}, "9991"]},
+    {"title": "for a person, everything set", "args": [{"title": "made up", "emoji": "🎂", "startTime": 1750000900000, "repeat": 2}, "9991", 0]},
+    {"title": "for a group", "args": [{"title": "made up"}, "9998", 1]},
+    {"title": "for a group, everything set", "args": [{"title": "made up", "emoji": "🎂", "startTime": 1750000900000, "repeat": 3}, "9998", 1]}
+]

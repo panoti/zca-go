@@ -1,0 +1,53 @@
+[
+  {
+    "title": "one id",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/gid/encrypt",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "noiseUids": "[\"9991\"]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two ids",
+    "args": [
+      [
+        "9991",
+        "9992"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/gid/encrypt",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "noiseUids": "[\"9991\",\"9992\"]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no id",
+    "args": [
+      "$undefined"
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

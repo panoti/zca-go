@@ -1,0 +1,111 @@
+[
+  {
+    "title": "from a person",
+    "args": [
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "999000000000000001",
+          "msgType": "webchat",
+          "st": 3,
+          "at": 0,
+          "cmd": 501,
+          "ts": "1749999990000"
+        }
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/seenv2",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgInfos": "{\"data\":[{\"cmi\":\"9990002\",\"gmi\":\"9990001\",\"si\":\"9991\",\"di\":\"0\",\"mt\":\"webchat\",\"st\":0,\"at\":0,\"cmd\":0,\"ts\":0}],\"senderId\":\"9991\"}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "in a group",
+    "args": [
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "9998",
+          "msgType": "webchat",
+          "st": 3,
+          "at": 0,
+          "cmd": 521,
+          "ts": "1749999990000"
+        }
+      ],
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/seenv2",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgInfos": "{\"data\":[{\"cmi\":\"9990002\",\"gmi\":\"9990001\",\"si\":\"9991\",\"di\":\"9998\",\"mt\":\"webchat\",\"st\":0,\"at\":0,\"cmd\":0,\"ts\":0}],\"grid\":\"9998\"}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two people",
+    "args": [
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "999000000000000001",
+          "msgType": "webchat",
+          "st": 0,
+          "at": 0,
+          "cmd": 0,
+          "ts": "1"
+        },
+        {
+          "msgId": "9990003",
+          "cliMsgId": "9990004",
+          "uidFrom": "9992",
+          "idTo": "999000000000000001",
+          "msgType": "webchat",
+          "st": 0,
+          "at": 0,
+          "cmd": 0,
+          "ts": "1"
+        }
+      ]
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "none",
+    "args": [
+      []
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

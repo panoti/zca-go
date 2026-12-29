@@ -1,0 +1,54 @@
+[
+  {
+    "title": "one person",
+    "args": [
+      "9991",
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/blockedmems/remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "members": [
+            "9991"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "two people",
+    "args": [
+      [
+        "9991",
+        "9992"
+      ],
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/blockedmems/remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "members": [
+            "9991",
+            "9992"
+          ]
+        }
+      }
+    ]
+  }
+]

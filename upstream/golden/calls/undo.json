@@ -1,0 +1,61 @@
+[
+  {
+    "title": "in a chat",
+    "args": [
+      {
+        "msgId": "9990001",
+        "cliMsgId": "9990002"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/undo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgId": "9990001",
+          "clientId": 1750000000000,
+          "cliMsgIdUndo": "9990002",
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "in a group",
+    "args": [
+      {
+        "msgId": "9990001",
+        "cliMsgId": "9990002"
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/undomsg",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgId": "9990001",
+          "clientId": 1750000000000,
+          "cliMsgIdUndo": "9990002",
+          "grid": "9998",
+          "visibility": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

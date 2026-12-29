@@ -1,0 +1,18 @@
+[
+  {
+    "title": "the call",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://conversation.zalo.test/api/hiddenconvers/reset",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {}
+      }
+    ]
+  }
+]

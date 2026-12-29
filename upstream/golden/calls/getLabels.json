@@ -1,0 +1,25 @@
+[
+  {
+    "title": "one label",
+    "args": [],
+    "answer": {
+      "labelData": "[{\"id\":1,\"text\":\"Work\"}]",
+      "version": 3,
+      "lastUpdateTime": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://label.zalo.test/api/convlabel/get",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

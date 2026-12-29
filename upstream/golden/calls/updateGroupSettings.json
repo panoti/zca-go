@@ -1,0 +1,118 @@
+[
+  {
+    "title": "everything off",
+    "args": [
+      {},
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/setting/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "blockName": 0,
+          "signAdminMsg": 0,
+          "setTopicOnly": 0,
+          "enableMsgHistory": 0,
+          "joinAppr": 0,
+          "lockCreatePost": 0,
+          "lockCreatePoll": 0,
+          "lockSendMsg": 0,
+          "lockViewMember": 0,
+          "bannFeature": 0,
+          "dirtyMedia": 0,
+          "banDuration": 0,
+          "blocked_members": [],
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "name and history",
+    "args": [
+      {
+        "blockName": true,
+        "enableMsgHistory": true,
+        "lockCreatePoll": true,
+        "lockViewMember": true
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/setting/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "blockName": 1,
+          "signAdminMsg": 0,
+          "setTopicOnly": 0,
+          "enableMsgHistory": 1,
+          "joinAppr": 0,
+          "lockCreatePost": 0,
+          "lockCreatePoll": 1,
+          "lockSendMsg": 0,
+          "lockViewMember": 1,
+          "bannFeature": 0,
+          "dirtyMedia": 0,
+          "banDuration": 0,
+          "blocked_members": [],
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "the others",
+    "args": [
+      {
+        "signAdminMsg": true,
+        "setTopicOnly": true,
+        "joinAppr": true,
+        "lockCreatePost": true,
+        "lockSendMsg": true
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/setting/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "blockName": 0,
+          "signAdminMsg": 1,
+          "setTopicOnly": 1,
+          "enableMsgHistory": 0,
+          "joinAppr": 1,
+          "lockCreatePost": 1,
+          "lockCreatePoll": 0,
+          "lockSendMsg": 1,
+          "lockViewMember": 0,
+          "bannFeature": 0,
+          "dirtyMedia": 0,
+          "banDuration": 0,
+          "blocked_members": [],
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

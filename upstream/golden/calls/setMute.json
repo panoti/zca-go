@@ -1,0 +1,120 @@
+[
+  {
+    "title": "a person forever",
+    "args": [
+      "$undefined",
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/setmute",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "duration": -1,
+          "action": 1,
+          "startTime": 1750000000,
+          "muteType": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a group for an hour",
+    "args": [
+      {
+        "duration": 3600
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/setmute",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9998",
+          "duration": 3600,
+          "action": 1,
+          "startTime": 1750000000,
+          "muteType": 2,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "until the morning",
+    "args": [
+      {
+        "duration": "until8AM",
+        "action": 1
+      },
+      "9991",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/setmute",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "duration": 60800,
+          "action": 1,
+          "startTime": 1750000000,
+          "muteType": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "off",
+    "args": [
+      {
+        "duration": 3600,
+        "action": 3
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/setmute",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "duration": -1,
+          "action": 3,
+          "startTime": 1750000000,
+          "muteType": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

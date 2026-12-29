@@ -1,0 +1,52 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/catalog/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "version_list_catalog": 0,
+          "limit": 20,
+          "last_product_id": -1,
+          "page": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      {
+        "limit": 5,
+        "lastProductId": 9993,
+        "page": 2
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/catalog/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "version_list_catalog": 0,
+          "limit": 5,
+          "last_product_id": 9993,
+          "page": 2
+        }
+      }
+    ]
+  }
+]

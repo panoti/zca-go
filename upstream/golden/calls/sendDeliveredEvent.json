@@ -1,0 +1,125 @@
+[
+  {
+    "title": "from a person",
+    "args": [
+      false,
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "999000000000000001",
+          "msgType": "webchat",
+          "st": 3,
+          "at": 0,
+          "cmd": 501,
+          "ts": "1749999990000"
+        }
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/deliveredv2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgInfos": "{\"seen\":0,\"data\":[{\"cmi\":\"9990002\",\"gmi\":\"9990001\",\"si\":\"9991\",\"di\":\"0\",\"mt\":\"webchat\",\"st\":0,\"at\":0,\"cmd\":0,\"ts\":0}]}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two in a group, seen",
+    "args": [
+      true,
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "9998",
+          "msgType": "webchat",
+          "st": 3,
+          "at": 0,
+          "cmd": 521,
+          "ts": "1749999990000"
+        },
+        {
+          "msgId": "9990003",
+          "cliMsgId": "9990004",
+          "uidFrom": "9992",
+          "idTo": "9998",
+          "msgType": "chat.photo",
+          "st": 3,
+          "at": 0,
+          "cmd": 521,
+          "ts": 1749999990000
+        }
+      ],
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/deliveredv2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "msgInfos": "{\"seen\":1,\"data\":[{\"cmi\":\"9990002\",\"gmi\":\"9990001\",\"si\":\"9991\",\"di\":\"9998\",\"mt\":\"webchat\",\"st\":0,\"at\":0,\"cmd\":0,\"ts\":0},{\"cmi\":\"9990004\",\"gmi\":\"9990003\",\"si\":\"9992\",\"di\":\"9998\",\"mt\":\"chat.photo\",\"st\":0,\"at\":0,\"cmd\":0,\"ts\":0}],\"grid\":\"9998\"}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two groups",
+    "args": [
+      false,
+      [
+        {
+          "msgId": "9990001",
+          "cliMsgId": "9990002",
+          "uidFrom": "9991",
+          "idTo": "9998",
+          "msgType": "webchat",
+          "st": 0,
+          "at": 0,
+          "cmd": 0,
+          "ts": "1"
+        },
+        {
+          "msgId": "9990003",
+          "cliMsgId": "9990004",
+          "uidFrom": "9992",
+          "idTo": "9997",
+          "msgType": "webchat",
+          "st": 0,
+          "at": 0,
+          "cmd": 0,
+          "ts": "1"
+        }
+      ],
+      1
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "none",
+    "args": [
+      false,
+      []
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

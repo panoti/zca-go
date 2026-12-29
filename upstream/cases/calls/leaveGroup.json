@@ -1,0 +1,4 @@
+[
+    {"title": "a group", "args": ["9998"]},
+    {"title": "silently", "args": ["9998", true]}
+]

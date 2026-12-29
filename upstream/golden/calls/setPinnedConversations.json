@@ -1,0 +1,57 @@
+[
+  {
+    "title": "pin a person",
+    "args": [
+      true,
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/pinconvers/updatev2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "actionType": 1,
+          "conversations": [
+            "u9991"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "let two groups go",
+    "args": [
+      false,
+      [
+        "9998",
+        "9997"
+      ],
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/pinconvers/updatev2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "actionType": 2,
+          "conversations": [
+            "g9998",
+            "g9997"
+          ]
+        }
+      }
+    ]
+  }
+]

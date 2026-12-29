@@ -1,0 +1,29 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      "hello",
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/sendreq",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "msg": "hello",
+          "reqsrc": 30,
+          "imei": "made-up-imei",
+          "language": "vi",
+          "srcParams": "{\"uidTo\":\"9991\"}"
+        }
+      }
+    ]
+  }
+]

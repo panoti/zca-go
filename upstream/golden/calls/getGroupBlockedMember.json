@@ -1,0 +1,53 @@
+[
+  {
+    "title": "the first page",
+    "args": [
+      {},
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/blockedmems/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "page": 1,
+          "count": 50,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      {
+        "page": 2,
+        "count": 10
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/blockedmems/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "page": 2,
+          "count": 10,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

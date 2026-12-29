@@ -1,0 +1,53 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      86400000,
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/autodelete/updateConvers",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "threadId": "9991",
+          "isGroup": 0,
+          "ttl": 86400000,
+          "clientLang": "vi"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a group",
+    "args": [
+      0,
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/autodelete/updateConvers",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "threadId": "9998",
+          "isGroup": 1,
+          "ttl": 0,
+          "clientLang": "vi"
+        }
+      }
+    ]
+  }
+]

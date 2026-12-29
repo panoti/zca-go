@@ -1,0 +1,4 @@
+[
+    {"title": "the first page", "args": [{}, "9998"], "answer": {"items": [{"boardType": 3, "data": {"question": "Made up?"}}, {"boardType": 1, "data": {"params": "{\"title\":\"made up\"}"}}], "count": 2}},
+    {"title": "another page", "args": [{"page": 2, "count": 5}, "9998"], "answer": {"items": [{"boardType": 3, "data": {"question": "Made up?"}}, {"boardType": 1, "data": {"params": {"title": "made up"}}}], "count": 2}}
+]

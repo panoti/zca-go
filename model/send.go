@@ -77,4 +77,7 @@ type MessageContent struct {
 	Mentions []Mention `json:"mentions,omitempty"`
 	// TTL is the time in milliseconds after which the message disappears. 0 means never.
 	TTL int `json:"ttl,omitempty"`
+	// Attachments are files to send with the text. The text becomes the caption of a single picture, otherwise it is a
+	// message of its own. A Quote needs a text.
+	Attachments []AttachmentSource `json:"-"`
 }

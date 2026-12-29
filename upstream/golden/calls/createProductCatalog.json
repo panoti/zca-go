@@ -1,0 +1,94 @@
+[
+  {
+    "title": "no picture",
+    "args": [
+      {
+        "catalogId": "9995",
+        "productName": "made up",
+        "price": "1000",
+        "description": "a thing"
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/product/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "product_name": "made up",
+          "price": "1000",
+          "description": "a thing",
+          "product_photos": [],
+          "catalog_id": "9995",
+          "currency_unit": "₫",
+          "create_time": 1750000000000
+        }
+      }
+    ]
+  },
+  {
+    "title": "two pictures",
+    "args": [
+      {
+        "catalogId": "9995",
+        "productName": "made up",
+        "price": "1000",
+        "description": "a thing",
+        "product_photos": [
+          "https://photo.zalo.test/1",
+          "https://photo.zalo.test/2"
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/product/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "product_name": "made up",
+          "price": "1000",
+          "description": "a thing",
+          "product_photos": [
+            "https://photo.zalo.test/1",
+            "https://photo.zalo.test/2"
+          ],
+          "catalog_id": "9995",
+          "currency_unit": "₫",
+          "create_time": 1750000000000
+        }
+      }
+    ]
+  },
+  {
+    "title": "too many pictures",
+    "args": [
+      {
+        "catalogId": "9995",
+        "productName": "made up",
+        "price": "1000",
+        "description": "a thing",
+        "product_photos": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

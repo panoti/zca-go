@@ -16,29 +16,55 @@ type SendMessageResult struct {
 	MsgID model.ID `json:"msgId"`
 }
 
-// SendMessageResponse is the answer of SendMessage.
+// SendMessageResponse is the answer of SendMessage. Message is nil if there was no text of its own.
 type SendMessageResponse struct {
 	Message *SendMessageResult
+	// Attachments are the messages with the files: first all others, then the GIFs.
+	Attachments []SendMessageResult
 }
 
-// SendMessage sends a text to a person or a group. The message also comes back through Listen, sometimes before
-// SendMessage returns.
+// SendMessage sends a text, files or both to a person or a group. The message also comes back through Listen, sometimes
+// before SendMessage returns. If an error comes after a part was sent, the response has that part.
 func (c *Client) SendMessage(ctx context.Context, content model.MessageContent, threadID model.ID, threadType model.ThreadType) (SendMessageResponse, error) {
-	if content.Msg == "" {
-		return SendMessageResponse{}, errors.New("zalo: the message has no text")
+	var response SendMessageResponse
+	files := content.Attachments
+	if content.Msg == "" && len(files) == 0 {
+		return response, errors.New("zalo: the message has no text and no file")
 	}
 	if threadID == "" {
-		return SendMessageResponse{}, errors.New("zalo: no chat id given")
+		return response, errors.New("zalo: no chat id given")
 	}
-	request, err := c.buildText(content, threadID, threadType)
+	if err := c.checkFileCount(len(files)); err != nil {
+		return response, err
+	}
+	isCaption := len(files) == 1 && isPicture(extension(files[0].Name)) && content.Quote == nil
+	if content.Msg != "" && !isCaption {
+		request, err := c.buildText(content, threadID, threadType)
+		if err != nil {
+			return response, err
+		}
+		result, err := invoke[SendMessageResult](ctx, c, request)
+		if err != nil {
+			return response, err
+		}
+		response.Message = &result
+		content.Msg, content.Mentions = "", nil
+	}
+	if len(files) == 0 {
+		return response, nil
+	}
+	requests, err := c.buildAttachments(ctx, content, threadID, threadType)
 	if err != nil {
-		return SendMessageResponse{}, err
+		return response, err
 	}
-	result, err := invoke[SendMessageResult](ctx, c, request)
-	if err != nil {
-		return SendMessageResponse{}, err
+	for _, request := range requests {
+		result, err := invoke[SendMessageResult](ctx, c, request)
+		if err != nil {
+			return response, err
+		}
+		response.Attachments = append(response.Attachments, result)
 	}
-	return SendMessageResponse{Message: &result}, nil
+	return response, nil
 }
 
 func (c *Client) buildText(content model.MessageContent, threadID model.ID, threadType model.ThreadType) (call, error) {
@@ -72,10 +98,14 @@ func (c *Client) buildText(content model.MessageContent, threadID model.ID, thre
 		}
 		params["textProperties"] = styles
 	}
-	if content.Urgency == model.UrgencyImportant || content.Urgency == model.UrgencyUrgent {
-		params["metaData"] = map[string]any{"urgency": content.Urgency}
-	}
+	addUrgency(params, content.Urgency)
 	return request, nil
+}
+
+func addUrgency(params map[string]any, urgency model.Urgency) {
+	if urgency == model.UrgencyImportant || urgency == model.UrgencyUrgent {
+		params["metaData"] = map[string]any{"urgency": urgency}
+	}
 }
 
 // buildMentions returns the mentions as JSON, or nothing if there are none that count.

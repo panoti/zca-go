@@ -11,17 +11,17 @@ accounts by acting as Zalo Web.
 > Don't use it for mass messages, advertising or friend requests to strangers.
 
 > [!NOTE]
-> **Early version, the API can still change.** Tried with the real Zalo in December 2026: both logins, receiving in chats and
-> groups, sending plain text, catching up after being offline, and reading friends and groups. The rest is only tested against
-> recordings of zca-js and a pretend Zalo.
+> **Early version, the API can still change.** Every call of zca-js is here, but most are only tested against recordings of
+> zca-js and a pretend Zalo: they send what zca-js sends, and what Zalo answers can still surprise them. The table says what was
+> tried with the real Zalo.
 
-| Works | Not there yet |
+| Tried with the real Zalo, December 2026 | Only tested against recordings |
 |---|---|
-| QR login, login with a saved session, logout | Photos, files, video, voice, stickers |
-| Live events: messages, reactions, recalls, typing, seen, delivered, groups, friends | Sending reactions, recalls, typing, seen |
-| Sending text with styles, mentions, quotes | |
-| Reading friends, groups, members, user info, old messages | Changing groups, friends, profile, settings |
-| Latest chats and messages from the phone (`SyncMessages`) | |
+| QR login, login with a saved session | Photos, videos, files, GIFs, voice, stickers, links, cards |
+| Live events, catching up after being offline | Sending reactions, recalls, typing, seen, delivered |
+| Sending plain text | Styles, mentions, replies, forwarding |
+| Reading friends, groups and old messages | Changing friends, groups, the profile and settings |
+| Latest chats and messages from the phone (`SyncMessages`) | Polls, notes, reminders, labels, quick messages, catalogs, bank cards |
 
 ## Installation
 
@@ -112,6 +112,27 @@ sent, err = client.SendMessage(ctx, model.MessageContent{
 ```
 
 Positions are counted as in JavaScript, where an emoji is 2: use `model.CountUTF16`.
+
+### Send files
+
+```go
+photo, err := model.ReadAttachment("photo.jpg")
+sent, err := client.SendMessage(ctx, model.MessageContent{
+	Msg:         "Look", // the caption of a single picture, otherwise a message of its own
+	Attachments: []model.AttachmentSource{photo},
+}, userID, model.ThreadUser)
+```
+
+All files but pictures and GIFs need a running `Listen`: Zalo says there when a file has arrived.
+
+### React, recall, mark as read
+
+```go
+ref := message.Ref() // message is a *model.Message from Listen
+ids, err := client.AddReaction(ctx, model.ReactionHeart, ref, message.ThreadID, message.Type)
+err = client.SendSeenEvent(ctx, []model.MessageRef{ref}, message.Type)
+err = client.Undo(ctx, ref, message.ThreadID, message.Type) // only our own messages
+```
 
 ### Read friends and groups
 

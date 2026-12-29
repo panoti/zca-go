@@ -1,0 +1,23 @@
+[
+  {
+    "title": "one",
+    "args": [
+      "9995"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/catalog/delete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "catalog_id": "9995"
+        }
+      }
+    ]
+  }
+]

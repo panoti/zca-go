@@ -1,0 +1,140 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      {
+        "userId": "9992"
+      },
+      "9991"
+    ],
+    "answer": {
+      "9992": "https://qr.zalo.test/9992"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/mget-qr",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9992"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "ttl": 0,
+          "msgType": 6,
+          "clientId": "1750000000000",
+          "msgInfo": "{\"contactUid\":\"9992\",\"qrCodeUrl\":\"https://qr.zalo.test/9992\"}",
+          "toId": "9991",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group with a number",
+    "args": [
+      {
+        "userId": "9992",
+        "phoneNumber": "0900000001",
+        "ttl": 60000
+      },
+      "9998",
+      1
+    ],
+    "answer": {
+      "9992": "https://qr.zalo.test/9992"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/mget-qr",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9992"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "ttl": 60000,
+          "msgType": 6,
+          "clientId": "1750000000000",
+          "msgInfo": "{\"contactUid\":\"9992\",\"qrCodeUrl\":\"https://qr.zalo.test/9992\",\"phone\":\"0900000001\"}",
+          "visibility": 0,
+          "grid": "9998"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no code",
+    "args": [
+      {
+        "userId": "9992"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/mget-qr",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fids": [
+            "9992"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "ttl": 0,
+          "msgType": 6,
+          "clientId": "1750000000000",
+          "msgInfo": "{\"contactUid\":\"9992\"}",
+          "toId": "9991",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

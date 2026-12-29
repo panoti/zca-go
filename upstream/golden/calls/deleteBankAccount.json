@@ -1,0 +1,28 @@
+[
+  {
+    "title": "an account",
+    "args": [
+      {
+        "accountId": 7,
+        "isDefault": false
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://zimsg.zalo.test/api/transfer/delete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "account_id": 7,
+          "is_default": false,
+          "language": "vi"
+        }
+      }
+    ]
+  }
+]

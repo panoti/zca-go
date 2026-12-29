@@ -1,0 +1,10 @@
+[
+    {"title": "a picture for a person", "args": [{"$file": "a.JPG", "size": 3, "width": 30, "height": 20}, "9991"], "answer": {"photoId": "9995", "clientFileId": 1750000000000}},
+    {"title": "a picture in two parts for a group", "args": [[{"$file": "b.png", "size": 6, "width": 30, "height": 20}], "9998", 1], "answer": {"photoId": "9995", "clientFileId": 1750000000000}},
+    {"title": "a video", "args": [{"$file": "a.mp4", "size": 3}, "9991"], "answer": {"fileId": "9996", "clientFileId": 1750000000000}},
+    {"title": "a file for a group", "args": [{"$file": "a.pdf", "size": 3}, "9998", 1], "answer": {"fileId": "9996", "clientFileId": 1750000000000}},
+    {"title": "a picture and a file", "args": [[{"$file": "ả b.webp", "size": 3, "width": 30, "height": 20}, {"$file": "a.zip", "size": 4}], "9991"], "answer": {"photoId": "9995", "fileId": "9996", "clientFileId": 1750000000000}},
+    {"title": "a program", "args": [{"$file": "a.exe", "size": 3}, "9991"]},
+    {"title": "no file", "args": [[], "9991"]},
+    {"title": "no chat", "args": [{"$file": "a.pdf", "size": 3}, ""]}
+]

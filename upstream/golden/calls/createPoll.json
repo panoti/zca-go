@@ -1,0 +1,89 @@
+[
+  {
+    "title": "a poll",
+    "args": [
+      {
+        "question": "Made up?",
+        "options": [
+          "yes",
+          "no"
+        ]
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/poll/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "group_id": "9998",
+          "question": "Made up?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "expired_time": 0,
+          "pinAct": false,
+          "allow_multi_choices": false,
+          "allow_add_new_option": false,
+          "is_hide_vote_preview": false,
+          "is_anonymous": false,
+          "poll_type": 0,
+          "src": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "every switch",
+    "args": [
+      {
+        "question": "Made up?",
+        "options": [
+          "yes"
+        ],
+        "expiredTime": 1750000900000,
+        "allowMultiChoices": true,
+        "allowAddNewOption": true,
+        "hideVotePreview": true,
+        "isAnonymous": true
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/poll/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "group_id": "9998",
+          "question": "Made up?",
+          "options": [
+            "yes"
+          ],
+          "expired_time": 1750000900000,
+          "pinAct": false,
+          "allow_multi_choices": true,
+          "allow_add_new_option": true,
+          "is_hide_vote_preview": true,
+          "is_anonymous": true,
+          "poll_type": 0,
+          "src": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

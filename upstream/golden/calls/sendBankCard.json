@@ -1,0 +1,66 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      {
+        "binBank": 970425,
+        "numAccBank": "0000000001"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://zimsg.zalo.test/api/transfer/card",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "binBank": 970425,
+          "numAccBank": "0000000001",
+          "nameAccBank": "---",
+          "cliMsgId": "1750000000000",
+          "tsMsg": 1750000000000,
+          "destUid": "9991",
+          "destType": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group with a name",
+    "args": [
+      {
+        "binBank": 970425,
+        "numAccBank": "0000000001",
+        "nameAccBank": "Đặng Made Up"
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://zimsg.zalo.test/api/transfer/card",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "binBank": 970425,
+          "numAccBank": "0000000001",
+          "nameAccBank": "ĐẶNG MADE UP",
+          "cliMsgId": "1750000000000",
+          "tsMsg": 1750000000000,
+          "destUid": "9998",
+          "destType": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "title": "with a person",
+    "args": [
+      {
+        "ownerId": "9991",
+        "cliMsgId": "9990002",
+        "globalMsgId": "9990001"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/deleteconver",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toid": "9991",
+          "cliMsgId": "1750000000000",
+          "conver": {
+            "ownerId": "9991",
+            "cliMsgId": "9990002",
+            "globalMsgId": "9990001"
+          },
+          "onlyMe": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "of a group",
+    "args": [
+      {
+        "ownerId": "9991",
+        "cliMsgId": "9990002",
+        "globalMsgId": "9990001"
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/deleteconver",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "cliMsgId": "1750000000000",
+          "conver": {
+            "ownerId": "9991",
+            "cliMsgId": "9990002",
+            "globalMsgId": "9990001"
+          },
+          "onlyMe": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

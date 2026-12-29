@@ -1,0 +1,47 @@
+[
+  {
+    "title": "one",
+    "args": [
+      "9995"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/del-avatars",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "delPhotos": "[{\"photoId\":\"9995\"}]",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two",
+    "args": [
+      [
+        "9995",
+        "9996"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/del-avatars",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "delPhotos": "[{\"photoId\":\"9995\"},{\"photoId\":\"9996\"}]",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

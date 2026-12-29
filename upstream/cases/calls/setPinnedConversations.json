@@ -1,0 +1,4 @@
+[
+    {"title": "pin a person", "args": [true, "9991"]},
+    {"title": "let two groups go", "args": [false, ["9998", "9997"], 1]}
+]

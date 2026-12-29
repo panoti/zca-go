@@ -1,0 +1,32 @@
+[
+  {
+    "title": "an account",
+    "args": [
+      {
+        "accountId": 7,
+        "binBank": 970436,
+        "numAccBank": "0000000001",
+        "nameAccBank": "MADE UP"
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://zimsg.zalo.test/api/transfer/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "account_id": 7,
+          "bin": 970436,
+          "bank_number": "0000000001",
+          "holder_name": "MADE UP",
+          "language": "vi"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "the settings",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://wpa.chat.zalo.me/api/setting/me",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {}
+      }
+    ]
+  }
+]

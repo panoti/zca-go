@@ -1,0 +1,47 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/avatar-list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 1,
+          "albumId": "0",
+          "count": 50,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      5,
+      2
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/avatar-list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 2,
+          "albumId": "0",
+          "count": 5,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

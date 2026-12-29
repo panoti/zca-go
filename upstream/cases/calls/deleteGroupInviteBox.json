@@ -1,0 +1,4 @@
+[
+    {"title": "one group", "args": ["9998"]},
+    {"title": "two groups for good", "args": [["9998", "9997"], true]}
+]

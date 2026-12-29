@@ -1,0 +1,5 @@
+[
+    {"title": "four digits", "args": ["0123"]},
+    {"title": "three digits", "args": ["123"]},
+    {"title": "letters", "args": ["12a4"]}
+]

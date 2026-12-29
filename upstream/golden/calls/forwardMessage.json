@@ -1,0 +1,115 @@
+[
+  {
+    "title": "to two people",
+    "args": [
+      {
+        "message": "hello"
+      },
+      [
+        "9991",
+        "9992"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/mforward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toIds": [
+            {
+              "clientId": "1750000000000",
+              "toUid": "9991",
+              "ttl": 0
+            },
+            {
+              "clientId": "1750000000000",
+              "toUid": "9992",
+              "ttl": 0
+            }
+          ],
+          "imei": "made-up-imei",
+          "ttl": 0,
+          "msgType": "1",
+          "totalIds": 2,
+          "msgInfo": "{\"message\":\"hello\"}",
+          "decorLog": "null"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group, from another chat",
+    "args": [
+      {
+        "message": "hello",
+        "ttl": 60000,
+        "reference": {
+          "id": "9990001",
+          "ts": 1749999990000,
+          "logSrcType": 1,
+          "fwLvl": 1
+        }
+      },
+      [
+        "9998"
+      ],
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/mforward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grids": [
+            {
+              "clientId": "1750000000000",
+              "grid": "9998",
+              "ttl": 60000
+            }
+          ],
+          "ttl": 60000,
+          "msgType": "1",
+          "totalIds": 1,
+          "msgInfo": "{\"message\":\"hello\",\"reference\":\"{\\\"type\\\":3,\\\"data\\\":\\\"{\\\\\\\"id\\\\\\\":\\\\\\\"9990001\\\\\\\",\\\\\\\"ts\\\\\\\":1749999990000,\\\\\\\"logSrcType\\\\\\\":1,\\\\\\\"fwLvl\\\\\\\":1}\\\"}\"}",
+          "decorLog": "{\"fw\":{\"pmsg\":{\"st\":1,\"ts\":1749999990000,\"id\":\"9990001\"},\"rmsg\":{\"st\":1,\"ts\":1749999990000,\"id\":\"9990001\"},\"fwLvl\":1}}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no text",
+    "args": [
+      {
+        "message": ""
+      },
+      [
+        "9991"
+      ]
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "nobody",
+    "args": [
+      {
+        "message": "hello"
+      },
+      []
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

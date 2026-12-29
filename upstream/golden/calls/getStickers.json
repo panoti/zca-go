@@ -1,0 +1,43 @@
+[
+  {
+    "title": "a word",
+    "args": [
+      "hello"
+    ],
+    "answer": {
+      "sugg_sticker": [
+        {
+          "sticker_id": 7
+        },
+        {
+          "sticker_id": 8
+        }
+      ]
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/suggest/stickers",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "keyword": "hello",
+          "gif": 1,
+          "guggy": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no word",
+    "args": [
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

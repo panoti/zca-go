@@ -1,0 +1,23 @@
+[
+  {
+    "title": "a group",
+    "args": [
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/upgrade/community",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grId": "9998",
+          "language": "vi"
+        }
+      }
+    ]
+  }
+]

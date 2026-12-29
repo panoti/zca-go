@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/panoti/zca-go/model"
@@ -14,6 +15,9 @@ func TestSendMessage(t *testing.T) {
 			args.read(0, &content.Msg)
 		} else {
 			args.read(0, &content)
+			var files struct{ Attachments json.RawMessage }
+			args.read(0, &files)
+			content.Attachments = testFiles(t, files.Attachments)
 		}
 		var threadType model.ThreadType
 		args.read(2, &threadType)

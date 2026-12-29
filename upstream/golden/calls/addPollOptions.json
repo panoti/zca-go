@@ -1,0 +1,74 @@
+[
+  {
+    "title": "two answers",
+    "args": [
+      {
+        "pollId": 9991,
+        "options": [
+          {
+            "voted": true,
+            "content": "maybe"
+          },
+          {
+            "voted": false,
+            "content": "later"
+          }
+        ],
+        "votedOptionIds": [
+          1,
+          2
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/poll/option/add",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "poll_id": 9991,
+          "new_options": "[{\"voted\":true,\"content\":\"maybe\"},{\"voted\":false,\"content\":\"later\"}]",
+          "voted_option_ids": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "no votes",
+    "args": [
+      {
+        "pollId": 9991,
+        "options": [
+          {
+            "voted": false,
+            "content": "maybe"
+          }
+        ],
+        "votedOptionIds": []
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/poll/option/add",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "poll_id": 9991,
+          "new_options": "[{\"voted\":false,\"content\":\"maybe\"}]",
+          "voted_option_ids": []
+        }
+      }
+    ]
+  }
+]

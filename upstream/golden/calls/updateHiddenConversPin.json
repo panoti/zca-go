@@ -1,0 +1,39 @@
+[
+  {
+    "title": "four digits",
+    "args": [
+      "0123"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://conversation.zalo.test/api/hiddenconvers/update-pin",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "new_pin": "eb62f6b9306db575c2d596b1279627a4",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "three digits",
+    "args": [
+      "123"
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "letters",
+    "args": [
+      "12a4"
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

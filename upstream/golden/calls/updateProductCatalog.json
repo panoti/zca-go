@@ -1,0 +1,42 @@
+[
+  {
+    "title": "one picture",
+    "args": [
+      {
+        "catalogId": "9995",
+        "productId": "9993",
+        "productName": "made up",
+        "price": "1000",
+        "description": "a thing",
+        "createTime": 1750000000001,
+        "product_photos": [
+          "https://photo.zalo.test/1"
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://catalog.zalo.test/api/prodcatalog/product/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "product_id": "9993",
+          "product_name": "made up",
+          "price": "1000",
+          "description": "a thing",
+          "product_photos": [
+            "https://photo.zalo.test/1"
+          ],
+          "catalog_id": "9995",
+          "currency_unit": "₫",
+          "create_time": 1750000000001
+        }
+      }
+    ]
+  }
+]

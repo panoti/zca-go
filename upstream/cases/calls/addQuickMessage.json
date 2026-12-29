@@ -1,0 +1,4 @@
+[
+    {"title": "a text", "args": [{"keyword": "hi", "title": "made up"}]},
+    {"title": "with a picture", "args": [{"keyword": "hi", "title": "made up", "media": {"$file": "a.jpg", "size": 9}}], "answer": {"photoId": "9995", "normalUrl": "https://photo.zalo.test/n", "hdUrl": "", "thumbUrl": "https://photo.zalo.test/t"}}
+]

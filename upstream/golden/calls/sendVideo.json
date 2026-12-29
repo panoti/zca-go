@@ -1,0 +1,83 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      {
+        "videoUrl": "https://files.example.test/a.mp4",
+        "thumbnailUrl": "https://files.example.test/a.jpg"
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "HEAD",
+        "url": "https://files.example.test/a.mp4",
+        "query": {},
+        "params": null
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "toId": "9991",
+          "clientId": "1750000000000",
+          "ttl": 0,
+          "zsource": 704,
+          "msgType": 5,
+          "msgInfo": "{\"videoUrl\":\"https://files.example.test/a.mp4\",\"thumbUrl\":\"https://files.example.test/a.jpg\",\"duration\":0,\"width\":1280,\"height\":720,\"fileSize\":4321,\"properties\":{\"color\":-1,\"size\":-1,\"type\":1003,\"subType\":0,\"ext\":{\"sSrcType\":-1,\"sSrcStr\":\"\",\"msg_warning_type\":0}},\"title\":\"\"}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group, everything set",
+    "args": [
+      {
+        "msg": "look",
+        "videoUrl": "https://files.example.test/a.mp4",
+        "thumbnailUrl": "https://files.example.test/a.jpg",
+        "duration": 5500,
+        "width": 720,
+        "height": 1280,
+        "ttl": 60000
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "HEAD",
+        "url": "https://files.example.test/a.mp4",
+        "query": {},
+        "params": null
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/forward",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "visibility": 0,
+          "clientId": "1750000000000",
+          "ttl": 60000,
+          "zsource": 704,
+          "msgType": 5,
+          "msgInfo": "{\"videoUrl\":\"https://files.example.test/a.mp4\",\"thumbUrl\":\"https://files.example.test/a.jpg\",\"duration\":5500,\"width\":720,\"height\":1280,\"fileSize\":4321,\"properties\":{\"color\":-1,\"size\":-1,\"type\":1003,\"subType\":0,\"ext\":{\"sSrcType\":-1,\"sSrcStr\":\"\",\"msg_warning_type\":0}},\"title\":\"look\"}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

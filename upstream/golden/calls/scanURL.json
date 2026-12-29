@@ -1,0 +1,26 @@
+[
+  {
+    "title": "an address",
+    "args": [
+      "https://example.test/a"
+    ],
+    "answer": {
+      "isSafe": true
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/scanurl",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "url": "https://example.test/a"
+        }
+      }
+    ]
+  }
+]

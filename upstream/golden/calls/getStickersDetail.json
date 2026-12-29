@@ -1,0 +1,64 @@
+[
+  {
+    "title": "one",
+    "args": [
+      7
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/sticker_detail",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "sid": 7
+        }
+      }
+    ]
+  },
+  {
+    "title": "two",
+    "args": [
+      [
+        7,
+        8
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/sticker_detail",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "sid": 7
+        }
+      },
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/sticker_detail",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "sid": 8
+        }
+      }
+    ]
+  },
+  {
+    "title": "none",
+    "args": [
+      []
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

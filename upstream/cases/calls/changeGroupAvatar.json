@@ -1,0 +1,4 @@
+[
+    {"title": "a picture", "args": [{"$file": "a.jpg", "size": 9, "width": 30, "height": 20}, "9998"]},
+    {"title": "size not known", "args": [{"$file": "a.jpg", "size": 9}, "9998"]}
+]

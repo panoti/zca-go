@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a chat",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend-board.zalo.test/api/friendboard/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "conversationId": "9991",
+          "version": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

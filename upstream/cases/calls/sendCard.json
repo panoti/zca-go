@@ -1,0 +1,5 @@
+[
+    {"title": "to a person", "args": [{"userId": "9992"}, "9991"], "answer": {"9992": "https://qr.zalo.test/9992"}},
+    {"title": "to a group with a number", "args": [{"userId": "9992", "phoneNumber": "0900000001", "ttl": 60000}, "9998", 1], "answer": {"9992": "https://qr.zalo.test/9992"}},
+    {"title": "no code", "args": [{"userId": "9992"}, "9991"]}
+]

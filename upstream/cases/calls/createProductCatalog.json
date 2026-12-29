@@ -1,0 +1,5 @@
+[
+    {"title": "no picture", "args": [{"catalogId": "9995", "productName": "made up", "price": "1000", "description": "a thing"}]},
+    {"title": "two pictures", "args": [{"catalogId": "9995", "productName": "made up", "price": "1000", "description": "a thing", "product_photos": ["https://photo.zalo.test/1", "https://photo.zalo.test/2"]}]},
+    {"title": "too many pictures", "args": [{"catalogId": "9995", "productName": "made up", "price": "1000", "description": "a thing", "product_photos": ["1", "2", "3", "4", "5", "6"]}]}
+]

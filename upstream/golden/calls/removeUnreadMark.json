@@ -1,0 +1,55 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      "9991"
+    ],
+    "answer": {
+      "data": "{\"updateId\":7}",
+      "status": 1
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/removeUnreadMark",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "param": "{\"convsUser\":[\"9991\"],\"convsGroup\":[],\"convsUserData\":[{\"id\":\"9991\",\"ts\":1750000000000}],\"convsGroupData\":[]}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a group",
+    "args": [
+      "9998",
+      1
+    ],
+    "answer": {
+      "data": {
+        "updateId": 7
+      },
+      "status": 1
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/removeUnreadMark",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "param": "{\"convsGroup\":[\"9998\"],\"convsUser\":[],\"convsGroupData\":[{\"id\":\"9998\",\"ts\":1750000000000}],\"convsUserData\":[]}"
+        }
+      }
+    ]
+  }
+]

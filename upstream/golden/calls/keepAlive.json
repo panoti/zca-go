@@ -1,0 +1,24 @@
+[
+  {
+    "title": "the call",
+    "args": [],
+    "answer": {
+      "config_vesion": 7
+    },
+    "plain": true,
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://chat.zalo.test/keepalive",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

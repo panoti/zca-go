@@ -1,0 +1,84 @@
+[
+  {
+    "title": "for everyone",
+    "args": [
+      {
+        "content": "made up",
+        "isEnable": true,
+        "startTime": 1750000000000,
+        "endTime": 1750000900000,
+        "scope": 0,
+        "uids": [
+          "9991"
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://auto-reply.zalo.test/api/autoreply/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "cliLang": "vi",
+          "enable": true,
+          "content": "made up",
+          "startTime": 1750000000000,
+          "endTime": 1750000900000,
+          "recurrence": [
+            "RRULE:FREQ=DAILY;"
+          ],
+          "scope": 0,
+          "uids": []
+        }
+      }
+    ]
+  },
+  {
+    "title": "for some friends",
+    "args": [
+      {
+        "content": "made up",
+        "isEnable": false,
+        "startTime": 1750000000000,
+        "endTime": 1750000900000,
+        "scope": 2,
+        "uids": [
+          "9991",
+          "9992"
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://auto-reply.zalo.test/api/autoreply/create",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "cliLang": "vi",
+          "enable": false,
+          "content": "made up",
+          "startTime": 1750000000000,
+          "endTime": 1750000900000,
+          "recurrence": [
+            "RRULE:FREQ=DAILY;"
+          ],
+          "scope": 2,
+          "uids": [
+            "9991",
+            "9992"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": "a picture",
+    "args": [
+      {
+        "$file": "a.jpg",
+        "size": 9,
+        "width": 30,
+        "height": 20
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/profile/upavatar",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "fileContent",
+          "name": "blob",
+          "type": "image/jpeg",
+          "md5": "552e6a97297c53e592208cf97fbb3b60"
+        },
+        "params": {
+          "avatarSize": 120,
+          "clientId": "99900000000000000115:06 15/06/2025",
+          "language": "vi",
+          "metaData": "{\"origin\":{\"width\":30,\"height\":20},\"processed\":{\"width\":30,\"height\":20,\"size\":9}}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "size not known",
+    "args": [
+      {
+        "$file": "a.jpg",
+        "size": 9
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/profile/upavatar",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "fileContent",
+          "name": "blob",
+          "type": "image/jpeg",
+          "md5": "552e6a97297c53e592208cf97fbb3b60"
+        },
+        "params": {
+          "avatarSize": 120,
+          "clientId": "99900000000000000115:06 15/06/2025",
+          "language": "vi",
+          "metaData": "{\"origin\":{\"width\":1080,\"height\":1080},\"processed\":{\"width\":1080,\"height\":1080,\"size\":9}}"
+        }
+      }
+    ]
+  }
+]

@@ -456,6 +456,7 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 				URL string `json:"url"`
 			}
 			_ = json.Unmarshal(content.Data, &file)
+			l.c.uploads.arrived(content.FileID, file.URL)
 			l.events.add(&model.UploadAttachment{FileURL: file.URL, FileID: content.FileID})
 		case "group":
 			// Zalo sends "join" and "join_reject" when an admin lets someone in. The second one is wrong.

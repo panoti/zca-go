@@ -1,0 +1,20 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/requested/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

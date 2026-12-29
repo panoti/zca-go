@@ -1,0 +1,4 @@
+[
+    {"title": "hide", "args": [true, "9991"]},
+    {"title": "show", "args": [false, "9991"]}
+]

@@ -1,0 +1,319 @@
+[
+  {
+    "title": "a picture for a person",
+    "args": [
+      {
+        "$file": "a.JPG",
+        "size": 3,
+        "width": 30,
+        "height": 20
+      },
+      "9991"
+    ],
+    "answer": {
+      "photoId": "9995",
+      "clientFileId": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/photo_original/upload",
+        "query": {
+          "type": "2",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "a.JPG",
+          "type": "application/octet-stream",
+          "md5": "47bce5c74f589f4867dbd57e9ca9f808"
+        },
+        "params": {
+          "toid": "9991",
+          "totalChunk": 1,
+          "fileName": "a.JPG",
+          "clientId": 1750000000000,
+          "totalSize": 3,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "a picture in two parts for a group",
+    "args": [
+      [
+        {
+          "$file": "b.png",
+          "size": 6,
+          "width": 30,
+          "height": 20
+        }
+      ],
+      "9998",
+      1
+    ],
+    "answer": {
+      "photoId": "9995",
+      "clientFileId": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/photo_original/upload",
+        "query": {
+          "type": "11",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "b.png",
+          "type": "application/octet-stream",
+          "md5": "74b87337454200d4d33f80c4663dc5e5"
+        },
+        "params": {
+          "grid": "9998",
+          "totalChunk": 2,
+          "fileName": "b.png",
+          "clientId": 1750000000000,
+          "totalSize": 6,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/photo_original/upload",
+        "query": {
+          "type": "11",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "b.png",
+          "type": "application/octet-stream",
+          "md5": "4124bc0a9335c27f086f24ba207a4912"
+        },
+        "params": {
+          "grid": "9998",
+          "totalChunk": 2,
+          "fileName": "b.png",
+          "clientId": 1750000000000,
+          "totalSize": 6,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 2
+        }
+      }
+    ]
+  },
+  {
+    "title": "a video",
+    "args": [
+      {
+        "$file": "a.mp4",
+        "size": 3
+      },
+      "9991"
+    ],
+    "answer": {
+      "fileId": "9996",
+      "clientFileId": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/asyncfile/upload",
+        "query": {
+          "type": "2",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "a.mp4",
+          "type": "application/octet-stream",
+          "md5": "47bce5c74f589f4867dbd57e9ca9f808"
+        },
+        "params": {
+          "toid": "9991",
+          "totalChunk": 1,
+          "fileName": "a.mp4",
+          "clientId": 1750000000000,
+          "totalSize": 3,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "a file for a group",
+    "args": [
+      {
+        "$file": "a.pdf",
+        "size": 3
+      },
+      "9998",
+      1
+    ],
+    "answer": {
+      "fileId": "9996",
+      "clientFileId": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/asyncfile/upload",
+        "query": {
+          "type": "11",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "a.pdf",
+          "type": "application/octet-stream",
+          "md5": "47bce5c74f589f4867dbd57e9ca9f808"
+        },
+        "params": {
+          "grid": "9998",
+          "totalChunk": 1,
+          "fileName": "a.pdf",
+          "clientId": 1750000000000,
+          "totalSize": 3,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "a picture and a file",
+    "args": [
+      [
+        {
+          "$file": "ả b.webp",
+          "size": 3,
+          "width": 30,
+          "height": 20
+        },
+        {
+          "$file": "a.zip",
+          "size": 4
+        }
+      ],
+      "9991"
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/photo_original/upload",
+        "query": {
+          "type": "2",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "ả b.webp",
+          "type": "application/octet-stream",
+          "md5": "47bce5c74f589f4867dbd57e9ca9f808"
+        },
+        "params": {
+          "toid": "9991",
+          "totalChunk": 1,
+          "fileName": "ả b.webp",
+          "clientId": 1750000000000,
+          "totalSize": 3,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/message/asyncfile/upload",
+        "query": {
+          "type": "2",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "a.zip",
+          "type": "application/octet-stream",
+          "md5": "74b87337454200d4d33f80c4663dc5e5"
+        },
+        "params": {
+          "toid": "9991",
+          "totalChunk": 1,
+          "fileName": "a.zip",
+          "clientId": 1750000000001,
+          "totalSize": 4,
+          "imei": "made-up-imei",
+          "isE2EE": 0,
+          "jxl": 0,
+          "chunkId": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "a program",
+    "args": [
+      {
+        "$file": "a.exe",
+        "size": 3
+      },
+      "9991"
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "no file",
+    "args": [
+      [],
+      "9991"
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "no chat",
+    "args": [
+      {
+        "$file": "a.pdf",
+        "size": 3
+      },
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

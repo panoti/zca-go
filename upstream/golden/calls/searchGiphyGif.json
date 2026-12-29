@@ -1,0 +1,48 @@
+[
+  {
+    "title": "the first page",
+    "args": [
+      "hello"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/search",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "keyword": "hello",
+          "offset": 0,
+          "limit": 10
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      "hello",
+      10,
+      5
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/search",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "keyword": "hello",
+          "offset": 10,
+          "limit": 5
+        }
+      }
+    ]
+  }
+]

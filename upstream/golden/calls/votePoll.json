@@ -1,0 +1,79 @@
+[
+  {
+    "title": "one answer",
+    "args": [
+      9991,
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/poll/vote",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "poll_id": 9991,
+          "option_ids": [
+            1
+          ],
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two answers",
+    "args": [
+      9991,
+      [
+        1,
+        2
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/poll/vote",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "poll_id": 9991,
+          "option_ids": [
+            1,
+            2
+          ],
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "take the vote back",
+    "args": [
+      9991,
+      []
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/poll/vote",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "poll_id": 9991,
+          "option_ids": [],
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

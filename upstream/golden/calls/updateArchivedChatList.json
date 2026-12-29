@@ -1,0 +1,80 @@
+[
+  {
+    "title": "archive two",
+    "args": [
+      true,
+      [
+        {
+          "id": "9991",
+          "type": 0
+        },
+        {
+          "id": "9998",
+          "type": 1
+        }
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://label.zalo.test/api/archivedchat/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "actionType": 0,
+          "ids": [
+            {
+              "id": "9991",
+              "type": 0
+            },
+            {
+              "id": "9998",
+              "type": 1
+            }
+          ],
+          "imei": "made-up-imei",
+          "version": 1750000000000
+        }
+      }
+    ]
+  },
+  {
+    "title": "take one out",
+    "args": [
+      false,
+      [
+        {
+          "id": "9991",
+          "type": 0
+        }
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://label.zalo.test/api/archivedchat/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "actionType": 1,
+          "ids": [
+            {
+              "id": "9991",
+              "type": 0
+            }
+          ],
+          "imei": "made-up-imei",
+          "version": 1750000000000
+        }
+      }
+    ]
+  }
+]

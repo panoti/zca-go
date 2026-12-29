@@ -1,0 +1,32 @@
+[
+  {
+    "title": "a poll",
+    "args": [
+      9991
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/poll/detail",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "poll_id": 9991,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no poll",
+    "args": [
+      0
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

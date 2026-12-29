@@ -1,0 +1,42 @@
+[
+  {
+    "title": "a picture",
+    "args": [
+      {
+        "file": {
+          "$file": "a.jpg",
+          "size": 9,
+          "width": 3,
+          "height": 2
+        }
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/product/upload/photo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "chunkContent",
+          "name": "undefined",
+          "type": "application/octet-stream",
+          "md5": "552e6a97297c53e592208cf97fbb3b60"
+        },
+        "params": {
+          "totalChunk": 1,
+          "fileName": "Base64_Img_Picker_1750000000000.jpg",
+          "clientId": 1750000000000,
+          "totalSize": 9,
+          "imei": "made-up-imei",
+          "chunkId": 1,
+          "toid": "9995",
+          "featureId": 1
+        }
+      }
+    ]
+  }
+]

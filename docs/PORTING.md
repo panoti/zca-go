@@ -6,7 +6,7 @@ The rule: **a zca-js file has one place here, found from its name.** `src/apis/a
 | Here | zca-js |
 |---|---|
 | `zca.go` | `src/zalo.ts` |
-| `api/` | `src/apis/`, one file per call |
+| `api/` | `src/apis/`, one file per call, small ones of one topic together |
 | `model/` | `src/models/` |
 | `errs/` | `src/Errors/` |
 | `internal/session/` | `src/context.ts`, `src/apiVersion.ts`, requests of `src/utils.ts` |
@@ -29,6 +29,8 @@ git -C ../zca-js checkout "$(jq -r .commit upstream/files.json)"
 
 1. **Cases.** Write `upstream/cases/calls/<name>.json`: a list of `{"title", "args"}`, the arguments as zca-js takes them. One
    case for each branch in the zca-js code, also for input it refuses. Everything made up; IDs start with `999`.
+   `"$undefined"` is a missing argument, `{"$file": "a.jpg", "size": 3, "width": 30, "height": 20}` a file. `"answer"` is the
+   data that every request of the case gets back; without it that is `{}` for zca-js and `null` for us.
 2. **Record.** `node upstream/record.mjs ../zca-js` runs the real zca-js without a network and writes what it would send to
    `upstream/golden/`. Read it. Never edit it by hand.
 3. **Code.** Write `api/<name>.go` with `invoke`. Read the zca-js file to the end: what it does with the answer is not in the
@@ -39,7 +41,7 @@ git -C ../zca-js checkout "$(jq -r .commit upstream/files.json)"
    `go run ./upstream/check -src ../zca-js -accept src/apis/<name>.ts` notes the version.
 6. `gofmt -w . && go vet ./... && go test ./...`
 
-Calls that wait for the live connection (uploads) are tested with `internal/fakezalo`.
+A call that waits for a file to arrive (uploads) gets the word at once if the `answer` of the case has a `fileId`.
 
 ## Keep up with zca-js
 
@@ -91,6 +93,14 @@ a public repo after 60 days without activity; it sends a mail, and the Actions p
 | `getContext`, `getCookie` | Give out the inside | `Credentials` has what a new login needs |
 | Encryption of the phone's data | Runs Zalo's own WebAssembly module, downloaded each time | In Go, compared with recordings made by that module: `node upstream/record_sync.mjs`. The phone's signature is not checked, see `OpenMetadata` |
 | `syncMessages` | Raw messages with numbers as types | In the form of received messages |
+| Client id of an upload and its message | Can repeat within a millisecond | Never repeats, so the comparison ignores which number it is |
+| Size of a picture | From a function the user passes | Read from the file |
+| Waiting for an uploaded file | Forever | 2 minutes, and `ErrNotListening` at once without `Listen` |
+| Parts of a file, files of a message | All at the same time | One after another |
+| Asking another server for the size of a video or voice message | With the headers for Zalo | Without them |
+| Pictures of a product given as files | Never uploaded, because of a wrong condition | Uploaded |
+| Messages in receipts, reactions, recalls | Their fields one by one | `model.MessageRef`, from `Message.Ref()` |
+| `custom` | Adds a method | `Custom` makes the call |
 | Looking for updates | At every login | Never |
 
 ## Go rules

@@ -1,0 +1,5 @@
+[
+    {"title": "hide a person", "args": [true, "9991"]},
+    {"title": "show two groups", "args": [false, ["9998", "9997"], 1]},
+    {"title": "nothing", "args": [true, []]}
+]

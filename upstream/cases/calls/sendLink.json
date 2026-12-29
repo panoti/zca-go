@@ -1,0 +1,5 @@
+[
+    {"title": "only the link", "args": [{"link": "https://example.test/a"}, "9991"], "answer": {"data": {"thumb": "https://example.test/t", "title": "made up", "desc": "a page", "src": "example.test", "href": "https://example.test/a", "media": {"type": 0, "count": 0, "mediaTitle": ""}}}},
+    {"title": "with a text to a group", "args": [{"link": "https://example.test/a", "msg": "look:", "ttl": 60000}, "9998", 1], "answer": {"data": {"thumb": "", "title": "made up", "desc": "", "src": "example.test", "href": "https://example.test/a", "media": {"type": 0}}}},
+    {"title": "the text has the link", "args": [{"link": "https://example.test/a", "msg": "https://example.test/a is good"}, "9998", 1], "answer": {"data": {"thumb": "", "title": "made up", "desc": "", "src": "example.test", "href": "https://example.test/a", "media": {"type": 0}}}}
+]

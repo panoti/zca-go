@@ -1,0 +1,67 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      {
+        "profile": {
+          "name": "Made Up",
+          "dob": "2000-12-31",
+          "gender": 1
+        }
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "profile": "{\"name\":\"Made Up\",\"dob\":\"2000-12-31\",\"gender\":1}",
+          "biz": "{}",
+          "language": "vi"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a business",
+    "args": [
+      {
+        "profile": {
+          "name": "Made Up",
+          "dob": "2000-01-01",
+          "gender": 0
+        },
+        "biz": {
+          "cate": 0,
+          "description": "a shop",
+          "address": "",
+          "website": "https://shop.test",
+          "email": "a@shop.test"
+        }
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "profile": "{\"name\":\"Made Up\",\"dob\":\"2000-01-01\",\"gender\":0}",
+          "biz": "{\"desc\":\"a shop\",\"cate\":0,\"addr\":\"\",\"website\":\"https://shop.test\",\"email\":\"a@shop.test\"}",
+          "language": "vi"
+        }
+      }
+    ]
+  }
+]

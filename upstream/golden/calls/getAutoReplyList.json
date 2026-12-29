@@ -1,0 +1,21 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://auto-reply.zalo.test/api/autoreply/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "version": 0,
+          "cliLang": "vi"
+        }
+      }
+    ]
+  }
+]

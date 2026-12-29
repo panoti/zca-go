@@ -1,0 +1,43 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://zimsg.zalo.test/api/transfer/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 0,
+          "limit": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      2,
+      5
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://zimsg.zalo.test/api/transfer/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "page": 2,
+          "limit": 5
+        }
+      }
+    ]
+  }
+]

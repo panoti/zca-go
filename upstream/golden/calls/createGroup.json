@@ -1,0 +1,121 @@
+[
+  {
+    "title": "without a name",
+    "args": [
+      {
+        "members": [
+          "9991",
+          "9992"
+        ]
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/create/v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "clientId": 1750000000000,
+          "gname": "1750000000000",
+          "gdesc": null,
+          "members": [
+            "9991",
+            "9992"
+          ],
+          "membersTypes": [
+            -1,
+            -1
+          ],
+          "nameChanged": 0,
+          "createLink": 1,
+          "clientLang": "vi",
+          "imei": "made-up-imei",
+          "zsource": 601
+        }
+      }
+    ]
+  },
+  {
+    "title": "with a name and a picture",
+    "args": [
+      {
+        "name": "made up",
+        "members": [
+          "9991"
+        ],
+        "avatarSource": {
+          "$file": "a.jpg",
+          "size": 9,
+          "width": 30,
+          "height": 20
+        }
+      }
+    ],
+    "answer": {
+      "groupId": "9998"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/create/v2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "clientId": 1750000000000,
+          "gname": "made up",
+          "gdesc": null,
+          "members": [
+            "9991"
+          ],
+          "membersTypes": [
+            -1
+          ],
+          "nameChanged": 1,
+          "createLink": 1,
+          "clientLang": "vi",
+          "imei": "made-up-imei",
+          "zsource": 601
+        }
+      },
+      {
+        "method": "POST",
+        "url": "https://file.zalo.test/api/group/upavatar",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "file": {
+          "field": "fileContent",
+          "name": "blob",
+          "type": "image/jpeg",
+          "md5": "552e6a97297c53e592208cf97fbb3b60"
+        },
+        "params": {
+          "grid": "9998",
+          "avatarSize": 120,
+          "clientId": "g999815:06 15/06/2025",
+          "imei": "made-up-imei",
+          "originWidth": 30,
+          "originHeight": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "nobody",
+    "args": [
+      {
+        "members": []
+      }
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

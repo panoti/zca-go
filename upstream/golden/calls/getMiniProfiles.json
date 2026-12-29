@@ -1,0 +1,67 @@
+[
+  {
+    "title": "one person",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/friend/getminiprofiles",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "friend_ids": [
+            "9991"
+          ],
+          "avatar_size": 160,
+          "incInvalid": 1,
+          "srcReq": 5
+        }
+      }
+    ]
+  },
+  {
+    "title": "two people, large picture",
+    "args": [
+      [
+        "9991",
+        "9992"
+      ],
+      240
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/friend/getminiprofiles",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "friend_ids": [
+            "9991",
+            "9992"
+          ],
+          "avatar_size": 240,
+          "incInvalid": 1,
+          "srcReq": 5
+        }
+      }
+    ]
+  },
+  {
+    "title": "nobody",
+    "args": [
+      "$undefined"
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

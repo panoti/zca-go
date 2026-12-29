@@ -1,0 +1,51 @@
+[
+  {
+    "title": "a word",
+    "args": [
+      "hello"
+    ],
+    "answer": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/search",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "keyword": "hello",
+          "limit": 50,
+          "srcType": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "only a few",
+    "args": [
+      "hello",
+      5
+    ],
+    "answer": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/sticker/search",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "keyword": "hello",
+          "limit": 5,
+          "srcType": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

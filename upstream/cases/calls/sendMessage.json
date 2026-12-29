@@ -330,5 +330,334 @@
       "999000000000000002",
       0
     ]
+  },
+  {
+    "title": "a picture with a caption",
+    "args": [
+      {
+        "msg": "look",
+        "attachments": [
+          {
+            "$file": "a.jpg",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a picture with a caption and a mention for a group",
+    "args": [
+      {
+        "msg": "@An look",
+        "mentions": [
+          {
+            "pos": 0,
+            "uid": "999000000000000002",
+            "len": 3
+          }
+        ],
+        "urgency": 1,
+        "ttl": 60000,
+        "attachments": {
+          "$file": "a.png",
+          "size": 3,
+          "width": 30,
+          "height": 20
+        }
+      },
+      "999000000000000100",
+      1
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a picture as a reply",
+    "args": [
+      {
+        "msg": "look",
+        "quote": {
+          "content": "really?",
+          "msgType": "webchat",
+          "propertyExt": {
+            "color": 0,
+            "size": 0,
+            "type": 0,
+            "subType": 0,
+            "ext": "{\"shouldParseLinkOrContact\":0}"
+          },
+          "uidFrom": "999000000000000002",
+          "msgId": "9990000000101",
+          "cliMsgId": "1749999990001",
+          "ts": "1749999990000",
+          "ttl": 0
+        },
+        "attachments": [
+          {
+            "$file": "a.png",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a picture without a text",
+    "args": [
+      {
+        "msg": "",
+        "attachments": [
+          {
+            "$file": "a.png",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "three pictures with a text",
+    "args": [
+      {
+        "msg": "look",
+        "attachments": [
+          {
+            "$file": "a.png",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          },
+          {
+            "$file": "b.jpeg",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          },
+          {
+            "$file": "c.webp",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a file with a text",
+    "args": [
+      {
+        "msg": "look",
+        "styles": [
+          {
+            "start": 0,
+            "len": 4,
+            "st": "b"
+          }
+        ],
+        "attachments": [
+          {
+            "$file": "a.pdf",
+            "size": 3
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a video for a group",
+    "args": [
+      {
+        "msg": "",
+        "ttl": 60000,
+        "urgency": 2,
+        "attachments": [
+          {
+            "$file": "a.mp4",
+            "size": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a gif with a text",
+    "args": [
+      {
+        "msg": "look",
+        "attachments": [
+          {
+            "$file": "a.gif",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a gif, a picture and a file for a group",
+    "args": [
+      {
+        "msg": "",
+        "ttl": 60000,
+        "attachments": [
+          {
+            "$file": "a.gif",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          },
+          {
+            "$file": "b.jpg",
+            "size": 3,
+            "width": 30,
+            "height": 20
+          },
+          {
+            "$file": "c.txt",
+            "size": 3
+          }
+        ]
+      },
+      "999000000000000100",
+      1
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
+  },
+  {
+    "title": "a program is refused",
+    "args": [
+      {
+        "msg": "",
+        "attachments": [
+          {
+            "$file": "a.exe",
+            "size": 3
+          }
+        ]
+      },
+      "999000000000000002",
+      0
+    ],
+    "answer": {
+      "photoId": "9995",
+      "fileId": "9996",
+      "clientFileId": 1750000000000,
+      "normalUrl": "https://photo.zalo.test/n",
+      "hdUrl": "https://photo.zalo.test/h",
+      "thumbUrl": "https://photo.zalo.test/t",
+      "url": "https://photo.zalo.test/u",
+      "msgId": 9990001
+    }
   }
 ]

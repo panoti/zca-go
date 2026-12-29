@@ -1,0 +1,40 @@
+[
+  {
+    "title": "nothing given",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/profile/updatelang",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "language": "VI"
+        }
+      }
+    ]
+  },
+  {
+    "title": "English",
+    "args": [
+      "EN"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/profile/updatelang",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "language": "EN"
+        }
+      }
+    ]
+  }
+]

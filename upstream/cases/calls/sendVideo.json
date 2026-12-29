@@ -1,0 +1,4 @@
+[
+    {"title": "to a person", "args": [{"videoUrl": "https://files.example.test/a.mp4", "thumbnailUrl": "https://files.example.test/a.jpg"}, "9991"]},
+    {"title": "to a group, everything set", "args": [{"msg": "look", "videoUrl": "https://files.example.test/a.mp4", "thumbnailUrl": "https://files.example.test/a.jpg", "duration": 5500, "width": 720, "height": 1280, "ttl": 60000}, "9998", 1]}
+]

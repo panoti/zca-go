@@ -1,0 +1,50 @@
+[
+  {
+    "title": "a name",
+    "args": [
+      "Made up",
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/updateinfo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "gname": "Made up",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no name",
+    "args": [
+      "",
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/updateinfo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "gname": "1750000000000",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

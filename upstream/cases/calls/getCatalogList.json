@@ -1,0 +1,4 @@
+[
+    {"title": "the first page", "args": []},
+    {"title": "another page", "args": [{"limit": 5, "lastProductId": 9993, "page": 2}]}
+]

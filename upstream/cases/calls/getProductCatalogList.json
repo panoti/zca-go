@@ -1,0 +1,4 @@
+[
+    {"title": "the first page", "args": [{"catalogId": "9995"}]},
+    {"title": "another page", "args": [{"catalogId": "9995", "limit": 5, "versionCatalog": 3, "lastProductId": "9993", "page": 2}]}
+]

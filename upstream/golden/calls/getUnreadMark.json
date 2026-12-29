@@ -1,0 +1,22 @@
+[
+  {
+    "title": "one mark",
+    "args": [],
+    "answer": {
+      "data": "{\"convsGroup\":[],\"convsUser\":[{\"id\":9991}]}",
+      "status": 1
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://conversation.zalo.test/api/conv/getUnreadMark",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {}
+      }
+    ]
+  }
+]

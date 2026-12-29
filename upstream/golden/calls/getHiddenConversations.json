@@ -1,0 +1,20 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://conversation.zalo.test/api/hiddenconvers/get-all",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

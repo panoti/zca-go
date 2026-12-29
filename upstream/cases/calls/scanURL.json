@@ -1,0 +1,3 @@
+[
+    {"title": "an address", "args": ["https://example.test/a"], "answer": {"isSafe": true}}
+]

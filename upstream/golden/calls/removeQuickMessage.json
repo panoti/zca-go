@@ -1,0 +1,28 @@
+[
+  {
+    "title": "two",
+    "args": [
+      [
+        7,
+        8
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://quick-message.zalo.test/api/quickmessage/delete",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "itemIds": [
+            7,
+            8
+          ]
+        }
+      }
+    ]
+  }
+]

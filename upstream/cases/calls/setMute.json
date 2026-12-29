@@ -1,0 +1,6 @@
+[
+    {"title": "a person forever", "args": ["$undefined", "9991"]},
+    {"title": "a group for an hour", "args": [{"duration": 3600}, "9998", 1]},
+    {"title": "until the morning", "args": [{"duration": "until8AM", "action": 1}, "9991", 0]},
+    {"title": "off", "args": [{"duration": 3600, "action": 3}, "9991"]}
+]

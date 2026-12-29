@@ -1,0 +1,79 @@
+[
+  {
+    "title": "a note",
+    "args": [
+      {
+        "title": "made up"
+      },
+      "9998"
+    ],
+    "answer": {
+      "params": "{\"title\":\"made up\"}"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/topic/createv2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "type": 0,
+          "color": -16777216,
+          "emoji": "",
+          "startTime": -1,
+          "duration": -1,
+          "params": "{\"title\":\"made up\"}",
+          "repeat": 0,
+          "src": 1,
+          "imei": "made-up-imei",
+          "pinAct": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "pinned",
+    "args": [
+      {
+        "title": "made up",
+        "pinAct": true
+      },
+      "9998"
+    ],
+    "answer": {
+      "params": {
+        "title": "made up"
+      }
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group-board.zalo.test/api/board/topic/createv2",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "grid": "9998",
+          "type": 0,
+          "color": -16777216,
+          "emoji": "",
+          "startTime": -1,
+          "duration": -1,
+          "params": "{\"title\":\"made up\"}",
+          "repeat": 0,
+          "src": 1,
+          "imei": "made-up-imei",
+          "pinAct": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+[
+    {"title": "from a person", "args": [[{"msgId": "9990001", "cliMsgId": "9990002", "uidFrom": "9991", "idTo": "999000000000000001", "msgType": "webchat", "st": 3, "at": 0, "cmd": 501, "ts": "1749999990000"}]]},
+    {"title": "in a group", "args": [[{"msgId": "9990001", "cliMsgId": "9990002", "uidFrom": "9991", "idTo": "9998", "msgType": "webchat", "st": 3, "at": 0, "cmd": 521, "ts": "1749999990000"}], 1]},
+    {"title": "two people", "args": [[{"msgId": "9990001", "cliMsgId": "9990002", "uidFrom": "9991", "idTo": "999000000000000001", "msgType": "webchat", "st": 0, "at": 0, "cmd": 0, "ts": "1"}, {"msgId": "9990003", "cliMsgId": "9990004", "uidFrom": "9992", "idTo": "999000000000000001", "msgType": "webchat", "st": 0, "at": 0, "cmd": 0, "ts": "1"}]]},
+    {"title": "none", "args": [[]]}
+]

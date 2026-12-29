@@ -1,0 +1,50 @@
+[
+  {
+    "title": "hide",
+    "args": [
+      true,
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/feed/block",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fid": "9991",
+          "isBlockFeed": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "show",
+    "args": [
+      false,
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/feed/block",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fid": "9991",
+          "isBlockFeed": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

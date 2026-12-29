@@ -1,0 +1,5 @@
+[
+    {"title": "without a name", "args": [{"members": ["9991", "9992"]}]},
+    {"title": "with a name and a picture", "args": [{"name": "made up", "members": ["9991"], "avatarSource": {"$file": "a.jpg", "size": 9, "width": 30, "height": 20}}], "answer": {"groupId": "9998"}},
+    {"title": "nobody", "args": [{"members": []}]}
+]

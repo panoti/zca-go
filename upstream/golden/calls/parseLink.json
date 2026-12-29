@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a link",
+    "args": [
+      "https://example.test/a?b=1&c=2"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://file.zalo.test/api/message/parselink",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://example.test/a?b=1&c=2",
+          "version": 1,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

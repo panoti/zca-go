@@ -1,0 +1,4 @@
+[
+    {"title": "the first page", "args": [{}, "9998"]},
+    {"title": "another page", "args": [{"page": 2, "count": 10}, "9998"]}
+]

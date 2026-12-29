@@ -1,0 +1,44 @@
+[
+  {
+    "title": "the birthday",
+    "args": [
+      "view_birthday",
+      2
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://wpa.chat.zalo.me/api/setting/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "view_birthday": 2
+        }
+      }
+    ]
+  },
+  {
+    "title": "quick messages",
+    "args": [
+      "quickMessageStatus",
+      0
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://wpa.chat.zalo.me/api/setting/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "quickMessageStatus": 0
+        }
+      }
+    ]
+  }
+]

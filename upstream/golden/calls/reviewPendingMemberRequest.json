@@ -1,0 +1,62 @@
+[
+  {
+    "title": "let one person in",
+    "args": [
+      {
+        "members": "9991",
+        "isApprove": true
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/pending-mems/review",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "members": [
+            "9991"
+          ],
+          "isApprove": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "turn two people away",
+    "args": [
+      {
+        "members": [
+          "9991",
+          "9992"
+        ],
+        "isApprove": false
+      },
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/pending-mems/review",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grid": "9998",
+          "members": [
+            "9991",
+            "9992"
+          ],
+          "isApprove": 0
+        }
+      }
+    ]
+  }
+]

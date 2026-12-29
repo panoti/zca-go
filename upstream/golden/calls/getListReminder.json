@@ -1,0 +1,51 @@
+[
+  {
+    "title": "of a person",
+    "args": [
+      {},
+      "9991"
+    ],
+    "answer": "[{\"reminderId\":\"9995\"}]",
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-board.zalo.test/api/board/oneone/list",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "objectData": "{\"uid\":\"9991\",\"board_type\":1,\"page\":1,\"count\":20,\"last_id\":0,\"last_type\":0}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "of a group",
+    "args": [
+      {
+        "page": 2,
+        "count": 5
+      },
+      "9998",
+      1
+    ],
+    "answer": "[{\"reminderId\":\"9995\"}]",
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-board.zalo.test/api/board/listReminder",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "objectData": "{\"group_id\":\"9998\",\"board_type\":1,\"page\":2,\"count\":5,\"last_id\":0,\"last_type\":0}",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

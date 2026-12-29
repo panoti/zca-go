@@ -1,0 +1,59 @@
+[
+  {
+    "title": "a number with 0",
+    "args": [
+      "0900000001"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/profile/get",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "phone": "84900000001",
+          "avatar_size": 240,
+          "language": "vi",
+          "imei": "made-up-imei",
+          "reqSrc": 40
+        }
+      }
+    ]
+  },
+  {
+    "title": "a number with the country, small picture",
+    "args": [
+      "84900000001",
+      120
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/profile/get",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "phone": "84900000001",
+          "avatar_size": 120,
+          "language": "vi",
+          "imei": "made-up-imei",
+          "reqSrc": 40
+        }
+      }
+    ]
+  },
+  {
+    "title": "no number",
+    "args": [
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

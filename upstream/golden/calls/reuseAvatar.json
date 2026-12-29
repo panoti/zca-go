@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a picture",
+    "args": [
+      "9995"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/reuse-avatar",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "photoId": "9995",
+          "isPostSocial": 0,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      "9991"
+    ],
+    "answer": {
+      "data": "{\"updateId\":7}",
+      "status": 1
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/addUnreadMark",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "param": "{\"convsUser\":[{\"id\":\"9991\",\"cliMsgId\":\"1750000000000\",\"fromUid\":\"0\",\"ts\":1750000000000}],\"convsGroup\":[],\"imei\":\"made-up-imei\"}"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a group",
+    "args": [
+      "9998",
+      1
+    ],
+    "answer": {
+      "data": {
+        "updateId": 7
+      },
+      "status": 1
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/conv/addUnreadMark",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "param": "{\"convsGroup\":[{\"id\":\"9998\",\"cliMsgId\":\"1750000000000\",\"fromUid\":\"0\",\"ts\":1750000000000}],\"convsUser\":[],\"imei\":\"made-up-imei\"}"
+        }
+      }
+    ]
+  }
+]

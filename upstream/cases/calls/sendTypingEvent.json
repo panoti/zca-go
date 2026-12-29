@@ -1,0 +1,6 @@
+[
+    {"title": "to a person", "args": ["9991"]},
+    {"title": "to a page", "args": ["9991", 0, 5]},
+    {"title": "to a group", "args": ["9998", 1]},
+    {"title": "to nobody", "args": [""]}
+]

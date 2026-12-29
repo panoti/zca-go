@@ -1,0 +1,53 @@
+[
+  {
+    "title": "a link",
+    "args": [
+      {
+        "link": "https://zalo.me/g/madeup"
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/link/ginfo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://zalo.me/g/madeup",
+          "avatar_size": 120,
+          "member_avatar_size": 120,
+          "mpage": 1
+        }
+      }
+    ]
+  },
+  {
+    "title": "the next members",
+    "args": [
+      {
+        "link": "https://zalo.me/g/madeup",
+        "memberPage": 2
+      }
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/link/ginfo",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://zalo.me/g/madeup",
+          "avatar_size": 120,
+          "member_avatar_size": 120,
+          "mpage": 2
+        }
+      }
+    ]
+  }
+]

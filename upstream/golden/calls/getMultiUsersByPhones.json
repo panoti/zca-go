@@ -1,0 +1,65 @@
+[
+  {
+    "title": "two numbers",
+    "args": [
+      [
+        "0900000001",
+        "84900000002"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/profile/multiget",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "phones": [
+            "84900000001",
+            "84900000002"
+          ],
+          "avatar_size": 240,
+          "language": "vi"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a medium picture",
+    "args": [
+      [
+        "0900000001"
+      ],
+      160
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://friend.zalo.test/api/friend/profile/multiget",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "phones": [
+            "84900000001"
+          ],
+          "avatar_size": 160,
+          "language": "vi"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no number",
+    "args": [
+      "$undefined"
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

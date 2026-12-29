@@ -1,0 +1,5 @@
+[
+    {"title": "one", "args": [7]},
+    {"title": "two", "args": [[7, 8]]},
+    {"title": "none", "args": [[]]}
+]

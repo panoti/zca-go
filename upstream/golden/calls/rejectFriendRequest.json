@@ -1,0 +1,23 @@
+[
+  {
+    "title": "a person",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://friend.zalo.test/api/friend/reject",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "fid": "9991"
+        }
+      }
+    ]
+  }
+]

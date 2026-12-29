@@ -1,0 +1,2178 @@
+[
+  {
+    "title": "heart to a person",
+    "args": [
+      "/-heart",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "like to a person",
+    "args": [
+      "/-strong",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-strong\",\"rType\":3,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "haha to a person",
+    "args": [
+      ":>",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":>\",\"rType\":0,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "wow to a person",
+    "args": [
+      ":o",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":o\",\"rType\":32,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "cry to a person",
+    "args": [
+      ":-((",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-((\",\"rType\":2,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "angry to a person",
+    "args": [
+      ":-h",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-h\",\"rType\":20,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "kiss to a person",
+    "args": [
+      ":-*",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-*\",\"rType\":8,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "tears of joy to a person",
+    "args": [
+      ":')",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":')\",\"rType\":7,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "shit to a person",
+    "args": [
+      "/-shit",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-shit\",\"rType\":66,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "rose to a person",
+    "args": [
+      "/-rose",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-rose\",\"rType\":120,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "broken heart to a person",
+    "args": [
+      "/-break",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-break\",\"rType\":65,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "dislike to a person",
+    "args": [
+      "/-weak",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-weak\",\"rType\":4,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "love to a person",
+    "args": [
+      ";xx",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";xx\",\"rType\":29,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "confused to a person",
+    "args": [
+      ";-/",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-/\",\"rType\":51,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "wink to a person",
+    "args": [
+      ";-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-)\",\"rType\":45,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "fade to a person",
+    "args": [
+      "/-fade",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-fade\",\"rType\":121,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sun to a person",
+    "args": [
+      "/-li",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-li\",\"rType\":67,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "birthday to a person",
+    "args": [
+      "/-bd",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-bd\",\"rType\":126,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "bomb to a person",
+    "args": [
+      "/-bome",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-bome\",\"rType\":127,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "ok to a person",
+    "args": [
+      "/-ok",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-ok\",\"rType\":68,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "peace to a person",
+    "args": [
+      "/-v",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-v\",\"rType\":69,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "thanks to a person",
+    "args": [
+      "/-thanks",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-thanks\",\"rType\":70,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "punch to a person",
+    "args": [
+      "/-punch",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-punch\",\"rType\":71,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "share to a person",
+    "args": [
+      "/-share",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-share\",\"rType\":72,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "pray to a person",
+    "args": [
+      "_()_",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"_()_\",\"rType\":73,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no to a person",
+    "args": [
+      "/-no",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-no\",\"rType\":131,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "bad to a person",
+    "args": [
+      "/-bad",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-bad\",\"rType\":132,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "love you to a person",
+    "args": [
+      "/-loveu",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-loveu\",\"rType\":133,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sad to a person",
+    "args": [
+      "--b",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"--b\",\"rType\":1,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "very sad to a person",
+    "args": [
+      ":((",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":((\",\"rType\":16,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "cool to a person",
+    "args": [
+      "x-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"x-)\",\"rType\":21,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "nerd to a person",
+    "args": [
+      "8-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"8-)\",\"rType\":22,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "big smile to a person",
+    "args": [
+      ";-d",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-d\",\"rType\":23,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sunglasses to a person",
+    "args": [
+      "b-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"b-)\",\"rType\":26,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "neutral to a person",
+    "args": [
+      ":--|",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":--|\",\"rType\":30,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sad face to a person",
+    "args": [
+      "p-(",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"p-(\",\"rType\":35,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "bye to a person",
+    "args": [
+      ":-bye",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-bye\",\"rType\":36,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sleepy to a person",
+    "args": [
+      "|-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"|-)\",\"rType\":38,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "wipe to a person",
+    "args": [
+      ":wipe",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":wipe\",\"rType\":39,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "dig to a person",
+    "args": [
+      ":-dig",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-dig\",\"rType\":42,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "anguish to a person",
+    "args": [
+      "&-(",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"&-(\",\"rType\":44,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "handclap to a person",
+    "args": [
+      ":handclap",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":handclap\",\"rType\":46,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "angry face to a person",
+    "args": [
+      ">-|",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\">-|\",\"rType\":47,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "f chair to a person",
+    "args": [
+      ":-f",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-f\",\"rType\":48,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "l chair to a person",
+    "args": [
+      ":-l",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-l\",\"rType\":49,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "r chair to a person",
+    "args": [
+      ":-r",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-r\",\"rType\":50,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "silent to a person",
+    "args": [
+      ";-x",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-x\",\"rType\":52,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "surprise to a person",
+    "args": [
+      ":-o",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-o\",\"rType\":53,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "embarrassed to a person",
+    "args": [
+      ";-s",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-s\",\"rType\":54,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "afraid to a person",
+    "args": [
+      ";-a",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\";-a\",\"rType\":60,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "sad2 to a person",
+    "args": [
+      ":-<",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":-<\",\"rType\":61,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "big laugh to a person",
+    "args": [
+      ":))",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":))\",\"rType\":62,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "rich to a person",
+    "args": [
+      "$-)",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"$-)\",\"rType\":63,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "beer to a person",
+    "args": [
+      "/-beer",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-beer\",\"rType\":99,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "none to a person",
+    "args": [
+      "",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9991",
+        "type": 0
+      }
+    ],
+    "answer": {
+      "msgIds": "[9990003]"
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/message/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"\",\"rType\":-1,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "a group",
+    "args": [
+      "/-heart",
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9998",
+        "type": 1
+      }
+    ],
+    "answer": {
+      "msgIds": [
+        9990003
+      ]
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/group/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\"/-heart\",\"rType\":5,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "one of our own",
+    "args": [
+      {
+        "rType": 75,
+        "source": 6,
+        "icon": ":made-up"
+      },
+      {
+        "data": {
+          "msgId": "9990001",
+          "cliMsgId": "9990002"
+        },
+        "threadId": "9998",
+        "type": 1
+      }
+    ],
+    "answer": {
+      "msgIds": [
+        9990003
+      ]
+    },
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://reaction.zalo.test/api/group/reaction",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "react_list": [
+            {
+              "message": "{\"rMsg\":[{\"gMsgID\":9990001,\"cMsgID\":9990002,\"msgType\":1}],\"rIcon\":\":made-up\",\"rType\":75,\"source\":6}",
+              "clientId": 1750000000000
+            }
+          ],
+          "grid": "9998",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

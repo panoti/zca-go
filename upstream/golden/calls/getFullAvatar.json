@@ -1,0 +1,23 @@
+[
+  {
+    "title": "a friend",
+    "args": [
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/social/profile/avatar",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "fid": "9991",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

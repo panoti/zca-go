@@ -1,0 +1,20 @@
+[
+  {
+    "title": "the list",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://aext.zalo.test/api/devices/linked",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

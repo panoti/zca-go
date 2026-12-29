@@ -1,0 +1,22 @@
+[
+  {
+    "title": "a reminder",
+    "args": [
+      "9995"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group-board.zalo.test/api/board/topic/listResponseEvent",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "eventId": "9995"
+        }
+      }
+    ]
+  }
+]

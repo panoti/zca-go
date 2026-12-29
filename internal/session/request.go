@@ -7,7 +7,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"mime/multipart"
 	"net/http"
+	"net/textproto"
 	"net/url"
 	"strconv"
 	"time"
@@ -29,6 +31,8 @@ type Request struct {
 	Query  map[string]string
 	// Form is sent as the body, if set.
 	Form map[string]string
+	// File is sent as the body instead of Form, if set.
+	File *File
 	// Header is added to the usual headers and wins over them.
 	Header map[string]string
 	// Timeout is one minute if not set.
@@ -37,9 +41,29 @@ type Request struct {
 	Bare bool
 }
 
+// File is the one file of a multipart body.
+type File struct {
+	Field, Name, ContentType string
+	Data                     []byte
+}
+
+func (f *File) encode() (contentType string, body []byte, err error) {
+	var buffer bytes.Buffer
+	writer := multipart.NewWriter(&buffer)
+	part, err := writer.CreatePart(textproto.MIMEHeader{
+		"Content-Disposition": {multipart.FileContentDisposition(f.Field, f.Name)}, "Content-Type": {f.ContentType},
+	})
+	if err == nil {
+		_, err = part.Write(f.Data)
+	}
+	return writer.FormDataContentType(), buffer.Bytes(), errors.Join(err, writer.Close())
+}
+
 // Answer is what came back, whatever its status.
 type Answer struct {
 	Status int
+	// Length is what the server said, also for a request with HEAD. -1 if it didn't.
+	Length int64
 	Body   []byte
 }
 
@@ -89,6 +113,14 @@ func (s *Session) Do(ctx context.Context, r Request) (*Answer, error) {
 		}
 		body = bytes.NewBufferString(form.Encode())
 	}
+	contentType := "application/x-www-form-urlencoded"
+	if r.File != nil {
+		var data []byte
+		if contentType, data, err = r.File.encode(); err != nil {
+			return nil, err
+		}
+		body = bytes.NewReader(data)
+	}
 	request, err := http.NewRequestWithContext(ctx, cmp.Or(r.Method, http.MethodGet), u.String(), body)
 	if err != nil {
 		return nil, errors.New("zalo: the request to " + place + " can't be built")
@@ -97,7 +129,7 @@ func (s *Session) Do(ctx context.Context, r Request) (*Answer, error) {
 	headers := map[string]string{
 		"Accept":          "application/json, text/plain, */*",
 		"Accept-Language": "en-US,en;q=0.9",
-		"Content-Type":    "application/x-www-form-urlencoded",
+		"Content-Type":    contentType,
 		"Origin":          "https://chat.zalo.me",
 		"Referer":         "https://chat.zalo.me/",
 		"User-Agent":      s.UserAgent,
@@ -127,7 +159,7 @@ func (s *Session) Do(ctx context.Context, r Request) (*Answer, error) {
 		return nil, fmt.Errorf("zalo: answer from %s is too large", place)
 	}
 	s.Log.Debug("zalo request", "method", request.Method, "to", place, "status", response.StatusCode, "took", time.Since(start))
-	return &Answer{Status: response.StatusCode, Body: data}, nil
+	return &Answer{Status: response.StatusCode, Length: response.ContentLength, Body: data}, nil
 }
 
 func checkRedirect(request *http.Request, via []*http.Request) error {

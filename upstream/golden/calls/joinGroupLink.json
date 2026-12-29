@@ -1,0 +1,23 @@
+[
+  {
+    "title": "a link",
+    "args": [
+      "https://zalo.me/g/madeup"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/link/join",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "link": "https://zalo.me/g/madeup",
+          "clientLang": "vi"
+        }
+      }
+    ]
+  }
+]

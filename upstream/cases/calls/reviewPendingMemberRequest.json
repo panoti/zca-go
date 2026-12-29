@@ -1,0 +1,4 @@
+[
+    {"title": "let one person in", "args": [{"members": "9991", "isApprove": true}, "9998"]},
+    {"title": "turn two people away", "args": [{"members": ["9991", "9992"], "isApprove": false}, "9998"]}
+]

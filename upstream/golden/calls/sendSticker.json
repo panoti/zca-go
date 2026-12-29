@@ -1,0 +1,110 @@
+[
+  {
+    "title": "to a person",
+    "args": [
+      {
+        "id": 7,
+        "cateId": 0,
+        "type": 7
+      },
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://chat.zalo.test/api/message/sticker",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "stickerId": 7,
+          "cateId": 0,
+          "type": 7,
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "zsource": 101,
+          "toid": "9991"
+        }
+      }
+    ]
+  },
+  {
+    "title": "to a group",
+    "args": [
+      {
+        "id": 7,
+        "cateId": 3,
+        "type": 7
+      },
+      "9998",
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://group.zalo.test/api/group/sticker",
+        "query": {
+          "nretry": "0",
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "stickerId": 7,
+          "cateId": 3,
+          "type": 7,
+          "clientId": 1750000000000,
+          "imei": "made-up-imei",
+          "zsource": 101,
+          "grid": "9998"
+        }
+      }
+    ]
+  },
+  {
+    "title": "no sticker",
+    "args": [
+      {
+        "id": 0,
+        "cateId": 3,
+        "type": 7
+      },
+      "9998",
+      1
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "no type",
+    "args": [
+      {
+        "id": 7,
+        "cateId": 3,
+        "type": 0
+      },
+      "9998",
+      1
+    ],
+    "refused": true,
+    "requests": []
+  },
+  {
+    "title": "no chat",
+    "args": [
+      {
+        "id": 7,
+        "cateId": 3,
+        "type": 7
+      },
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

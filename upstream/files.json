@@ -17,7 +17,9 @@
       "blob": "845b8fdfe0c269293f61d24eef2947ef611650ad"
     },
     "src/Errors/ZaloApiMissingImageMetadataGetter.ts": {
-      "state": "todo"
+      "state": "skipped",
+      "blob": "2db29b4d9968c2f65efc6d049e160acfbe263397",
+      "note": "the size of pictures is read from the file"
     },
     "src/Errors/index.ts": {
       "state": "skipped",
@@ -30,79 +32,130 @@
       "blob": "5eb51525c6900aaa696f9f62bfbb5459e11cc0bb"
     },
     "src/apis.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/client.go",
+      "blob": "a0f54dc38be5efd270db1379c5c25dbe6f31607a"
     },
     "src/apis/acceptFriendRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friend_requests.go",
+      "blob": "0d1f9a9155aec54fce4640c2b32393344425c286"
     },
     "src/apis/addGroupBlockedMember.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "6e514fd4a983dc7b28366d5419d794c620af9bf9"
     },
     "src/apis/addGroupDeputy.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "fd73a81bb5008a18acede9b899bc0efd6f5c2068"
     },
     "src/apis/addPollOptions.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "8a8be159621d93c0c2dd4abe9fc67fbe8a6f5848"
     },
     "src/apis/addQuickMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/quick_messages.go",
+      "blob": "df6c5c62a70e334026cde1f3846efb9856376fda"
     },
     "src/apis/addReaction.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/add_reaction.go",
+      "blob": "91b009402b9e9b8d4bca54318a47f9d833544671"
     },
     "src/apis/addUnreadMark.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/unread_marks.go",
+      "blob": "583bc74bd76a43ebcf356e25fbb014166888d4a2"
     },
     "src/apis/addUserToGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "f50c85d50f01fd57adeb2679f241b44d1ad88010"
     },
     "src/apis/blockUser.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "166c3add573eca7f13ac900126a67e3977a026e7"
     },
     "src/apis/blockViewFeed.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "e5a02239ac6ad26882a2914f33833f526dab6ed6"
     },
     "src/apis/changeAccountAvatar.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/avatars.go",
+      "blob": "2be9960d10d7bf8a5605545436f952761757ad97"
     },
     "src/apis/changeFriendAlias.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/aliases.go",
+      "blob": "899cf687e103be3ce95327ff7bbe6475a1b16f9f"
     },
     "src/apis/changeGroupAvatar.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/avatars.go",
+      "blob": "e9301a1c88082bd1353990c17bb9f123690e04b9"
     },
     "src/apis/changeGroupName.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "0719d87398b7d3a1628510c80bd68cd061ed1921"
     },
     "src/apis/changeGroupOwner.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "ba482071f12f6a66ac07cfaccac27f796a030428"
     },
     "src/apis/createAutoReply.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_replies.go",
+      "blob": "2c071acc09a683d0bf9ecc2599754c12ea719e30"
     },
     "src/apis/createBankAccount.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "e097bbd0fc00b97319bd2aca9a2b02cc07e87e3a"
     },
     "src/apis/createCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/catalogs.go",
+      "blob": "a031d7af5c3933b9d9f25a7bef307e4debdce141"
     },
     "src/apis/createGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/create_group.go",
+      "blob": "8b56fcc82c4365a35f45c6095a6f2030193d23b7"
     },
     "src/apis/createNote.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/board.go",
+      "blob": "af8d37f2790b42d8226b9602d8044038455013e0"
     },
     "src/apis/createPoll.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "343e2dae78e114d8f37856d6c31800eaa0e614b3"
     },
     "src/apis/createProductCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/products.go",
+      "blob": "8588a58104ae4fa1d75eed7ceac1f86ac6783b03"
     },
     "src/apis/createReminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "9cb535f870c7fc01ca80b432ff3a3439b80def47"
     },
     "src/apis/custom.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/custom.go",
+      "blob": "5ce4382a13911b618983a09f01cb3943fdd58d42",
+      "note": "Custom makes the call itself instead of adding a method; tested in api/custom_test.go"
     },
     "src/apis/decryptGlobalID.ts": {
       "state": "ported",
@@ -110,46 +163,74 @@
       "blob": "74033642083d332aeb029dbba7e67abe933ead74"
     },
     "src/apis/deleteAutoReply.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_replies.go",
+      "blob": "e02dac2c93ad9e0b999dd996282f1ab7b8495c23"
     },
     "src/apis/deleteAvatar.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/avatars.go",
+      "blob": "1e4afd97f1f66e71513ce7fb8bdb88b359eb9aa0"
     },
     "src/apis/deleteBankAccount.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "98ee922bb7e5299c6ad9142b6895e2185cecfc51"
     },
     "src/apis/deleteCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/catalogs.go",
+      "blob": "0f913b42ed1a8b3a95e3c2da678c5916fbeeb44b"
     },
     "src/apis/deleteChat.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/undo.go",
+      "blob": "0daff36b2b031b194c306aa22afa5c84be07740b"
     },
     "src/apis/deleteGroupInviteBox.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_invite_box.go",
+      "blob": "e7bfabca3e121b97292c3ddf4217e7c065eb1e79"
     },
     "src/apis/deleteMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/undo.go",
+      "blob": "2226b74d6d66b35b709b8fa7eaf83a95b3d09cd6"
     },
     "src/apis/deleteProductCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/products.go",
+      "blob": "e7de2267320a5d4956163f9a6a8bee916d6c5967"
     },
     "src/apis/disableGroupLink.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_link.go",
+      "blob": "b9f54313d5d77e57f623291b3d18c1c9721b1e4b"
     },
     "src/apis/disperseGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "c46c943aa0c4973c627d52149e44b49651d21cfe"
     },
     "src/apis/editNote.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/board.go",
+      "blob": "6b17a608a0f166a66a4d6a02982132d682251af4"
     },
     "src/apis/editReminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "3a39cff65ad02e31556873ce7701bfea6c184b40"
     },
     "src/apis/enableGroupLink.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_link.go",
+      "blob": "6c40100fe3a98a01e5c928e25ef992543b0cd686"
     },
     "src/apis/encryptGlobalID.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/encrypt_global_id.go",
+      "blob": "d4a5d5da47e34c1ae6c1d16c02c343f926c1209e"
     },
     "src/apis/fetchAccountInfo.ts": {
       "state": "ported",
@@ -157,16 +238,24 @@
       "blob": "307d41d1e2182cec23f9ca4bcc146119a48c0cc8"
     },
     "src/apis/findUser.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/find_user.go",
+      "blob": "cfa3ccf8b217fa6e7525de86669da75c03edc4b1"
     },
     "src/apis/findUserByUsername.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/find_user_by_username.go",
+      "blob": "964a67c63562da3c09f5a9d8f4cb0c6fe2cd4373"
     },
     "src/apis/forwardMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/forward_message.go",
+      "blob": "7259388daf7ba0d0249087422cb03398d3008014"
     },
     "src/apis/getAliasList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/aliases.go",
+      "blob": "8e24d73df1077205b081d0c82ebe4ac83bc0d650"
     },
     "src/apis/getAllFriends.ts": {
       "state": "ported",
@@ -179,28 +268,44 @@
       "blob": "6899ec06e54e020b1f1332b1637df6934200aeea"
     },
     "src/apis/getArchivedChatList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/archived_chats.go",
+      "blob": "fac826a216c7881112114c09a36b1555f7a2b215"
     },
     "src/apis/getAutoDeleteChat.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_delete.go",
+      "blob": "eeff5fa51d5743983484ba9bd5f0039a8df87c13"
     },
     "src/apis/getAutoReplyList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_replies.go",
+      "blob": "3ad39163a0b902035f6967e8ef2a76de837fdf34"
     },
     "src/apis/getAvatarList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/avatars.go",
+      "blob": "efe331bbffc96ad5590b3dcaac70cd005b00400b"
     },
     "src/apis/getAvatarUrlProfile.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_avatar_url_profile.go",
+      "blob": "8e5689a80803d6349435839e74762194090ecfc2"
     },
     "src/apis/getBizAccount.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_biz_account.go",
+      "blob": "c6257237e84d51af0e4c90f88867a61461a3b68c"
     },
     "src/apis/getCatalogList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/catalogs.go",
+      "blob": "7757199179efdd7dab89aa7ff939b464e96cacb7"
     },
     "src/apis/getCloseFriends.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "658964d5ee2088bc1ac24dca78dc9b665bf46860"
     },
     "src/apis/getCloudMessage.ts": {
       "state": "ported",
@@ -218,37 +323,59 @@
       "note": "Client.Credentials has the cookies"
     },
     "src/apis/getExtraFriendInfo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "0c943a6f8b53370ee61c9524a19e8b9c4fd55dbb"
     },
     "src/apis/getExtraGroupInfo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "8af7944ca7400aa80d2e2c6662a35da67b7562e7"
     },
     "src/apis/getFriendBoardList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "7cd20de71efdee4d5b3f3da5a954b6ceed733c98"
     },
     "src/apis/getFriendOnlines.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_friend_onlines.go",
+      "blob": "2707d435d09e1b11bd72bed8593288fcc094fddb"
     },
     "src/apis/getFriendRecommendations.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_friend_recommendations.go",
+      "blob": "7bf8ab0876563bba28777e1f3e586f07590b12b9"
     },
     "src/apis/getFriendRequestStatus.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friend_requests.go",
+      "blob": "db3453321161ef577bdceae6d7702d8e58f60a65"
     },
     "src/apis/getFullAvatar.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_full_avatar.go",
+      "blob": "013fa54ca027e0d0345a6958bb757d7381feb002"
     },
     "src/apis/getGiphyCategories.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/giphy.go",
+      "blob": "bf613995a768f99d7f9574ab36ee79d47cb29132"
     },
     "src/apis/getGiphyGifDictionaries.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/giphy.go",
+      "blob": "fc45af400b7c25ff92df6be86a44070cbfd9fb21"
     },
     "src/apis/getGiphyGifTrending.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/giphy.go",
+      "blob": "b87b20a544745d172947b854676ba5413e5be45a"
     },
     "src/apis/getGroupBlockedMember.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "b704f96dde2672663fe81df0f5e36383dd31b010"
     },
     "src/apis/getGroupChatHistory.ts": {
       "state": "skipped",
@@ -261,16 +388,24 @@
       "blob": "ad8b0cf53dea9d53e9f04d02bc171e7e4e347732"
     },
     "src/apis/getGroupInviteBoxInfo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_invite_box.go",
+      "blob": "dd203e499ae85e0b1ec4c45c5dc2689330d1e8a3"
     },
     "src/apis/getGroupInviteBoxList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_invite_box.go",
+      "blob": "2f21908678211d6b024359eaad6be134d4e234be"
     },
     "src/apis/getGroupLinkDetail.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_link.go",
+      "blob": "faccb8ea13a3e03b1d1d9b8e63f2f79c03644d75"
     },
     "src/apis/getGroupLinkInfo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_link.go",
+      "blob": "8b95de52ea8238be7e967524490f87eb5a911b49"
     },
     "src/apis/getGroupMembersInfo.ts": {
       "state": "ported",
@@ -278,34 +413,54 @@
       "blob": "107e13229215872b17dc6db1dea29026a80f2eff"
     },
     "src/apis/getHiddenConversations.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/hidden_conversations.go",
+      "blob": "69e5ddd68ccd359857c9987189ce3641bc372457"
     },
     "src/apis/getLabels.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/labels.go",
+      "blob": "16e1ce8fc21a9c133feea293477873c57db734a5"
     },
     "src/apis/getListBank.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "e1b11f4d444ff616ed8607c6da5591a4e0b8b0ad"
     },
     "src/apis/getListBankAccount.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "b59406212a802cd9bd6b75bdcbfc10f751e4d0b4"
     },
     "src/apis/getListBoard.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/board.go",
+      "blob": "39a8459d265d588f36ae5bc1e727c928d17e2562"
     },
     "src/apis/getListDevice.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/settings.go",
+      "blob": "aa99e6b99b202e8cce325191b8d3499d4f8a92c4"
     },
     "src/apis/getListReminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "4b92d19a2bdb8f99df522407e7c087e93cf5cbda"
     },
     "src/apis/getMiniProfiles.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_mini_profiles.go",
+      "blob": "084cf96c73bef59331013cd2830dd0569e0ed9a7"
     },
     "src/apis/getMultiUsersByPhones.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_multi_users_by_phones.go",
+      "blob": "345cf2e352d63b1906ebaefea96956d3be20bb72"
     },
     "src/apis/getMute.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/mute.go",
+      "blob": "d83311faf21f1d565288cdca190f2f1e111e6c14"
     },
     "src/apis/getOwnId.ts": {
       "state": "ported",
@@ -314,55 +469,89 @@
       "note": "makes no request"
     },
     "src/apis/getPendingGroupMembers.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "51c9b0a4a295c79f6392fb351bf4afca67c8c300"
     },
     "src/apis/getPinConversations.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/pinned_conversations.go",
+      "blob": "2e013ed41d482170c152b95a527e6a929959479a"
     },
     "src/apis/getPollDetail.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "62468d63d5da5e57e42c009dddb50d237e814c53"
     },
     "src/apis/getProductCatalogList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/products.go",
+      "blob": "e7d3c55b1e8d1effe6229fef5b79a63336b2a2e4"
     },
     "src/apis/getQR.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_qr.go",
+      "blob": "2302b9fffd0717af58e712b57ed47279c57a0bd1"
     },
     "src/apis/getQuickMessageList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/quick_messages.go",
+      "blob": "9a168c25488425c0c16a7381931a1ca141d183d2"
     },
     "src/apis/getRelatedFriendGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "514d34f98fc16fddcc370b219cc4229e4a962ae4"
     },
     "src/apis/getReminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "a624b7a7d1f1e106fc9fee66e899030b5f6a15f4"
     },
     "src/apis/getReminderResponses.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "54bb8c56982963769986dc11b97acf3009ed8ff6"
     },
     "src/apis/getSentFriendRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/get_sent_friend_request.go",
+      "blob": "af0748a74c43f1faba9a063b670e54ec7c7991c0"
     },
     "src/apis/getSettings.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/settings.go",
+      "blob": "4cf61c8155b2642dd007e384ffce358b4142f524"
     },
     "src/apis/getStickerCategories.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "bfba20bdd15184063c97fc0200351f40358141f3"
     },
     "src/apis/getStickerCategoryDetail.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "395948d4632e8f82c3ff49ef352d7f83bfe8f344"
     },
     "src/apis/getStickerCategoryInfo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "c40615935bbcf6621246e45213d24b9cbf2594fc"
     },
     "src/apis/getStickerSuggestedKeywords.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "b16268edd99c9eb9e5e8399635054f317d223321"
     },
     "src/apis/getStickers.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "0fa97a6067e5cf255a74de904648bf30ba30b94c"
     },
     "src/apis/getStickersDetail.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "f41e956faf5e16a9d057c592068f54b178215e95"
     },
     "src/apis/getTenorStickerMapping.ts": {
       "state": "skipped",
@@ -370,7 +559,9 @@
       "note": "no longer supported by Zalo"
     },
     "src/apis/getUnreadMark.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/unread_marks.go",
+      "blob": "b9f6a5e37a3a92e79cb438b9dce6cd0563c49dea"
     },
     "src/apis/getUserInfo.ts": {
       "state": "ported",
@@ -378,31 +569,45 @@
       "blob": "d94df79901fb22019cdaede6efcf5f8795c2ac17"
     },
     "src/apis/inviteUserToGroups.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "68d3424e3a8d45160b99f363af7f0ea62eb52b78"
     },
     "src/apis/joinGroupInviteBox.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_invite_box.go",
+      "blob": "1123e9c3fba7577d4a28b517053da261ef1aa228"
     },
     "src/apis/joinGroupLink.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_link.go",
+      "blob": "f9b2bb49c4d79139f92389507f098d0beaab5d80"
     },
     "src/apis/keepAlive.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/activity.go",
+      "blob": "a6e9ed4434585b2f9db6b63ac355312e61f7b8ad"
     },
     "src/apis/lastOnline.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/activity.go",
+      "blob": "2d6fca8bedf88cac885dda8a3db6830b02677566"
     },
     "src/apis/leaveGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "901c102d00ea927db885e8c77c92e24ccb5a4deb"
     },
     "src/apis/listen.ts": {
-      "state": "partly",
-      "go": "api/listen.go internal/wire/wire.go model/event.go",
+      "state": "ported",
+      "go": "api/listen.go api/sync_messages.go internal/wire/wire.go model/event.go",
       "blob": "7a893db6602b71ed0fb4b5b61ae3735d4d4ac07e",
-      "note": "recorded in golden/listen.json; the reply of the phone sync is missing"
+      "note": "recorded in golden/listen.json"
     },
     "src/apis/lockPoll.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "205ed906b8c4ef45c96bb7577b2bd0f52ebbbc95"
     },
     "src/apis/login.ts": {
       "state": "ported",
@@ -423,109 +628,174 @@
       "note": "tested in api/listen_live_test.go; its page flow is not recorded"
     },
     "src/apis/lostFocus.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/activity.go",
+      "blob": "558c397f411093cef024b014f89a7406667b0c38"
     },
     "src/apis/parseLink.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/links.go",
+      "blob": "808763ee8cee0fd73e23591f0ee107c04a2f4196"
     },
     "src/apis/registerCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/catalogs.go",
+      "blob": "50521ce45e1156539226c2b8d9e8e3f276a4c938"
     },
     "src/apis/rejectFriendRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friend_requests.go",
+      "blob": "045c4e9886efd7fb6b454bfef75a0299849846b8"
     },
     "src/apis/removeFriend.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "046b02617a7e6108d9013fe229661b751959bbaf"
     },
     "src/apis/removeFriendAlias.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/aliases.go",
+      "blob": "f1059e3249a9f60f0611c3a2a78152fe30bb16a6"
     },
     "src/apis/removeGroupBlockedMember.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "a02ed4dc928e7f29939c9b2c4338d98ac8fcf6d1"
     },
     "src/apis/removeGroupDeputy.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "8f4658f0b38a64d68911dc8e984761a31f17d0aa"
     },
     "src/apis/removeQuickMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/quick_messages.go",
+      "blob": "056e77c6ef3cf7d6b5e6fd10901f83ff9154ff87"
     },
     "src/apis/removeReminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/reminders.go",
+      "blob": "df822b28c0dabb495bc7cd05ca03a378d609a2e6"
     },
     "src/apis/removeUnreadMark.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/unread_marks.go",
+      "blob": "c1a5729346369a4ea6be70c8dc867c32ab8e6358"
     },
     "src/apis/removeUserFromGroup.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "d8f0129f666159348387ab6ba0cbb9da5862f937"
     },
     "src/apis/resetHiddenConversPin.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/hidden_conversations.go",
+      "blob": "31a13568ee5deeb3d9c452b8bf762d0fc003ef04"
     },
     "src/apis/reuseAvatar.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/avatars.go",
+      "blob": "a0ba850c41649941b30320690e2ef65d5b59ee5f"
     },
     "src/apis/reviewPendingMemberRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_members.go",
+      "blob": "01af4996981fb6840d57fe488ec835df03661355"
     },
     "src/apis/scanURL.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/links.go",
+      "blob": "abe21a0ffa1b7a23307a3a3977d7104e5db70a16"
     },
     "src/apis/searchGiphyGif.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/giphy.go",
+      "blob": "b79e946e612b6ed7029e6b9e3ad968cf1c4cf0e9"
     },
     "src/apis/searchSticker.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "5c7e6b91390dabcf613fcbeae11c15b62ec61621"
     },
     "src/apis/sendBankCard.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "e10d146d46b6f73334d33e143835dc32e1292ce7"
     },
     "src/apis/sendCard.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/send_card.go",
+      "blob": "dad3476bb12ae7a2cf8d15acbfb19c072ffa0b01"
     },
     "src/apis/sendDeliveredEvent.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/receipts.go",
+      "blob": "fd808c5e6433fb51c1e47201957aa00c07b92fad"
     },
     "src/apis/sendFriendRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friend_requests.go",
+      "blob": "63cac0e0e6a5a603fe897829861c1e1e99fb7bea"
     },
     "src/apis/sendLink.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/links.go",
+      "blob": "64895bb19e4843d50f5c8b94e6707ae7162279e6"
     },
     "src/apis/sendMessage.ts": {
-      "state": "partly",
-      "go": "api/send_message.go model/send.go",
-      "blob": "5e16481a9b95cdd3eb0d6a688e9ffc9aa1de0c9b",
-      "note": "attachments are missing"
+      "state": "ported",
+      "go": "api/send_message.go api/send_attachments.go model/send.go",
+      "blob": "5e16481a9b95cdd3eb0d6a688e9ffc9aa1de0c9b"
     },
     "src/apis/sendReport.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/send_report.go",
+      "blob": "9375669ca0aa988bb06e817ef403489542c80199"
     },
     "src/apis/sendSeenEvent.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/receipts.go",
+      "blob": "b9724cae0ead08b4bbf7fbeb7f70f274410951c7"
     },
     "src/apis/sendSticker.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/stickers.go",
+      "blob": "6b1a330ca8b31d8149234366e8801bb092d28749"
     },
     "src/apis/sendTypingEvent.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/receipts.go",
+      "blob": "21b06b8ea27c124a9a4814a1407de1bb9f23c24f"
     },
     "src/apis/sendVideo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/send_video.go",
+      "blob": "3dd335f96370e4d5f4d52b5c76ef956cb154f3a4"
     },
     "src/apis/sendVoice.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/send_video.go",
+      "blob": "823338b03335d29609a57f5d80b213944a8f3e61"
     },
     "src/apis/setHiddenConversations.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/hidden_conversations.go",
+      "blob": "b6ec740f4761945eb6a4478a806c63686aab4077"
     },
     "src/apis/setMute.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/mute.go",
+      "blob": "e1ae07378bedbb008ba067caa22352a176e530bc"
     },
     "src/apis/setPinnedConversations.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/pinned_conversations.go",
+      "blob": "587e359d67c4d9ea07a2756d8a01726241b052f2"
     },
     "src/apis/sharePoll.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "a689c96a69260b3682bbc3effb6f57041d0b6251"
     },
     "src/apis/syncMessages.ts": {
       "state": "ported",
@@ -534,70 +804,114 @@
       "note": "Several steps with the phone: tested by hand-written tests with a pretend phone, api/sync_messages_test.go"
     },
     "src/apis/unblockUser.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friends.go",
+      "blob": "002f6a895dd8b0d0c30c598c027fe5276aafedc2"
     },
     "src/apis/undo.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/undo.go",
+      "blob": "7873e0db6bd272b426d7e060f12eabb8a010ca29"
     },
     "src/apis/undoFriendRequest.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/friend_requests.go",
+      "blob": "6fec1db40ce73a414441bfb2309d337843c0a3df"
     },
     "src/apis/updateActiveStatus.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/activity.go",
+      "blob": "3e4020d926f94a691e9e0fb0d4d2cfefa3af4455"
     },
     "src/apis/updateArchivedChatList.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/archived_chats.go",
+      "blob": "7748248495bd6a7d5af3a507ec7f18fffe98f6fb"
     },
     "src/apis/updateAutoDeleteChat.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_delete.go",
+      "blob": "d4cd536d5e17141e477552181f78625238d7e18f"
     },
     "src/apis/updateAutoReply.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/auto_replies.go",
+      "blob": "a64ada145ba94bf47caac839f9c8f8f93566c364"
     },
     "src/apis/updateBankAccount.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/bank_accounts.go",
+      "blob": "82d1a1927c569499d562cbbc61d2ca27aeba535b"
     },
     "src/apis/updateCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/catalogs.go",
+      "blob": "45b4c2a26521833747b4fd0a143c1bba45050fa0"
     },
     "src/apis/updateGroupSettings.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "f3c94d2cbf313068698fe683c6814889a2d401ea"
     },
     "src/apis/updateHiddenConversPin.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/hidden_conversations.go",
+      "blob": "e5de8158e0a83d2f9b542b99011468d23e803f23"
     },
     "src/apis/updateLabels.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/labels.go",
+      "blob": "cdb8c1ac433ce769dac708ec85edebe79a589674"
     },
     "src/apis/updateLang.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/activity.go",
+      "blob": "4d9f2467f3689151b46d1c1e3c47fdc9431fc934"
     },
     "src/apis/updateProductCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/products.go",
+      "blob": "40b6f077faa71647fe8438f6317f7b4927ccb058"
     },
     "src/apis/updateProfile.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/update_profile.go",
+      "blob": "05720f9c9d162ff9236e7cf7ce718bcc63f84424"
     },
     "src/apis/updateProfileBio.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/update_profile_bio.go",
+      "blob": "22d953396a8bfdb8194ea52555edfbe8058e8d31"
     },
     "src/apis/updateQuickMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/quick_messages.go",
+      "blob": "98ffedce45e3fb15aec394f7a583d610b6919543"
     },
     "src/apis/updateSettings.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/settings.go",
+      "blob": "06c263aa9f2aa3676bd076fb6b56333102f0c701"
     },
     "src/apis/upgradeGroupToCommunity.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/group_settings.go",
+      "blob": "9ab57d1355f0aaa4b94581e0399004693df62d80"
     },
     "src/apis/uploadAttachment.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/upload_attachment.go api/uploads.go",
+      "blob": "9cffb9abe518838b70d40044d84c2c18c818cbe6"
     },
     "src/apis/uploadProductPhoto.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/upload_product_photo.go",
+      "blob": "3cdbb8df6f99afff4809f268d29bb775d8a80658"
     },
     "src/apis/votePoll.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/polls.go",
+      "blob": "56208c12c331e8b6bffc5dda18674ab04f3a5a6e"
     },
     "src/context.ts": {
       "state": "ported",
@@ -610,19 +924,29 @@
       "note": "only exports"
     },
     "src/models/Attachment.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/attachment.go",
+      "blob": "e65b27b9a7e67747b48b39e80c4a8419ab839da8"
     },
     "src/models/AutoReply.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/auto_reply.go",
+      "blob": "a59372d34e74ff478d9cb4d22a1387d671842ed9"
     },
     "src/models/Bank.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/bank.go",
+      "blob": "46f1ee54def3b55a2128a78748b3268da727ab3b"
     },
     "src/models/Board.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/board.go",
+      "blob": "7f6a78f3144139a0185ccd4f2aaed18a278a0201"
     },
     "src/models/Catalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/catalog.go",
+      "blob": "8f98b22138628a3fd56923ad0f18942452682795"
     },
     "src/models/DeliveredMessage.ts": {
       "state": "ported",
@@ -630,10 +954,9 @@
       "blob": "5ed3b29b1d9f0e587b0d4a7697a5e214fd48fa3f"
     },
     "src/models/Enum.ts": {
-      "state": "partly",
-      "go": "model/enum.go",
-      "blob": "2a7563690c79e0e788251ed808110a56f268876b",
-      "note": "DestType is missing"
+      "state": "ported",
+      "go": "model/enum.go model/message_ref.go",
+      "blob": "2a7563690c79e0e788251ed808110a56f268876b"
     },
     "src/models/FriendEvent.ts": {
       "state": "ported",
@@ -641,7 +964,9 @@
       "blob": "c87cfa76108f1e61d02a66249bb4537f5c44a301"
     },
     "src/models/Giphy.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/giphy.go",
+      "blob": "23ffaaad9221c3121fb89b5f1de9b381519cfd83"
     },
     "src/models/Group.ts": {
       "state": "ported",
@@ -655,7 +980,9 @@
       "blob": "80270dd0a09588ea6be2e80cee46855de1c1dfd1"
     },
     "src/models/Label.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/label.go",
+      "blob": "605a5dc0ba659b0190ef9e25e923dc92c91848c1"
     },
     "src/models/Message.ts": {
       "state": "ported",
@@ -663,19 +990,24 @@
       "blob": "7d996ad2ec8ff17213943a8fdd020f33a7d4b551"
     },
     "src/models/ProductCatalog.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/catalog.go",
+      "blob": "8dd01a4abea013206685309bcd67515133647bf1"
     },
     "src/models/QuickMessage.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/quick_message.go",
+      "blob": "e79d4c3fdc7c7d216846dd2ac703029c42b3baae"
     },
     "src/models/Reaction.ts": {
-      "state": "partly",
-      "go": "model/signal.go",
-      "blob": "619f584a8eb97f7a3336613417add3d9d38bbee7",
-      "note": "the list of icons for addReaction is missing"
+      "state": "ported",
+      "go": "model/signal.go model/reaction_icon.go",
+      "blob": "619f584a8eb97f7a3336613417add3d9d38bbee7"
     },
     "src/models/Reminder.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/reminder.go",
+      "blob": "3e1ea33336a73803f34bbc5a3e99b94200442a49"
     },
     "src/models/SeenMessage.ts": {
       "state": "ported",
@@ -683,7 +1015,9 @@
       "blob": "c337d7a82fcd26aa3d2be0661d4d38c6a1ca295b"
     },
     "src/models/Sticker.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/sticker.go",
+      "blob": "01a5585b1fb841e0b4b04d836f81f863dc690949"
     },
     "src/models/Typing.ts": {
       "state": "ported",
@@ -696,13 +1030,14 @@
       "blob": "cadd3fccfeefee4185deef5335e79fe43ebce65f"
     },
     "src/models/User.ts": {
-      "state": "partly",
-      "go": "model/user.go",
-      "blob": "3588fc1f8057dacf6486d1b205c6e0591a93133e",
-      "note": "UserBasic and UserSetting are missing"
+      "state": "ported",
+      "go": "model/user.go model/user_basic.go",
+      "blob": "3588fc1f8057dacf6486d1b205c6e0591a93133e"
     },
     "src/models/ZBusiness.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "model/business.go",
+      "blob": "9c1ea24175db08b768cf4e2fde26282b8d483c75"
     },
     "src/models/index.ts": {
       "state": "skipped",
@@ -735,10 +1070,9 @@
       "note": "a library should not look for its own updates"
     },
     "src/utils.ts": {
-      "state": "partly",
-      "go": "internal/session/request.go internal/wire/wire.go internal/jar/jar.go",
-      "blob": "a4889066143a3bc47913c4ea205201c058ead322",
-      "note": "what only unported calls need is missing"
+      "state": "ported",
+      "go": "internal/session/request.go internal/wire/wire.go internal/jar/jar.go internal/media/media.go api/uploads.go api/bank_accounts.go model/pin.go model/color.go",
+      "blob": "a4889066143a3bc47913c4ea205201c058ead322"
     },
     "src/zalo.ts": {
       "state": "ported",

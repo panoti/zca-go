@@ -1,0 +1,43 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/cates",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "offset": 0,
+          "limit": 10
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      10,
+      5
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/cates",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "offset": 10,
+          "limit": 5
+        }
+      }
+    ]
+  }
+]

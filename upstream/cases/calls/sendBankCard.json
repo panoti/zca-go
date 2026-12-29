@@ -1,0 +1,4 @@
+[
+    {"title": "to a person", "args": [{"binBank": 970425, "numAccBank": "0000000001"}, "9991"]},
+    {"title": "to a group with a name", "args": [{"binBank": 970425, "numAccBank": "0000000001", "nameAccBank": "Đặng Made Up"}, "9998", 1]}
+]

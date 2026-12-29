@@ -1,0 +1,4 @@
+[
+    {"title": "for strangers", "args": [{"id": 7, "content": "made up", "isEnable": true, "startTime": 1750000000000, "endTime": 1750000900000, "scope": 1}]},
+    {"title": "for all but some friends", "args": [{"id": 7, "content": "made up", "isEnable": true, "startTime": 1750000000000, "endTime": 1750000900000, "scope": 3, "uids": ["9991"]}]}
+]

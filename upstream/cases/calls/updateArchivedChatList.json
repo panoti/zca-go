@@ -1,0 +1,4 @@
+[
+    {"title": "archive two", "args": [true, [{"id": "9991", "type": 0}, {"id": "9998", "type": 1}]]},
+    {"title": "take one out", "args": [false, [{"id": "9991", "type": 0}]]}
+]

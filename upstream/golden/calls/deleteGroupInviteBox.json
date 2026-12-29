@@ -1,0 +1,48 @@
+[
+  {
+    "title": "one group",
+    "args": [
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/mdel-inv",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "invitations": "[{\"grid\":\"9998\"}]",
+          "block": 0
+        }
+      }
+    ]
+  },
+  {
+    "title": "two groups for good",
+    "args": [
+      [
+        "9998",
+        "9997"
+      ],
+      true
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/inv-box/mdel-inv",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "invitations": "[{\"grid\":\"9998\"},{\"grid\":\"9997\"}]",
+          "block": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "title": "a line",
+    "args": [
+      "made up"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://profile.zalo.test/api/social/profile/status",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30",
+          "params": "YACnWyXRArMKahDnTjov42KQGJ84P75XgNpybkjDYCY="
+        },
+        "form": {},
+        "params": {
+          "status": "made up"
+        }
+      }
+    ]
+  }
+]

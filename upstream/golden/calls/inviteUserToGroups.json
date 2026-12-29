@@ -1,0 +1,60 @@
+[
+  {
+    "title": "one group",
+    "args": [
+      "9991",
+      "9998"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/invite/multi",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grids": [
+            "9998"
+          ],
+          "member": "9991",
+          "memberType": -1,
+          "srcInteraction": 2,
+          "clientLang": "vi"
+        }
+      }
+    ]
+  },
+  {
+    "title": "two groups",
+    "args": [
+      "9991",
+      [
+        "9998",
+        "9997"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://group.zalo.test/api/group/invite/multi",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "grids": [
+            "9998",
+            "9997"
+          ],
+          "member": "9991",
+          "memberType": -1,
+          "srcInteraction": 2,
+          "clientLang": "vi"
+        }
+      }
+    ]
+  }
+]

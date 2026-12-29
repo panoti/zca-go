@@ -1,0 +1,4 @@
+[
+    {"title": "the first page", "args": []},
+    {"title": "another page", "args": [2, 5]}
+]

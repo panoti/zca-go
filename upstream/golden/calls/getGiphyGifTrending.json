@@ -1,0 +1,45 @@
+[
+  {
+    "title": "the first page",
+    "args": [],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/trending",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "offset": 0,
+          "limit": 10,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "another page",
+    "args": [
+      10,
+      5
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://sticker.zalo.test/api/message/giphy/trending",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "offset": 10,
+          "limit": 5,
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

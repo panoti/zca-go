@@ -1,0 +1,25 @@
+[
+  {
+    "title": "a name",
+    "args": [
+      "Made Up",
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://alias.zalo.test/api/alias/update",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "friendId": "9991",
+          "alias": "Made Up",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  }
+]

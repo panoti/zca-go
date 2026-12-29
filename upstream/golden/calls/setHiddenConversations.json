@@ -1,0 +1,63 @@
+[
+  {
+    "title": "hide a person",
+    "args": [
+      true,
+      "9991"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/hiddenconvers/add-remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "add_threads": "[{\"thread_id\":\"9991\",\"is_group\":0}]",
+          "del_threads": "[]",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "show two groups",
+    "args": [
+      false,
+      [
+        "9998",
+        "9997"
+      ],
+      1
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://conversation.zalo.test/api/hiddenconvers/add-remove",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "form": {},
+        "params": {
+          "del_threads": "[{\"thread_id\":\"9998\",\"is_group\":1},{\"thread_id\":\"9997\",\"is_group\":1}]",
+          "add_threads": "[]",
+          "imei": "made-up-imei"
+        }
+      }
+    ]
+  },
+  {
+    "title": "nothing",
+    "args": [
+      true,
+      []
+    ],
+    "refused": true,
+    "requests": []
+  }
+]
