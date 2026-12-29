@@ -19,8 +19,9 @@ accounts by acting as Zalo Web.
 |---|---|
 | QR login, login with a saved session, logout | Photos, files, video, voice, stickers |
 | Live events: messages, reactions, recalls, typing, seen, delivered, groups, friends | Sending reactions, recalls, typing, seen |
-| Sending text with styles, mentions, quotes | Message history from the phone |
+| Sending text with styles, mentions, quotes | |
 | Reading friends, groups, members, user info, old messages | Changing groups, friends, profile, settings |
+| Latest chats and messages from the phone (`SyncMessages`) | |
 
 ## Installation
 

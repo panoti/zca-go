@@ -51,6 +51,9 @@ var (
 	ErrNotListening     = errs.ErrNotListening
 	ErrAlreadyListening = errs.ErrAlreadyListening
 	ErrLoggedOut        = errs.ErrLoggedOut
+	ErrSyncDeclined     = errs.ErrSyncDeclined
+	ErrSyncNotConfirmed = errs.ErrSyncNotConfirmed
+	ErrSyncNoAnswer     = errs.ErrSyncNoAnswer
 )
 
 // Options are all optional.

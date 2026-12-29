@@ -1,0 +1,5 @@
+[
+  { "title": "one id", "args": ["MADEUPID1"] },
+  { "title": "several ids", "args": [["MADEUPID1", "MADEUPID2"]] },
+  { "title": "none", "args": [""] }
+]

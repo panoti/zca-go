@@ -28,3 +28,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+## mautrix-zalo by kud3n013, and ctdozlite
+
+The decryption in `internal/msgsync/crypto.go` is ported from [mautrix-zalo](https://github.com/kud3n013/mautrix-zalo), whose
+code is a port of [ctdozlite](https://github.com/ctdoteam1110/ctdozlite). Both are under the Apache License 2.0, and so are
+that file and `internal/msgsync/phone.go`. The changes are noted at the top of the file. The licence is in
+[`internal/msgsync/LICENSE`](internal/msgsync/LICENSE).

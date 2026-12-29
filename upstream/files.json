@@ -105,7 +105,9 @@
       "state": "todo"
     },
     "src/apis/decryptGlobalID.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/decrypt_global_id.go",
+      "blob": "74033642083d332aeb029dbba7e67abe933ead74"
     },
     "src/apis/deleteAutoReply.ts": {
       "state": "todo"
@@ -526,7 +528,10 @@
       "state": "todo"
     },
     "src/apis/syncMessages.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/sync_messages.go",
+      "blob": "707b6fd32f0ffaf50bd879e0da81cb28384838a6",
+      "note": "Several steps with the phone: tested by hand-written tests with a pretend phone, api/sync_messages_test.go"
     },
     "src/apis/unblockUser.ts": {
       "state": "todo"
@@ -705,16 +710,24 @@
       "note": "only exports"
     },
     "src/sync/proto.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "internal/msgsync/lists.go",
+      "blob": "e16a2913cd25f8cec273dcbba0d5a0e4948274e9"
     },
     "src/sync/session.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "api/sync_messages.go",
+      "blob": "a2840f0272bd94bed38f16bedf86166976e4a2b6"
     },
     "src/sync/zproto.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "internal/msgsync/crypto.go",
+      "blob": "d91de317e4c2a5ead8ade43281ca2ec825dab206"
     },
     "src/sync/zstd.ts": {
-      "state": "todo"
+      "state": "ported",
+      "go": "internal/msgsync/lists.go",
+      "blob": "09f6c4039032e9893b64f1a71afd5939ca9fdfa1"
     },
     "src/update.ts": {
       "state": "skipped",

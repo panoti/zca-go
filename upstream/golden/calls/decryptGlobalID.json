@@ -1,0 +1,53 @@
+[
+  {
+    "title": "one id",
+    "args": [
+      "MADEUPID1"
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/gid/decrypt",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "globalUids": "[\"MADEUPID1\"]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "several ids",
+    "args": [
+      [
+        "MADEUPID1",
+        "MADEUPID2"
+      ]
+    ],
+    "refused": false,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://profile.zalo.test/api/gid/decrypt",
+        "query": {
+          "zpw_ver": "695",
+          "zpw_type": "30"
+        },
+        "params": {
+          "globalUids": "[\"MADEUPID1\",\"MADEUPID2\"]"
+        }
+      }
+    ]
+  },
+  {
+    "title": "none",
+    "args": [
+      ""
+    ],
+    "refused": true,
+    "requests": []
+  }
+]

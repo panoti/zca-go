@@ -1,9 +1,11 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"slices"
 	"strconv"
@@ -35,6 +37,9 @@ const (
 	cmdOldReactions    = 610
 	cmdOldGroupReacts  = 611
 	cmdReactions       = 612
+	cmdSync            = 590
+	cmdSyncEnd         = 591
+	cmdSyncWakeUp      = 592
 	cmdDuplicate       = 3000
 )
 
@@ -62,6 +67,16 @@ type liveConnection struct {
 	conn   *websocket.Conn // nil while not connected
 	key    string
 	nextID int
+	// asked are the requests that wait for an answer, by their id.
+	asked map[string]chan liveAnswer
+	// syncs get the events of a sync with the phone, by its id.
+	syncs map[string]func(act string, data model.JSONText)
+}
+
+// liveAnswer is Zalo's answer to a request of the live connection.
+type liveAnswer struct {
+	err  error
+	data json.RawMessage
 }
 
 // Listen opens the live connection and calls handler for every event, one after the other, until something ends it. It
@@ -77,7 +92,10 @@ type liveConnection struct {
 func (c *Client) Listen(ctx context.Context, handler func(model.Event)) error {
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
-	live := &liveConnection{c: c, cancel: cancel, events: newEventQueue()}
+	live := &liveConnection{
+		c: c, cancel: cancel, events: newEventQueue(),
+		asked: map[string]chan liveAnswer{}, syncs: map[string]func(string, model.JSONText){},
+	}
 	c.mu.Lock()
 	if c.live != nil {
 		c.mu.Unlock()
@@ -186,6 +204,10 @@ func (l *liveConnection) connect(ctx context.Context, address string, rules sess
 	})
 	l.mu.Lock()
 	l.conn, l.key = nil, ""
+	for id, answer := range l.asked {
+		answer <- liveAnswer{err: errors.New("zalo: the live connection ended before the answer")}
+		delete(l.asked, id)
+	}
 	l.mu.Unlock()
 	closed := &errs.CloseError{Code: closeAbnormal, Err: err}
 	var frame websocket.CloseError
@@ -265,6 +287,8 @@ func (l *liveConnection) read(ctx context.Context, conn *websocket.Conn, onKey f
 			}
 		case isEventFrame(header):
 			l.readEvent(header, body)
+		case header.Cmd == cmdSync || header.Cmd == cmdSyncEnd || header.Cmd == cmdSyncWakeUp:
+			l.readAnswer(body)
 		}
 	}
 }
@@ -444,6 +468,16 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 				l.events.add(model.NewFriendEvent(l.c.s.UID, content.Act, content.Data))
 			}
 		case "transfer_sync2":
+			var of struct {
+				SyncID string `json:"syncId"`
+			}
+			_ = wire.DecodeJSON(content.Data, &of)
+			l.mu.Lock()
+			handle := l.syncs[of.SyncID]
+			l.mu.Unlock()
+			if handle != nil {
+				handle(content.Act, content.Data)
+			}
 			l.events.add(&model.SyncEvent{Act: content.Act, Data: content.Data})
 		}
 	}
@@ -512,6 +546,82 @@ func (c *Client) requestOld(ctx context.Context, cmd uint16, lastMsgID model.ID)
 		return errors.New("zalo: not sent: " + strings.TrimSpace(err.Error()))
 	}
 	return nil
+}
+
+// ask sends a request and waits for its answer. Only the commands of the sync have one.
+func (l *liveConnection) ask(ctx context.Context, cmd uint16, data any, timeout time.Duration) (json.RawMessage, error) {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	answer := make(chan liveAnswer, 1)
+	l.mu.Lock()
+	conn, id := l.conn, "req_"+strconv.Itoa(l.nextID)
+	if conn != nil {
+		l.nextID++
+		l.asked[id] = answer
+	}
+	l.mu.Unlock()
+	if conn == nil {
+		return nil, errs.ErrNotListening
+	}
+	defer func() {
+		l.mu.Lock()
+		delete(l.asked, id)
+		l.mu.Unlock()
+	}()
+	frame, err := wire.PackFrame(wire.Header{Version: 1, Cmd: cmd}, map[string]any{"data": data, "reqId": id})
+	if err != nil {
+		return nil, err
+	}
+	if err := write(ctx, conn, frame); err != nil {
+		return nil, errors.New("zalo: not sent: " + strings.TrimSpace(err.Error()))
+	}
+	select {
+	case a := <-answer:
+		return a.data, a.err
+	case <-ctx.Done():
+		return nil, fmt.Errorf("zalo: no answer to request %d: %w", cmd, ctx.Err())
+	}
+}
+
+func (l *liveConnection) readAnswer(body []byte) {
+	var event wire.Event
+	l.mu.Lock()
+	key := l.key
+	l.mu.Unlock()
+	if err := wire.DecodeJSON(body, &event); err == nil && event.Encrypt != nil {
+		if text, err := wire.OpenEvent(event, key); err == nil {
+			body = text
+		}
+	}
+	// The id and the data are inside "data" or next to it.
+	var outer struct {
+		session.Reply
+		ReqID string         `json:"reqId"`
+		Data  model.JSONText `json:"data"`
+	}
+	var inner struct {
+		ReqID string `json:"reqId"`
+	}
+	if err := wire.DecodeJSON(body, &outer); err != nil {
+		l.c.s.Log.Warn("zalo: unreadable answer")
+		return
+	}
+	data := json.RawMessage(body)
+	if len(outer.Data) > 0 && outer.Data[0] == '{' {
+		data = json.RawMessage(outer.Data)
+		_ = wire.DecodeJSON(data, &inner)
+	}
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	id := cmp.Or(inner.ReqID, outer.ReqID)
+	if id == "" && len(l.asked) == 1 {
+		for id = range l.asked { // no other request can be meant
+		}
+	}
+	if answer := l.asked[id]; answer != nil {
+		answer <- liveAnswer{err: outer.Err(), data: data}
+		delete(l.asked, id)
+	}
 }
 
 // eventQueue lets the connection go on reading while the handler works. It has no limit: dropping messages is worse.

@@ -11,6 +11,7 @@ The rule: **a zca-js file has one place here, found from its name.** `src/apis/a
 | `errs/` | `src/Errors/` |
 | `internal/session/` | `src/context.ts`, `src/apiVersion.ts`, requests of `src/utils.ts` |
 | `internal/wire/` | signature, encryption, events and frames of `src/utils.ts` and `listen.ts` |
+| `internal/msgsync/` | `src/sync/`: what the phone sends for `SyncMessages` |
 | `internal/jar/`, `internal/golden/`, `internal/fakezalo/` | only here: cookies that can be saved, comparing with recordings, a pretend Zalo |
 
 ## Port a call
@@ -88,6 +89,8 @@ a public repo after 60 days without activity; it sends a mail, and the Actions p
 | One broken event in a frame | The rest is lost | Only that one is lost |
 | `Accept` and `Accept-Language` at the QR login | Two values, because the name is written in two ways | One, as a browser sends |
 | `getContext`, `getCookie` | Give out the inside | `Credentials` has what a new login needs |
+| Encryption of the phone's data | Runs Zalo's own WebAssembly module, downloaded each time | In Go, compared with recordings made by that module: `node upstream/record_sync.mjs`. The phone's signature is not checked, see `OpenMetadata` |
+| `syncMessages` | Raw messages with numbers as types | In the form of received messages |
 | Looking for updates | At every login | Never |
 
 ## Go rules

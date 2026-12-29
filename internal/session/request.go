@@ -33,6 +33,8 @@ type Request struct {
 	Header map[string]string
 	// Timeout is one minute if not set.
 	Timeout time.Duration
+	// Bare leaves out our headers and cookies: for files on other servers.
+	Bare bool
 }
 
 // Answer is what came back, whatever its status.
@@ -70,11 +72,13 @@ func (s *Session) Do(ctx context.Context, r Request) (*Answer, error) {
 	if err != nil {
 		return nil, errors.New("zalo: Zalo gave an address that can't be read")
 	}
-	query := u.Query()
-	for name, value := range r.Query {
-		query.Set(name, value)
+	if len(r.Query) > 0 {
+		query := u.Query()
+		for name, value := range r.Query {
+			query.Set(name, value)
+		}
+		u.RawQuery = query.Encode()
 	}
-	u.RawQuery = query.Encode()
 	place := u.Host + u.Path
 
 	var body io.Reader
@@ -90,21 +94,25 @@ func (s *Session) Do(ctx context.Context, r Request) (*Answer, error) {
 		return nil, errors.New("zalo: the request to " + place + " can't be built")
 	}
 	// Accept-Encoding is left to Go: setting it would stop it from unpacking the answer.
-	for name, value := range map[string]string{
+	headers := map[string]string{
 		"Accept":          "application/json, text/plain, */*",
 		"Accept-Language": "en-US,en;q=0.9",
 		"Content-Type":    "application/x-www-form-urlencoded",
 		"Origin":          "https://chat.zalo.me",
 		"Referer":         "https://chat.zalo.me/",
 		"User-Agent":      s.UserAgent,
-	} {
+	}
+	client := http.Client{Transport: s.Transport, Jar: s.Jar, CheckRedirect: checkRedirect}
+	if r.Bare {
+		client.Jar, headers = nil, map[string]string{"User-Agent": s.UserAgent}
+	}
+	for name, value := range headers {
 		request.Header.Set(name, value)
 	}
 	for name, value := range r.Header {
 		request.Header.Set(name, value)
 	}
 
-	client := http.Client{Transport: s.Transport, Jar: s.Jar, CheckRedirect: checkRedirect}
 	start := time.Now()
 	response, err := client.Do(request)
 	if err != nil {

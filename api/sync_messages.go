@@ -1,0 +1,503 @@
+package api
+
+import (
+	"cmp"
+	"context"
+	"crypto/ecdh"
+	"crypto/rand"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"maps"
+	"net/http"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/panoti/zca-go/errs"
+	"github.com/panoti/zca-go/internal/msgsync"
+	"github.com/panoti/zca-go/internal/session"
+	"github.com/panoti/zca-go/internal/wire"
+	"github.com/panoti/zca-go/model"
+)
+
+// SyncDeviceStatus is what the phone does while it is asked for its messages.
+type SyncDeviceStatus int
+
+const (
+	SyncDeviceActive SyncDeviceStatus = iota + 1
+	// SyncDeviceIdle means that Zalo isn't open on the phone.
+	SyncDeviceIdle
+	// SyncDeviceWaitingConfirm means that the phone asks its owner.
+	SyncDeviceWaitingConfirm
+	SyncDeviceConfirmed
+	SyncDeviceBypassConfirmed
+	SyncDeviceUserReject
+	SyncDeviceUserCancel
+	SyncDeviceBusy
+	SyncDeviceLowStorage
+	SyncDeviceLogout
+)
+
+var syncDeviceErrors = map[SyncDeviceStatus]error{
+	SyncDeviceUserReject: errs.ErrSyncDeclined,
+	SyncDeviceUserCancel: errs.ErrSyncDeclined,
+	SyncDeviceBusy:       errors.New("zalo: the phone is busy with another sync"),
+	SyncDeviceLowStorage: errors.New("zalo: the phone doesn't have enough storage for a sync"),
+	SyncDeviceLogout:     errors.New("zalo: the phone is logged out"),
+}
+
+// SyncProgress tells how far SyncMessages is. Only what has changed is set.
+type SyncProgress struct {
+	DeviceStatus SyncDeviceStatus
+	// Conversations is how many chats there are, Done how many of them have come, Messages how many messages they have.
+	Conversations, Done, Messages int
+}
+
+// SyncMessagesOptions says what to get from the phone.
+type SyncMessagesOptions struct {
+	// From leaves out what is older. Not set means 14 days ago, at midnight.
+	From time.Time
+	// DeviceName is shown on the phone. Empty means "Chrome - Windows".
+	DeviceName string
+	// ConversationsOnly leaves out the messages.
+	ConversationsOnly bool
+	// ConfirmTimeout is how long the owner may take to say yes on the phone. 0 means 2 minutes.
+	ConfirmTimeout time.Duration
+	// BatchTimeout is how long the phone may take for the next part. 0 means 30 seconds.
+	BatchTimeout time.Duration
+	// OnProgress is called while it goes on, if set.
+	OnProgress func(SyncProgress)
+}
+
+// SyncedMessage is a message from the phone, in the form of a received one. Data.MsgID is empty if the phone doesn't know it.
+type SyncedMessage struct {
+	model.Message
+	// PhoneType is the phone's number for the kind of message. Data.MsgType is made from it, and "phone.<number>" if we
+	// don't know it.
+	PhoneType int
+	// Status is 1 not sent, 2 being sent, 3 sent, 4 received, 5 seen.
+	Status int
+}
+
+// SyncedConversation is a chat on the phone.
+type SyncedConversation struct {
+	// ThreadID is empty if Zalo couldn't say which chat it is.
+	ThreadID     model.ID
+	Type         model.ThreadType
+	LastTS       model.Timestamp
+	LastMsgID    model.ID
+	LastCliMsgID model.ID
+	// RespondedByMe means that the account has written there.
+	RespondedByMe bool
+	Messages      []SyncedMessage // oldest first
+}
+
+// SyncMessagesResponse is what the phone sent.
+type SyncMessagesResponse struct {
+	Conversations []SyncedConversation // the one with the newest message first
+	// Failed is how many parts the phone couldn't send. The rest can be used.
+	Failed int
+}
+
+const (
+	syncBatchSize = 2000
+	// syncMaxQueries is how many chats Zalo Web asks for at once.
+	syncMaxQueries = 30
+	syncMaxIDs     = 50
+	syncNoLimit    = 1<<31 - 1
+	// syncForever is the largest number JavaScript knows, which Zalo Web sends as "until now".
+	syncForever = 1<<53 - 1
+
+	syncAskTimeout = 10 * time.Second
+	syncEndTimeout = 3 * time.Second
+)
+
+// SyncMessages gets the latest chats and messages from the phone, as "Sync messages" of Zalo Web does. Listen must be
+// running and the phone be online; its owner may have to agree there. It can take minutes, so don't call it from the
+// handler of Listen.
+func (c *Client) SyncMessages(ctx context.Context, options SyncMessagesOptions) (SyncMessagesResponse, error) {
+	live := c.currentLive()
+	if live == nil {
+		return SyncMessagesResponse{}, errs.ErrNotListening
+	}
+	if options.From.IsZero() {
+		y, m, d := c.s.Now().Date()
+		options.From = time.Date(y, m, d-14, 0, 0, 0, 0, time.Local)
+	}
+	options.DeviceName = cmp.Or(options.DeviceName, "Chrome - Windows")
+	options.ConfirmTimeout = cmp.Or(options.ConfirmTimeout, 2*time.Minute)
+	options.BatchTimeout = cmp.Or(options.BatchTimeout, 30*time.Second)
+	if options.OnProgress == nil {
+		options.OnProgress = func(SyncProgress) {}
+	}
+	identity, err := msgsync.NewKey()
+	if err != nil {
+		return SyncMessagesResponse{}, err
+	}
+	run := &syncRun{c: c, live: live, options: options, identity: identity}
+	from := options.From.UnixMilli()
+	parts, err := run.request(ctx, "conversation", 0, []syncQuery{{From: from, To: syncForever, Limit: syncNoLimit}})
+	if err != nil {
+		return SyncMessagesResponse{}, err
+	}
+	chats := map[string]msgsync.Conversation{}
+	for _, part := range parts {
+		list, err := msgsync.ReadConversations(part)
+		if err != nil {
+			return SyncMessagesResponse{}, err
+		}
+		for _, chat := range list {
+			chats[chat.Partition()] = chat
+		}
+	}
+	names := slices.SortedFunc(maps.Keys(chats), func(a, b string) int {
+		return cmp.Or(chats[b].LastTS.Time().Compare(chats[a].LastTS.Time()), strings.Compare(a, b))
+	})
+	options.OnProgress(SyncProgress{Conversations: len(names)})
+
+	messages := map[string][]msgsync.Message{}
+	done, count := 0, 0
+	for group := range slices.Chunk(names, syncMaxQueries) {
+		if options.ConversationsOnly {
+			break
+		}
+		queries := make([]syncQuery, len(group))
+		for i, name := range group {
+			queries[i] = syncQuery{Partition: name, From: from, To: chats[name].LastTS.Time().UnixMilli(), Limit: syncNoLimit}
+		}
+		parts, err := run.request(ctx, "message", 2, queries)
+		if err != nil {
+			return SyncMessagesResponse{}, err
+		}
+		for _, part := range parts {
+			lists, err := msgsync.ReadMessages(part)
+			if err != nil {
+				return SyncMessagesResponse{}, err
+			}
+			for name, list := range lists {
+				messages[name] = append(messages[name], list...)
+				count += len(list)
+			}
+		}
+		done += len(group)
+		options.OnProgress(SyncProgress{Conversations: len(names), Done: done, Messages: count})
+	}
+	ids, err := c.usualIDs(ctx, chats, messages)
+	if err != nil {
+		return SyncMessagesResponse{}, err
+	}
+	result := SyncMessagesResponse{Failed: run.failed}
+	for _, name := range names {
+		result.Conversations = append(result.Conversations, syncedConversation(c.s.UID, chats[name], messages[name], ids))
+	}
+	return result, nil
+}
+
+// usualIDs asks Zalo for the ids of all people and groups.
+func (c *Client) usualIDs(ctx context.Context, chats map[string]msgsync.Conversation, messages map[string][]msgsync.Message) (map[string]model.ID, error) {
+	unknown := map[string]bool{}
+	for _, chat := range chats {
+		unknown[chat.ID] = true
+	}
+	for _, list := range messages {
+		for _, m := range list {
+			unknown[m.SenderID] = true
+			if m.Meta.Quote != nil {
+				unknown[m.Meta.Quote.OwnerID] = true
+			}
+			for _, mention := range m.Meta.Mentions {
+				unknown[mention.UID] = true
+			}
+		}
+	}
+	delete(unknown, "")
+	delete(unknown, string(model.MentionAll))
+	ids := map[string]model.ID{}
+	for group := range slices.Chunk(slices.Sorted(maps.Keys(unknown)), syncMaxIDs) {
+		found, err := c.DecryptGlobalID(ctx, group)
+		if err != nil {
+			return nil, err
+		}
+		maps.Copy(ids, found)
+	}
+	return ids, nil
+}
+
+func syncedConversation(uid model.ID, chat msgsync.Conversation, messages []msgsync.Message, ids map[string]model.ID) SyncedConversation {
+	result := SyncedConversation{
+		ThreadID: ids[chat.ID], Type: model.ThreadUser, LastTS: chat.LastTS, LastMsgID: chat.LastMsgID,
+		LastCliMsgID: chat.LastCliMsgID, RespondedByMe: chat.RespondedByMe,
+	}
+	if chat.IsGroup {
+		result.Type = model.ThreadGroup
+	}
+	seen := map[model.ID]bool{}
+	for _, m := range messages {
+		id := cmp.Or(m.MsgID, "c"+m.CliMsgID)
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		result.Messages = append(result.Messages, syncedMessage(uid, result, m, ids))
+	}
+	slices.SortStableFunc(result.Messages, func(a, b SyncedMessage) int { return a.Data.TS.Time().Compare(b.Data.TS.Time()) })
+	return result
+}
+
+// syncedTypes are the kinds of messages whose number we know, as wire.ClientMessageType has them.
+var syncedTypes = map[int]string{
+	1: "webchat", 31: "chat.voice", 32: "chat.photo", 36: "chat.sticker", 37: "chat.doodle", 38: "chat.recommended",
+	43: "chat.location.new", 44: "chat.video.msg", 46: "share.file", 49: "chat.gif",
+}
+
+func syncedMessage(uid model.ID, chat SyncedConversation, m msgsync.Message, ids map[string]model.ID) SyncedMessage {
+	usual := func(id string) model.ID {
+		if id == string(model.MentionAll) {
+			return model.MentionAll
+		}
+		return ids[id]
+	}
+	sender := usual(m.SenderID)
+	data := model.MessageData{
+		MsgID: m.MsgID, CliMsgID: m.CliMsgID, UIDFrom: sender, IDTo: chat.ThreadID, TS: m.TS, TTL: model.Int(m.Meta.TTL),
+		MsgType: cmp.Or(syncedTypes[m.Type], fmt.Sprintf("phone.%d", m.Type)), Content: model.Content{Text: m.Content},
+	}
+	if chat.Type == model.ThreadUser && sender != uid {
+		data.IDTo = uid
+	}
+	if len(m.Meta.Attachments) > 0 {
+		// The same names as in a live event.
+		a := m.Meta.Attachments[0]
+		object, err := wire.EncodeJSON(map[string]any{
+			"title": cmp.Or(a.Title, m.Content), "description": a.Description, "href": a.Href, "thumb": a.Thumb,
+			"params": a.Params, "action": a.Action, "type": a.Type, "childnumber": a.ChildNumber,
+			"id": a.ID, "catId": a.CatID,
+		})
+		if err == nil {
+			data.Content = model.Content{Object: object}
+		}
+	} else if text := strings.TrimSpace(m.Content); m.Type != 1 && strings.HasPrefix(text, "{") && json.Valid([]byte(text)) {
+		data.Content = model.Content{Object: json.RawMessage(text)}
+	}
+	for _, mention := range m.Meta.Mentions {
+		data.Mentions = append(data.Mentions, model.ReceivedMention{
+			UID: usual(mention.UID), Pos: model.Int(mention.Pos), Len: model.Int(mention.Len), Type: model.Int(mention.Type),
+		})
+	}
+	if q := m.Meta.Quote; q != nil {
+		data.Quote = &model.QuotedMessage{
+			OwnerID: usual(q.OwnerID), CliMsgID: q.CliMsgID, GlobalMsgID: q.MsgID, CliMsgType: model.Int(q.CliMsgType),
+			TS: q.TS, Msg: q.Text, Attach: q.Attach, FromD: q.FromName, TTL: model.Int(q.TTL),
+		}
+	}
+	return SyncedMessage{
+		Message:   model.Message{Type: chat.Type, ThreadID: chat.ThreadID, IsSelf: sender != "" && sender == uid, Data: data},
+		PhoneType: m.Type, Status: m.Status,
+	}
+}
+
+// syncRun is one SyncMessages. It makes several requests, one after the other.
+type syncRun struct {
+	c        *Client
+	live     *liveConnection
+	options  SyncMessagesOptions
+	identity *ecdh.PrivateKey
+	index    int
+	failed   int
+}
+
+type syncQuery struct {
+	Partition string `json:"partition"`
+	From      int64  `json:"from"`
+	To        int64  `json:"to"`
+	Limit     int64  `json:"limit"`
+}
+
+type syncBatch struct {
+	Idx       *int      `json:"idx"`
+	IsLast    bool      `json:"isLast"`
+	Err       model.Int `json:"err"`
+	ErrorCode model.Int `json:"errorCode"`
+	MsgURL    string    `json:"msgUrl"`
+	// BatchType is 1 for messages and 2 for the part with the keys for them.
+	BatchType model.Int `json:"batchType"`
+	Status    model.Int `json:"status"`
+}
+
+type syncSignal struct {
+	act   string
+	batch syncBatch
+}
+
+// request asks the phone for one list and returns its parts, decrypted and unpacked.
+func (r *syncRun) request(ctx context.Context, kind string, priority int, queries []syncQuery) ([][]byte, error) {
+	ephemeral, err := msgsync.NewKey()
+	if err != nil {
+		return nil, err
+	}
+	id := rand.Text() + rand.Text()[:6]
+	signals, ended := make(chan syncSignal, 16), make(chan struct{})
+	defer close(ended)
+	r.live.mu.Lock()
+	r.live.syncs[id] = func(act string, data model.JSONText) {
+		signal := syncSignal{act: act}
+		if wire.DecodeJSON(data, &signal.batch) != nil {
+			return
+		}
+		select {
+		case signals <- signal:
+		case <-ended:
+		}
+	}
+	r.live.mu.Unlock()
+	defer func() {
+		r.live.mu.Lock()
+		delete(r.live.syncs, id)
+		r.live.mu.Unlock()
+	}()
+
+	reason := 2 // failed
+	defer func() {
+		// Let go of the phone in any case. It doesn't matter whether that works.
+		_, _ = r.live.ask(context.WithoutCancel(ctx), cmdSyncEnd, map[string]any{"syncId": id, "toDevice": 0, "reason": reason}, syncEndTimeout)
+	}()
+	answer, err := r.live.ask(ctx, cmdSync, map[string]any{
+		"syncId": id, "syncType": 0, "ek": msgsync.PublicKey(ephemeral), "ik": msgsync.PublicKey(r.identity), "toDevice": 0,
+		"tempKey": "", "deviceName": r.options.DeviceName, "ver": 1, "ussidx": r.index,
+		"req": map[string]any{"type": kind, "priority": priority, "queries": queries, "batchSize": syncBatchSize},
+	}, syncAskTimeout)
+	r.index++
+	if err != nil {
+		return nil, err
+	}
+	var accepted struct {
+		Err model.Int `json:"err"`
+	}
+	if _ = wire.DecodeJSON(answer, &accepted); accepted.Err != 0 {
+		return nil, &errs.APIError{Code: int(accepted.Err), Message: "sync refused"}
+	}
+	batches, err := r.collect(ctx, id, signals)
+	if err != nil {
+		return nil, err
+	}
+	reason = 1 // done
+	return r.read(ctx, batches, ephemeral)
+}
+
+// collect waits until the phone has sent everything, and returns it in order.
+func (r *syncRun) collect(ctx context.Context, id string, signals <-chan syncSignal) ([]syncBatch, error) {
+	batches, total, woken := map[int]syncBatch{}, -1, false
+	silence := errs.ErrSyncNoAnswer
+	timer := time.NewTimer(r.options.ConfirmTimeout)
+	defer timer.Stop()
+	wait := func(d time.Duration, err error) {
+		silence = err
+		timer.Reset(d)
+	}
+	for total < 0 || len(batches) < total {
+		var signal syncSignal
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-timer.C:
+			return nil, silence
+		case signal = <-signals:
+		}
+		batch := signal.batch
+		switch signal.act {
+		case "transfer_status":
+			status := SyncDeviceStatus(batch.Status)
+			r.options.OnProgress(SyncProgress{DeviceStatus: status})
+			if err := syncDeviceErrors[status]; err != nil {
+				return nil, err
+			}
+			switch status {
+			case SyncDeviceWaitingConfirm:
+				wait(r.options.ConfirmTimeout, errs.ErrSyncNotConfirmed)
+			case SyncDeviceIdle:
+				wait(r.options.ConfirmTimeout, errs.ErrSyncNoAnswer)
+				if !woken {
+					woken = true
+					_, _ = r.live.ask(ctx, cmdSyncWakeUp, map[string]any{"syncId": id, "toDevice": 0}, syncEndTimeout)
+				}
+			default:
+				wait(r.options.BatchTimeout, errSyncStopped)
+			}
+			continue
+		case "transfer_error":
+			batch.Err = cmp.Or(batch.ErrorCode, batch.Err, -1)
+		case "upload_batch":
+		default:
+			continue
+		}
+		if batch.Idx == nil {
+			continue
+		}
+		batches[*batch.Idx] = batch
+		if batch.IsLast {
+			total = *batch.Idx + 1
+		}
+		wait(r.options.BatchTimeout, errSyncStopped)
+	}
+	ordered := make([]syncBatch, 0, len(batches))
+	for _, i := range slices.Sorted(maps.Keys(batches)) {
+		ordered = append(ordered, batches[i])
+	}
+	return ordered, nil
+}
+
+var errSyncStopped = errors.New("zalo: the phone stopped sending")
+
+func (r *syncRun) read(ctx context.Context, batches []syncBatch, ephemeral *ecdh.PrivateKey) ([][]byte, error) {
+	var keys, messages, plain [][]byte
+	for _, batch := range batches {
+		if batch.Err != 0 || batch.MsgURL == "" {
+			r.failed++
+			continue
+		}
+		answer, err := r.c.s.Do(ctx, session.Request{Method: http.MethodGet, URL: batch.MsgURL, Bare: true})
+		if err != nil {
+			return nil, err
+		}
+		if err := answer.Check(); err != nil {
+			return nil, err
+		}
+		parts, err := msgsync.Parts(answer.Body)
+		if err != nil {
+			return nil, err
+		}
+		if batch.BatchType == 2 {
+			keys = append(keys, parts...)
+		} else {
+			messages = append(messages, parts...)
+		}
+	}
+	var opened *msgsync.Session
+	for _, part := range keys {
+		s, data, err := msgsync.OpenMetadata(part, r.identity, ephemeral)
+		if err != nil {
+			return nil, err
+		}
+		if opened = s; len(data) > 0 {
+			plain = append(plain, data)
+		}
+	}
+	for _, part := range messages {
+		if opened == nil {
+			return nil, errors.New("zalo: the phone didn't send the keys for its data")
+		}
+		data, err := opened.OpenMessage(part)
+		if err != nil {
+			return nil, err
+		}
+		plain = append(plain, data)
+	}
+	for i := range plain {
+		var err error
+		if plain[i], err = msgsync.Unpack(plain[i]); err != nil {
+			return nil, fmt.Errorf("zalo: the phone's data can't be unpacked: %w", err)
+		}
+	}
+	return plain, nil
+}

@@ -20,6 +20,12 @@ var (
 	ErrNotListening = errors.New("zalo: not listening")
 	// ErrAlreadyListening means Listen is already running for this client.
 	ErrAlreadyListening = errors.New("zalo: already listening")
+	// ErrSyncDeclined means the sync was refused or stopped on the phone.
+	ErrSyncDeclined = errors.New("zalo: sync declined on the phone")
+	// ErrSyncNotConfirmed means nobody agreed to the sync on the phone in time.
+	ErrSyncNotConfirmed = errors.New("zalo: sync not confirmed on the phone in time")
+	// ErrSyncNoAnswer means the phone didn't answer. It may be offline, or Zalo isn't open there.
+	ErrSyncNoAnswer = errors.New("zalo: the phone doesn't answer")
 	// ErrLoggedOut is what Listen returns after Logout.
 	ErrLoggedOut = errors.New("zalo: logged out")
 )
