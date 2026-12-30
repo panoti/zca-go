@@ -49,6 +49,7 @@ var (
 	ErrQRExpired        = errs.ErrQRExpired
 	ErrQRDeclined       = errs.ErrQRDeclined
 	ErrNotListening     = errs.ErrNotListening
+	ErrDisconnected     = errs.ErrDisconnected
 	ErrAlreadyListening = errs.ErrAlreadyListening
 	ErrLoggedOut        = errs.ErrLoggedOut
 	ErrSyncDeclined     = errs.ErrSyncDeclined

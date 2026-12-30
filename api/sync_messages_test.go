@@ -1,10 +1,12 @@
 package api
 
 import (
+	"context"
 	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"net/http"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -121,15 +123,7 @@ func (p *phone) send(r phoneRequest, lists ...string) {
 
 func startPhone(t *testing.T) (*Client, *phone) {
 	zalo := fakezalo.New(t)
-	client := login(t, zalo)
-	listen(t.Context(), client)
-	conn := zalo.Accept()
-	waitFor(t, func() bool {
-		live := client.currentLive()
-		live.mu.Lock()
-		defer live.mu.Unlock()
-		return live.conn != nil
-	})
+	client, conn := connect(t, zalo)
 	zalo.Answer("profile-test.chat.zalo.me/api/gid/decrypt", func(params map[string]any) (any, int) {
 		found := map[string]string{}
 		var ids []string
@@ -146,6 +140,27 @@ func startPhone(t *testing.T) (*Client, *phone) {
 		return map[string]any{"data": found}, 0
 	})
 	return client, &phone{t: t, zalo: zalo, conn: conn}
+}
+
+func connect(t *testing.T, zalo *fakezalo.Server) (*Client, *fakezalo.Conn) {
+	t.Helper()
+	client := login(t, zalo)
+	ctx, cancel := context.WithCancel(t.Context())
+	t.Cleanup(cancel)
+	listen(ctx, client)
+	conn := zalo.Accept()
+	waitFor(t, func() bool { return isConnected(client) })
+	return client, conn
+}
+
+func isConnected(client *Client) bool {
+	live := client.currentLive()
+	if live == nil {
+		return false
+	}
+	live.mu.Lock()
+	defer live.mu.Unlock()
+	return live.conn != nil
 }
 
 func TestSyncMessages(t *testing.T) {
@@ -233,6 +248,127 @@ func TestSyncMessages(t *testing.T) {
 	if live := client.currentLive(); len(live.syncs) != 0 || len(live.asked) != 0 {
 		t.Error("something is left behind")
 	}
+}
+
+// TestSyncMessagesGoesOn drops the connection at different moments, and goes on with a new client.
+func TestSyncMessagesGoesOn(t *testing.T) {
+	chats := str(2, str(1, "AN")+num(2, 1)+num(4, 1750000001000)) + str(2, str(1, "GR")+num(2, 2)+num(4, 1750000002000))
+	messages := str(2, str(1, "group/GR")+str(2, str(1, "AN")+num(2, 21)+num(5, 1750000002000)+num(6, 12)+str(7, "nhóm"))) +
+		str(2, str(1, "oneone/AN")+str(2, str(1, "ME")+num(2, 24)+num(5, 1750000001000)+num(6, 11)+str(7, "chào")))
+	answers := map[string]string{"conversation": chats, "message": messages}
+	type outcome struct {
+		SyncMessagesResponse
+		err error
+	}
+	start := func(client *Client, session *SyncSession) <-chan outcome {
+		ended := make(chan outcome, 1)
+		go func() {
+			result, err := client.SyncMessages(t.Context(), SyncMessagesOptions{From: time.UnixMilli(1750000000000), Session: session})
+			ended <- outcome{result, err}
+		}()
+		return ended
+	}
+	// answer plays the phone for whole requests and returns what they were.
+	answer := func(p *phone, wanted ...string) (requests []phoneRequest) {
+		p.t.Helper()
+		for _, kind := range wanted {
+			r := p.next(0)
+			if r.Request.Type != kind {
+				p.t.Fatalf("asked for %q, want %q", r.Request.Type, kind)
+			}
+			p.send(r, answers[kind])
+			if end := p.next(0); end.cmd != cmdSyncEnd || end.Reason != 1 {
+				p.t.Errorf("end: %+v", end)
+			}
+			requests = append(requests, r)
+		}
+		return requests
+	}
+	client, plain := startPhone(t)
+	ended := start(client, nil)
+	answer(plain, "conversation", "message")
+	want := <-ended
+	if want.err != nil || len(want.Conversations) != 2 || len(want.Conversations[0].Messages) != 1 {
+		t.Fatalf("without a drop: %+v", want)
+	}
+
+	for name, test := range map[string]struct {
+		play func(client *Client, p *phone) phoneRequest // until the drop
+		rest []string                                    // what is asked for afterwards
+	}{
+		"before the phone answers": {func(_ *Client, p *phone) phoneRequest { return p.next(0) }, []string{"conversation", "message"}},
+		"while the owner is asked": {func(_ *Client, p *phone) phoneRequest {
+			r := p.next(0)
+			p.signal("transfer_status", map[string]any{"syncId": r.SyncID, "status": 3})
+			return r
+		}, []string{"conversation", "message"}},
+		"after the list": {func(_ *Client, p *phone) phoneRequest {
+			answer(p, "conversation")
+			return p.next(0)
+		}, []string{"message"}},
+		"between two parts": {func(_ *Client, p *phone) phoneRequest {
+			answer(p, "conversation")
+			r := p.next(0)
+			p.signal("upload_batch", map[string]any{"syncId": r.SyncID, "idx": 0, "isLast": 0, "batchType": 2, "msgUrl": "https://files.zalo.test/never"})
+			return r
+		}, []string{"message"}},
+		"with the whole network": {func(client *Client, p *phone) phoneRequest {
+			answer(p, "conversation")
+			r := p.next(0)
+			p.zalo.Handle("files.zalo.test/gone", func(w http.ResponseWriter, _ *http.Request) {
+				p.conn.Break()
+				for isConnected(client) {
+					time.Sleep(time.Millisecond)
+				}
+				http.Error(w, "gone", http.StatusBadGateway)
+			})
+			p.signal("upload_batch", map[string]any{"syncId": r.SyncID, "idx": 0, "isLast": 1, "batchType": 2, "msgUrl": "https://files.zalo.test/gone"})
+			waitFor(p.t, func() bool { return !isConnected(client) })
+			return r
+		}, []string{"message"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			client, phone := startPhone(t)
+			var session SyncSession
+			ended := start(client, &session)
+			before := test.play(client, phone)
+			phone.conn.Break()
+			select {
+			case got := <-ended:
+				if !errors.Is(got.err, errs.ErrDisconnected) {
+					t.Fatalf("got %v", got.err)
+				}
+			case <-time.After(5 * time.Second):
+				t.Fatal("the drop wasn't noticed")
+			}
+			if n := len(phone.zalo.Frames()); n != phone.seen {
+				t.Errorf("%d requests after the drop", n-phone.seen)
+			}
+			client, phone.conn = connect(t, phone.zalo)
+			ended = start(client, &session)
+			after := answer(phone, test.rest...)
+			if after[0].IK != before.IK || after[0].SyncID == before.SyncID || after[0].EK == before.EK || after[0].Ussidx != before.Ussidx+1 ||
+				!slices.Equal(after[0].Request.Queries, before.Request.Queries) {
+				t.Errorf("before %+v, after %+v", before, after[0])
+			}
+			if got := <-ended; !reflect.DeepEqual(got, want) {
+				t.Errorf("got %+v, want %+v", got, want)
+			}
+		})
+	}
+
+	t.Run("after the last part", func(t *testing.T) {
+		t.Parallel()
+		client, phone := startPhone(t)
+		ended := start(client, nil)
+		answer(phone, "conversation")
+		phone.send(phone.next(0), messages)
+		phone.conn.Break()
+		if got := <-ended; !reflect.DeepEqual(got, want) {
+			t.Errorf("got %+v, want %+v", got, want)
+		}
+	})
 }
 
 func TestSyncedMessage(t *testing.T) {
@@ -383,8 +519,8 @@ func TestSyncMessagesFails(t *testing.T) {
 		}()
 		waitFor(t, func() bool { return len(phone.zalo.Frames()) == 1 })
 		phone.conn.Break()
-		if err := <-ended; err == nil {
-			t.Error("no error")
+		if err := <-ended; !errors.Is(err, errs.ErrDisconnected) {
+			t.Errorf("got %v", err)
 		}
 	})
 }

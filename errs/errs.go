@@ -18,6 +18,8 @@ var (
 	ErrQRDeclined = errors.New("zalo: QR login declined on the phone")
 	// ErrNotListening means the call needs the live connection: run Listen first.
 	ErrNotListening = errors.New("zalo: not listening")
+	// ErrDisconnected means the live connection ended before the answer came. The call can be repeated when it is back.
+	ErrDisconnected = errors.New("zalo: the live connection ended before the answer")
 	// ErrAlreadyListening means Listen is already running for this client.
 	ErrAlreadyListening = errors.New("zalo: already listening")
 	// ErrSyncDeclined means the sync was refused or stopped on the phone.

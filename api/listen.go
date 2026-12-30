@@ -69,8 +69,14 @@ type liveConnection struct {
 	nextID int
 	// asked are the requests that wait for an answer, by their id.
 	asked map[string]chan liveAnswer
-	// syncs get the events of a sync with the phone, by its id.
-	syncs map[string]func(act string, data model.JSONText)
+	// syncs are the running requests to the phone, by their id.
+	syncs map[string]syncWatcher
+}
+
+// syncWatcher is told what happens to a request to the phone.
+type syncWatcher struct {
+	signal func(act string, data model.JSONText)
+	down   chan struct{} // closed when the connection ends
 }
 
 // liveAnswer is Zalo's answer to a request of the live connection.
@@ -94,7 +100,7 @@ func (c *Client) Listen(ctx context.Context, handler func(model.Event)) error {
 	defer cancel(nil)
 	live := &liveConnection{
 		c: c, cancel: cancel, events: newEventQueue(),
-		asked: map[string]chan liveAnswer{}, syncs: map[string]func(string, model.JSONText){},
+		asked: map[string]chan liveAnswer{}, syncs: map[string]syncWatcher{},
 	}
 	c.mu.Lock()
 	if c.live != nil {
@@ -205,8 +211,12 @@ func (l *liveConnection) connect(ctx context.Context, address string, rules sess
 	l.mu.Lock()
 	l.conn, l.key = nil, ""
 	for id, answer := range l.asked {
-		answer <- liveAnswer{err: errors.New("zalo: the live connection ended before the answer")}
+		answer <- liveAnswer{err: errs.ErrDisconnected}
 		delete(l.asked, id)
+	}
+	for id, sync := range l.syncs {
+		close(sync.down)
+		delete(l.syncs, id)
 	}
 	l.mu.Unlock()
 	closed := &errs.CloseError{Code: closeAbnormal, Err: err}
@@ -479,10 +489,10 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			}
 			_ = wire.DecodeJSON(content.Data, &of)
 			l.mu.Lock()
-			handle := l.syncs[of.SyncID]
+			sync, ok := l.syncs[of.SyncID]
 			l.mu.Unlock()
-			if handle != nil {
-				handle(content.Act, content.Data)
+			if ok {
+				sync.signal(content.Act, content.Data)
 			}
 			l.events.add(&model.SyncEvent{Act: content.Act, Data: content.Data})
 		}
@@ -555,8 +565,8 @@ func (c *Client) requestOld(ctx context.Context, cmd uint16, lastMsgID model.ID)
 }
 
 // ask sends a request and waits for its answer. Only the commands of the sync have one.
-func (l *liveConnection) ask(ctx context.Context, cmd uint16, data any, timeout time.Duration) (json.RawMessage, error) {
-	ctx, cancel := context.WithTimeout(ctx, timeout)
+func (l *liveConnection) ask(caller context.Context, cmd uint16, data any, timeout time.Duration) (json.RawMessage, error) {
+	ctx, cancel := context.WithTimeout(caller, timeout)
 	defer cancel()
 	answer := make(chan liveAnswer, 1)
 	l.mu.Lock()
@@ -579,7 +589,10 @@ func (l *liveConnection) ask(ctx context.Context, cmd uint16, data any, timeout 
 		return nil, err
 	}
 	if err := write(ctx, conn, frame); err != nil {
-		return nil, errors.New("zalo: not sent: " + strings.TrimSpace(err.Error()))
+		if caller.Err() != nil {
+			return nil, caller.Err()
+		}
+		return nil, fmt.Errorf("%w: not sent: %s", errs.ErrDisconnected, strings.TrimSpace(err.Error()))
 	}
 	select {
 	case a := <-answer:
