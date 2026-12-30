@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"reflect"
 	"slices"
@@ -393,6 +394,90 @@ func TestSyncedMessage(t *testing.T) {
 	if m := read(attached(36, msgsync.Attachment{})); !m.Recalled {
 		t.Errorf("recalled: %+v", m)
 	}
+}
+
+func init() { syncForgottenTimeout = 30 * time.Millisecond }
+
+func TestSyncMessagesAsleep(t *testing.T) {
+	var chats string
+	for i := range syncMaxQueries + 2 {
+		chats += str(2, str(1, fmt.Sprintf("A%02d", i))+num(2, 1)+num(4, uint64(1750000099000-1000*i)))
+	}
+	message := func(chat string) string {
+		return str(2, str(1, "oneone/"+chat)+str(2, str(1, chat)+num(2, 21)+num(5, 1750000002000)+num(6, 12)+str(7, "chào")))
+	}
+	quick := SyncMessagesOptions{From: time.UnixMilli(1750000000000), ConfirmTimeout: 300 * time.Millisecond, BatchTimeout: 300 * time.Millisecond}
+	// start plays the phone until it was asked for the last two chats.
+	start := func(t *testing.T) (*phone, phoneRequest, <-chan SyncMessagesResponse, <-chan error) {
+		client, phone := startPhone(t)
+		results, failures := make(chan SyncMessagesResponse, 1), make(chan error, 1)
+		go func() {
+			result, err := client.SyncMessages(t.Context(), quick)
+			results <- result
+			failures <- err
+		}()
+		phone.send(phone.next(0), chats)
+		phone.next(0)
+		phone.send(phone.next(0), message("A00"))
+		phone.next(0)
+		r := phone.next(0)
+		if len(r.Request.Queries) != 2 {
+			t.Errorf("asked for %+v", r.Request)
+		}
+		return phone, r, results, failures
+	}
+	status := func(p *phone, r phoneRequest, status int) {
+		p.signal("transfer_status", map[string]any{"syncId": r.SyncID, "status": status})
+	}
+
+	t.Run("and back", func(t *testing.T) {
+		t.Parallel()
+		phone, r, results, failures := start(t)
+		for range 2 {
+			status(phone, r, 2)
+			if wake := phone.next(0); wake.cmd != cmdSyncWakeUp {
+				t.Errorf("not woken: %+v", wake)
+			}
+			status(phone, r, 1)
+			if end := phone.next(0); end.cmd != cmdSyncEnd || end.SyncID != r.SyncID {
+				t.Errorf("not ended: %+v", end)
+			}
+			again := phone.next(0)
+			if again.cmd != cmdSync || again.SyncID == r.SyncID || !slices.Equal(again.Request.Queries, r.Request.Queries) {
+				t.Errorf("first %+v, then %+v", r, again)
+			}
+			r = again
+		}
+		phone.send(r, message("A31"))
+		phone.next(0)
+		got, err := <-results, <-failures
+		if err != nil || len(got.Conversations) != syncMaxQueries+2 || got.Missing != 0 || got.Stopped != nil || len(got.Conversations[31].Messages) != 1 {
+			t.Errorf("got %+v, %v", got, err)
+		}
+	})
+
+	t.Run("for good", func(t *testing.T) {
+		t.Parallel()
+		phone, r, results, failures := start(t)
+		status(phone, r, 2)
+		phone.next(0)
+		phone.next(0)
+		got, err := <-results, <-failures
+		if err != nil || len(got.Conversations) != syncMaxQueries || got.Missing != 2 || !errors.Is(got.Stopped, errs.ErrSyncNoAnswer) ||
+			len(got.Conversations[0].Messages) != 1 {
+			t.Errorf("got %+v, %v", got, err)
+		}
+	})
+
+	t.Run("declined", func(t *testing.T) {
+		t.Parallel()
+		phone, r, results, failures := start(t)
+		status(phone, r, 7)
+		phone.next(0)
+		if got, err := <-results, <-failures; !errors.Is(err, errs.ErrSyncDeclined) || len(got.Conversations) != 0 {
+			t.Errorf("got %+v, %v", got, err)
+		}
+	})
 }
 
 func TestSyncMessagesFails(t *testing.T) {

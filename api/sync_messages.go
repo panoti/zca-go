@@ -108,12 +108,17 @@ type SyncMessagesResponse struct {
 	Conversations []SyncedConversation // the one with the newest message first
 	// Failed is how many parts the phone couldn't send. The rest can be used.
 	Failed int
+	// Missing is how many of the wanted chats aren't here because the phone stopped sending after the first ones, and
+	// Stopped is why. The missing ones have the oldest messages.
+	Missing int
+	Stopped error
 }
 
 const (
 	syncBatchSize = 2000
 	// syncMaxQueries is how many chats Zalo Web asks for at once.
 	syncMaxQueries = 30
+	syncMaxAsks    = 6 // for the same chats
 	syncMaxIDs     = 50
 	syncNoLimit    = 1<<31 - 1
 	// syncForever is the largest number JavaScript knows, which Zalo Web sends as "until now".
@@ -176,9 +181,14 @@ func (c *Client) SyncMessages(ctx context.Context, options SyncMessagesOptions) 
 		}
 	}
 	options.OnProgress(SyncProgress{Conversations: len(s.names), Done: s.done, Messages: s.count})
+	var result SyncMessagesResponse
 	for !options.ConversationsOnly && s.done < len(s.names) {
 		if err := run.fill(ctx, s.names[s.done:min(s.done+syncMaxQueries, len(s.names))]); err != nil {
-			return SyncMessagesResponse{}, err
+			if s.done == 0 || ctx.Err() != nil || errors.Is(err, errs.ErrDisconnected) || errors.Is(err, errs.ErrSyncDeclined) {
+				return SyncMessagesResponse{}, err
+			}
+			result.Missing, result.Stopped = len(s.names)-s.done, err
+			break
 		}
 		options.OnProgress(SyncProgress{Conversations: len(s.names), Done: s.done, Messages: s.count})
 	}
@@ -186,8 +196,8 @@ func (c *Client) SyncMessages(ctx context.Context, options SyncMessagesOptions) 
 	if err != nil {
 		return SyncMessagesResponse{}, err
 	}
-	result := SyncMessagesResponse{Failed: s.failed}
-	for _, name := range s.names {
+	result.Failed = s.failed
+	for _, name := range s.names[:len(s.names)-result.Missing] {
 		result.Conversations = append(result.Conversations, syncedConversation(c.s.UID, s.chats[name], s.messages[name], ids))
 	}
 	return result, nil
@@ -388,6 +398,9 @@ func (r *syncRun) fill(ctx context.Context, names []string) error {
 		queries[i] = syncQuery{Partition: name, From: s.from, To: s.chats[name].LastTS.Time().UnixMilli(), Limit: syncNoLimit}
 	}
 	parts, err := r.request(ctx, "message", 2, queries)
+	for asked := 1; errors.Is(err, errSyncForgotten) && asked < syncMaxAsks; asked++ {
+		parts, err = r.request(ctx, "message", 2, queries)
+	}
 	if err != nil {
 		return err
 	}
@@ -507,7 +520,7 @@ func (r *syncRun) request(ctx context.Context, kind string, priority int, querie
 
 // collect waits until the phone has sent everything, and returns it in order.
 func (r *syncRun) collect(ctx context.Context, id string, signals <-chan syncSignal, down <-chan struct{}) ([]syncBatch, error) {
-	batches, total, woken := map[int]syncBatch{}, -1, false
+	batches, total, woken, asleep := map[int]syncBatch{}, -1, false, false
 	silence := errs.ErrSyncNoAnswer
 	timer := time.NewTimer(r.options.ConfirmTimeout)
 	defer timer.Stop()
@@ -544,9 +557,18 @@ func (r *syncRun) collect(ctx context.Context, id string, signals <-chan syncSig
 				wait(r.options.ConfirmTimeout, errs.ErrSyncNotConfirmed)
 			case SyncDeviceIdle:
 				wait(r.options.ConfirmTimeout, errs.ErrSyncNoAnswer)
+				asleep = true
 				if !woken {
 					woken = true
 					_, _ = r.live.ask(ctx, cmdSyncWakeUp, map[string]any{"syncId": id, "toDevice": 0}, syncEndTimeout)
+				}
+			case SyncDeviceActive:
+				if asleep && r.session.listed {
+					// A phone that was asleep when it was asked for messages doesn't send them when it is back. For the list
+					// it may first ask its owner, and that must not begin anew.
+					wait(syncForgottenTimeout, errSyncForgotten)
+				} else {
+					wait(r.options.BatchTimeout, errSyncStopped)
 				}
 			default:
 				wait(r.options.BatchTimeout, errSyncStopped)
@@ -583,7 +605,13 @@ func (r *syncRun) collect(ctx context.Context, id string, signals <-chan syncSig
 	return ordered, nil
 }
 
-var errSyncStopped = errors.New("zalo: the phone stopped sending")
+var (
+	errSyncStopped   = errors.New("zalo: the phone stopped sending")
+	errSyncForgotten = errors.New("zalo: the phone doesn't send what it was asked for")
+)
+
+// syncForgottenTimeout is how long a phone that is back may take to say that it goes on. It does so at once. A variable for the tests.
+var syncForgottenTimeout = 2 * time.Second
 
 func (r *syncRun) read(ctx context.Context, batches []syncBatch, ephemeral *ecdh.PrivateKey) (plain [][]byte, failed int, err error) {
 	var keys, messages [][]byte
