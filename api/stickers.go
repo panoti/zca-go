@@ -93,10 +93,15 @@ func (c *Client) GetStickerStore(ctx context.Context) ([]model.StickerCategoryIn
 	if err != nil {
 		return nil, err
 	}
-	if !strings.HasPrefix(where.DataURL, "https://") {
+	// Zalo names it without https, but has it with https too.
+	address, found := strings.CutPrefix(where.DataURL, "http://")
+	if !found {
+		address, found = strings.CutPrefix(where.DataURL, "https://")
+	}
+	if !found {
 		return nil, errors.New("zalo: Zalo gave no address for the list of stickers")
 	}
-	answer, err := c.s.Do(ctx, session.Request{Method: http.MethodGet, URL: where.DataURL, Bare: true})
+	answer, err := c.s.Do(ctx, session.Request{Method: http.MethodGet, URL: "https://" + address, Bare: true})
 	if err != nil {
 		return nil, err
 	}

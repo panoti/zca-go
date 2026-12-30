@@ -31,7 +31,7 @@ func TestGetStickerStore(t *testing.T) {
 	where := func(address string) {
 		sent.answerWith(json.RawMessage(`{"dataUrl":"`+address+`","exCateIds":[99902]}`), false)
 	}
-	where("https://files.zalo.me/store")
+	where("http://files.zalo.me/store")
 	first := sent.answer
 	list := `[{"id":99901,"name":"Một"},{"id":99902,"name":"Thử"},{"id":99903,"name":"Ba"}]`
 	sent.answer = func(r sentRequest) string {
@@ -51,9 +51,9 @@ func TestGetStickerStore(t *testing.T) {
 	if _, err := client.GetStickerStore(t.Context()); err == nil {
 		t.Error("a page was taken for a list")
 	}
-	where("http://files.zalo.me/store")
+	where("file:///store")
 	if _, err := client.GetStickerStore(t.Context()); err == nil || !strings.Contains(err.Error(), "address") {
-		t.Error("an address without https was used:", err)
+		t.Error("an odd address was used:", err)
 	}
 }
 
