@@ -113,7 +113,7 @@ These are from Zalo Web itself, so there is no recording to compare with. Their 
 | `GetStickerStore` | The file at `dataUrl` of `getStickerCategories` |
 | `UploadVoice` | `POST /api/message/voice/upload`, `/api/group/voice/upload`, and the event with `act_type` `voice_aac_success` |
 | `model.StickersChanged` | Event with `act_type` `sticker` and `act` `sync` |
-| `GetLastSeen` | `GET /api/preloadconvers/get-last-seen` |
+| `GetLastSeen` | `GET /api/preloadconvers/get-last-seen`. The answer holds a whole second answer, with its own `error_code`, as text in `data` |
 | `model.ReadElsewhere` | `clearUnreads` in the frames with messages and receipts. In the others they are about reactions |
 | `model.MuteChanged` | Event with `act_type` `mute` and `act` `set` or `unset` |
 | `model.UnreadMarkChanged` | Event with `act_type` `mark_unread` and `act` `add` or `remove`. What it says is in `content`, not in `data` |

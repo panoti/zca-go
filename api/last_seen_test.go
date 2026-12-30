@@ -13,10 +13,12 @@ import (
 
 func TestGetLastSeen(t *testing.T) {
 	client, sent := newRecordedClient(t)
-	sent.answerWith(json.RawMessage(`{"clearUnreadInfo":[
+	// Zalo puts a whole answer as text into the answer.
+	inner, _ := json.Marshal(`{"error_code":0,"error_message":"","data":{"clearUnreadInfo":[
 		{"idTo":"9991","isGroup":false,"lastMsgId":"9995","lastCliMsgId":"9996"},
 		{"idTo":9992,"isGroup":1,"lastMsgId":9997},
-		{"idTo":"9993","isGroup":0,"lastMsgId":0}]}`), false)
+		{"idTo":"9993","isGroup":0,"lastMsgId":0}]}}`)
+	sent.answerWith(json.RawMessage(`{"data":`+string(inner)+`}`), false)
 	var users []model.ID
 	for i := range 51 {
 		users = append(users, model.ID(strconv.Itoa(999100+i)))
@@ -48,6 +50,28 @@ func TestGetLastSeen(t *testing.T) {
 	}
 	if got, err := client.GetLastSeen(t.Context(), nil, nil); got != nil || err != nil || len(sent.requests) != 2 {
 		t.Error("asked about nothing", got, err)
+	}
+}
+
+func TestOpenLastSeen(t *testing.T) {
+	for answer, want := range map[string]int{
+		`{"data":"{\"error_code\":0,\"data\":{\"clearUnreadInfo\":[{},{}]}}"}`: 2,
+		`{"data":{"error_code":0,"data":{"clearUnreadInfo":[{}]}}}`:            1,
+		`{"data":"{\"error_code\":0,\"data\":{}}"}`:                            0,
+		`{"data":"{\"error_code\":114,\"error_message\":\"no\"}"}`:             -1,
+		`{"data":"no JSON"}`:       -1,
+		`{"clearUnreadInfo":[{}]}`: 1,
+		`{"data":null}`:            0,
+		`{}`:                       0,
+		`null`:                     0,
+		``:                         0,
+		`{"other":[{}]}`:           -1,
+		`[]`:                       -1,
+	} {
+		list, err := openLastSeen(json.RawMessage(answer))
+		if (err != nil) != (want < 0) || err == nil && len(list) != want {
+			t.Errorf("%s: %d, %v", answer, len(list), err)
+		}
 	}
 }
 
