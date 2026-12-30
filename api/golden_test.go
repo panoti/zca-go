@@ -64,11 +64,18 @@ func (r *recorder) RoundTrip(request *http.Request) (*http.Response, error) {
 	}
 	sent := sentRequest{Method: request.Method, URL: "https://" + request.URL.Host + request.URL.Path, Query: flat(request.URL.Query())}
 	if kind, more, _ := mime.ParseMediaType(request.Header.Get("Content-Type")); kind == "multipart/form-data" {
-		part, err := multipart.NewReader(request.Body, more["boundary"]).NextPart()
+		body := multipart.NewReader(request.Body, more["boundary"])
+		part, err := body.NextPart()
 		if err != nil {
 			r.t.Fatal(err)
 		}
-		content, _ := io.ReadAll(part)
+		content, err := io.ReadAll(part)
+		if err != nil {
+			r.t.Errorf("body of %s: %v", sent.URL, err)
+		}
+		if _, err = body.NextPart(); err != io.EOF {
+			r.t.Errorf("body of %s has no end: %v", sent.URL, err)
+		}
 		sent.File = &sentFile{part.FormName(), part.FileName(), part.Header.Get("Content-Type"), fmt.Sprintf("%x", md5.Sum(content))}
 	} else if request.Body != nil {
 		body, _ := io.ReadAll(request.Body)

@@ -56,7 +56,9 @@ func (f *File) encode() (contentType string, body []byte, err error) {
 	if err == nil {
 		_, err = part.Write(f.Data)
 	}
-	return writer.FormDataContentType(), buffer.Bytes(), errors.Join(err, writer.Close())
+	// Close writes the last line of the body, so it comes before Bytes.
+	err = errors.Join(err, writer.Close())
+	return writer.FormDataContentType(), buffer.Bytes(), err
 }
 
 // Answer is what came back, whatever its status.
