@@ -326,6 +326,10 @@ type eventData struct {
 	Delivereds  []json.RawMessage `json:"delivereds"`
 	Seens       []json.RawMessage `json:"seens"`
 	GroupSeens  []json.RawMessage `json:"groupSeens"`
+
+	ClearUnreads []json.RawMessage `json:"clearUnreads"`
+	More         model.Int         `json:"more"`
+	LastActionID model.ID          `json:"lastActionId"`
 }
 
 // readEvent decrypts a frame and reports what is in it. Something unreadable is logged and left out; the rest goes on.
@@ -369,7 +373,7 @@ func (l *liveConnection) readEvent(header wire.Header, body []byte) {
 			l.events.add(model.NewReaction(uid, reaction, true))
 		}
 	case cmdOldReactions, cmdOldGroupReacts:
-		old := &model.OldReactions{IsGroup: header.Cmd == cmdOldGroupReacts}
+		old := &model.OldReactions{IsGroup: header.Cmd == cmdOldGroupReacts, More: data.More != 0, LastActionID: data.LastActionID}
 		for _, reaction := range decodeEach[model.ReactionData](append(data.Reacts, data.ReactGroups...)) {
 			old.Reactions = append(old.Reactions, model.NewReaction(uid, reaction, old.IsGroup))
 		}
@@ -383,6 +387,38 @@ func (l *liveConnection) readEvent(header wire.Header, body []byte) {
 	case cmdControls:
 		l.addControls(data.Controls)
 	}
+	switch header.Cmd {
+	case cmdReactions, cmdOldReactions, cmdOldGroupReacts, cmdActions, cmdControls:
+		// There clearUnreads are about reactions.
+	default:
+		if seen := readLastSeen(data.ClearUnreads); len(seen) > 0 {
+			l.events.add(&model.ReadElsewhere{Chats: seen})
+		}
+	}
+}
+
+// lastSeenFolders are entries about folders and tabs of Zalo Web, not about a chat.
+const lastSeenFolders = 2
+
+func readLastSeen(list []json.RawMessage) []model.LastSeen {
+	var seen []model.LastSeen
+	for _, data := range decodeEach[struct {
+		Type         model.Int `json:"type"`
+		IDTo         model.ID  `json:"idTo"`
+		IsGroup      model.Int `json:"isGroup"`
+		LastMsgID    model.ID  `json:"lastMsgId"`
+		LastCliMsgID model.ID  `json:"lastCliMsgId"`
+	}](list) {
+		if data.Type == lastSeenFolders || data.IDTo == "" || data.LastMsgID == "" || data.LastMsgID == "0" {
+			continue
+		}
+		chat := model.LastSeen{Type: model.ThreadUser, ThreadID: data.IDTo, MsgID: data.LastMsgID, CliMsgID: data.LastCliMsgID}
+		if data.IsGroup != 0 {
+			chat.Type = model.ThreadGroup
+		}
+		seen = append(seen, chat)
+	}
+	return seen
 }
 
 func decodeEach[T any](list []json.RawMessage) []T {
@@ -457,6 +493,7 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			Act     string         `json:"act"`
 			FileID  model.ID       `json:"fileId"`
 			Data    model.JSONText `json:"data"`
+			Content model.JSONText `json:"content"` // in place of Data, for mark_unread
 		} `json:"content"`
 	}](list) {
 		content := control.Content
@@ -493,6 +530,10 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			if content.Act == "sync" && wire.DecodeJSON(content.Data, &changed) == nil && changed.Version != 0 {
 				l.events.add(&changed)
 			}
+		case "mute":
+			l.addMute(content.Act, content.Data)
+		case "mark_unread":
+			l.addUnreadMarks(content.Act, content.Content)
 		case "transfer_sync2":
 			var of struct {
 				SyncID string `json:"syncId"`
@@ -506,6 +547,62 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			}
 			l.events.add(&model.SyncEvent{Act: content.Act, Data: content.Data})
 		}
+	}
+}
+
+func (l *liveConnection) addMute(act string, data model.JSONText) {
+	var mute struct {
+		ToID       model.ID        `json:"toId"`
+		MuteType   model.Int       `json:"muteType"` // 1 a person, 2 a group
+		Duration   model.Int       `json:"duration"`
+		SystemTime model.Timestamp `json:"systemTime"`
+	}
+	if act != "set" && act != "unset" || wire.DecodeJSON(data, &mute) != nil || mute.ToID == "" {
+		return
+	}
+	changed := &model.MuteChanged{Type: model.ThreadUser, ThreadID: mute.ToID, Muted: act == "set"}
+	if mute.MuteType != 1 {
+		changed.Type = model.ThreadGroup
+	}
+	if changed.Muted {
+		changed.Until = muteEnd(mute.SystemTime, mute.Duration)
+		if !changed.Until.IsZero() && !changed.Until.After(l.c.s.Now()) {
+			return // the end of it comes as an event of its own
+		}
+	}
+	l.events.add(changed)
+}
+
+func (l *liveConnection) addUnreadMarks(act string, content model.JSONText) {
+	changed := &model.UnreadMarkChanged{Marked: act == "add"}
+	switch act {
+	case "add":
+		var marks UnreadMarks
+		if wire.DecodeJSON(content, &marks) != nil {
+			return
+		}
+		for _, mark := range marks.ConvsUser {
+			changed.Users = append(changed.Users, mark.ID)
+		}
+		for _, mark := range marks.ConvsGroup {
+			changed.Groups = append(changed.Groups, mark.ID)
+		}
+	case "remove":
+		var marks struct {
+			ConvsUser  []model.ID `json:"convsUser"`
+			ConvsGroup []model.ID `json:"convsGroup"`
+		}
+		if wire.DecodeJSON(content, &marks) != nil {
+			return
+		}
+		changed.Users, changed.Groups = marks.ConvsUser, marks.ConvsGroup
+	default:
+		return
+	}
+	none := func(id model.ID) bool { return id == "" }
+	changed.Users, changed.Groups = slices.DeleteFunc(changed.Users, none), slices.DeleteFunc(changed.Groups, none)
+	if len(changed.Users)+len(changed.Groups) > 0 {
+		l.events.add(changed)
 	}
 }
 
@@ -541,12 +638,14 @@ func (c *Client) RequestOldMessages(ctx context.Context, threadType model.Thread
 	return c.requestOld(ctx, map[model.ThreadType]uint16{model.ThreadUser: cmdOldUserMessages, model.ThreadGroup: cmdOldGroupMsgs}[threadType], lastMsgID)
 }
 
-// RequestOldReactions is RequestOldMessages for reactions. The answer is a *model.OldReactions.
-func (c *Client) RequestOldReactions(ctx context.Context, threadType model.ThreadType, lastMsgID model.ID) error {
-	return c.requestOld(ctx, map[model.ThreadType]uint16{model.ThreadUser: cmdOldReactions, model.ThreadGroup: cmdOldGroupReacts}[threadType], lastMsgID)
+// RequestOldReactions is RequestOldMessages for reactions. The answer is a *model.OldReactions. Reactions have ids of their
+// own: lastActionID is the one of an earlier answer, not the id of a message as the name in zca-js says. Empty or "1", which
+// is what Zalo Web sends in a new session, means from the start.
+func (c *Client) RequestOldReactions(ctx context.Context, threadType model.ThreadType, lastActionID model.ID) error {
+	return c.requestOld(ctx, map[model.ThreadType]uint16{model.ThreadUser: cmdOldReactions, model.ThreadGroup: cmdOldGroupReacts}[threadType], lastActionID)
 }
 
-func (c *Client) requestOld(ctx context.Context, cmd uint16, lastMsgID model.ID) error {
+func (c *Client) requestOld(ctx context.Context, cmd uint16, lastID model.ID) error {
 	live := c.currentLive()
 	if live == nil {
 		return errs.ErrNotListening
@@ -561,8 +660,8 @@ func (c *Client) requestOld(ctx context.Context, cmd uint16, lastMsgID model.ID)
 		return errs.ErrNotListening
 	}
 	body := map[string]any{"first": true, "lastId": nil, "preIds": []string{}, "req_id": "req_" + strconv.Itoa(id)}
-	if lastMsgID != "" {
-		body["lastId"] = lastMsgID
+	if lastID != "" {
+		body["lastId"] = lastID
 	}
 	frame, err := wire.PackFrame(wire.Header{Version: 1, Cmd: cmd, SubCmd: 1}, body)
 	if err != nil {

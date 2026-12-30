@@ -62,6 +62,9 @@ type SyncMessagesOptions struct {
 	DeviceName string
 	// MaxConversations is how many chats to get, the ones with the newest messages. 0 means all.
 	MaxConversations int
+	// Choose picks the chats to get, if set, in place of MaxConversations. It is called with all chats of the phone, the one
+	// with the newest message first and without their messages, and returns those it wants. An error of it ends the sync.
+	Choose func(ctx context.Context, all []SyncedConversation) ([]SyncedConversation, error)
 	// ConversationsOnly leaves out the messages.
 	ConversationsOnly bool
 	// ConfirmTimeout is how long the owner may take to say yes on the phone. 0 means 2 minutes.
@@ -334,14 +337,47 @@ func (r *syncRun) list(ctx context.Context) error {
 	names := slices.SortedFunc(maps.Keys(chats), func(a, b string) int {
 		return cmp.Or(chats[b].LastTS.Time().Compare(chats[a].LastTS.Time()), strings.Compare(a, b))
 	})
-	if most := r.options.MaxConversations; most > 0 && len(names) > most {
-		for _, name := range names[most:] {
-			delete(chats, name)
+	if r.options.Choose != nil {
+		if names, err = r.choose(ctx, chats, names); err != nil {
+			return err
 		}
+	} else if most := r.options.MaxConversations; most > 0 && len(names) > most {
 		names = names[:most]
 	}
+	maps.DeleteFunc(chats, func(name string, _ msgsync.Conversation) bool { return !slices.Contains(names, name) })
 	s.chats, s.names, s.listed = chats, names, true
 	return nil
+}
+
+// choose lets the caller pick from the chats. Those that Zalo doesn't know have no id to pick them by.
+func (r *syncRun) choose(ctx context.Context, chats map[string]msgsync.Conversation, names []string) ([]string, error) {
+	ids, err := r.c.usualIDs(ctx, chats, nil)
+	if err != nil {
+		return nil, err
+	}
+	type chat struct {
+		kind model.ThreadType
+		id   model.ID
+	}
+	var all []SyncedConversation
+	for _, name := range names {
+		all = append(all, syncedConversation(r.c.s.UID, chats[name], nil, ids))
+	}
+	chosen, err := r.options.Choose(ctx, slices.Clone(all))
+	if err != nil {
+		return nil, err
+	}
+	wanted := map[chat]bool{}
+	for _, c := range chosen {
+		wanted[chat{c.Type, c.ThreadID}] = c.ThreadID != ""
+	}
+	var some []string
+	for i, c := range all {
+		if wanted[chat{c.Type, c.ThreadID}] {
+			some = append(some, names[i])
+		}
+	}
+	return some, nil
 }
 
 // fill gets the messages of the next chats.

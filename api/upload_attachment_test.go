@@ -6,9 +6,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/panoti/zca-go/errs"
+	"github.com/panoti/zca-go/internal/wire"
 	"github.com/panoti/zca-go/model"
 )
 
@@ -58,5 +60,36 @@ func TestUploadInParts(t *testing.T) {
 	}
 	if len(sent.requests) != 3 || sent.requests[2].File.MD5 != fmt.Sprintf("%x", md5.Sum([]byte("9"))) {
 		t.Error("wrong parts", sent.requests)
+	}
+}
+
+func TestUploadPictureAgain(t *testing.T) {
+	picture := []model.AttachmentSource{{Name: "a.jpg", Data: []byte("123456"), Width: 1, Height: 1}} // two parts
+	answers := func(texts ...string) (*Client, *recorder) {
+		client, sent := newRecordedClient(t)
+		sent.answer = func(sentRequest) string {
+			sealed, err := wire.Seal(testSecret, []byte(texts[len(sent.requests)-1]))
+			if err != nil {
+				t.Fatal(err)
+			}
+			return `{"error_code":0,"data":"` + sealed + `"}`
+		}
+		return client, sent
+	}
+	part := `{"error_code":0,"data":{"photoId":"-1"}}`
+	client, sent := answers(part, `{"error_code":1,"error_message":"already there","data":{"photoId":"9995","normalUrl":"https://photo.zalo.test/a"}}`)
+	got, err := client.UploadAttachment(t.Context(), picture, "9991", model.ThreadUser)
+	if err != nil || len(sent.requests) != 2 || got[0].PhotoID != "9995" || got[0].NormalURL != "https://photo.zalo.test/a" {
+		t.Errorf("got %+v, %v", got, err)
+	}
+	client, _ = answers(part, `{"error_code":1,"data":null}`)
+	if _, err := client.UploadAttachment(t.Context(), picture, "9991", model.ThreadUser); err == nil {
+		t.Error("a picture without an id was accepted")
+	}
+	client, _ = answers(part, `{"error_code":115,"error_message":"no","data":null}`)
+	_, err = client.UploadAttachment(t.Context(), picture, "9991", model.ThreadUser)
+	var refused *errs.APIError
+	if !errors.As(err, &refused) || refused.Code != 115 || !strings.Contains(err.Error(), "part 2 of 2") {
+		t.Error("got", err)
 	}
 }

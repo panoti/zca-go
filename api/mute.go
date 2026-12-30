@@ -3,6 +3,7 @@ package api
 import (
 	"cmp"
 	"context"
+	"strconv"
 	"time"
 
 	"github.com/panoti/zca-go/model"
@@ -16,6 +17,18 @@ type MuteEntry struct {
 	SystemTime  model.Timestamp `json:"systemTime"`
 	CurrentTime model.Timestamp `json:"currentTime"`
 	MuteMode    model.Int       `json:"muteMode"`
+}
+
+// Until is when the notifications come back. The zero time means never.
+func (e MuteEntry) Until() time.Time { return muteEnd(e.SystemTime, e.Duration) }
+
+// muteEnd adds the length of a mute to its start, both in seconds.
+func muteEnd(start model.Timestamp, duration model.Int) time.Time {
+	seconds, err := strconv.ParseInt(string(start), 10, 64)
+	if duration < 0 || err != nil {
+		return time.Time{}
+	}
+	return time.Unix(seconds+int64(duration), 0)
 }
 
 // Mutes are the chats without notifications.

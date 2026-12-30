@@ -503,6 +503,68 @@ func TestSyncMessagesFails(t *testing.T) {
 		}
 	})
 
+	t.Run("chosen chats", func(t *testing.T) {
+		t.Parallel()
+		client, phone := startPhone(t)
+		type outcome struct {
+			SyncMessagesResponse
+			err error
+		}
+		ended := make(chan outcome, 1)
+		var offered []model.ID
+		go func() {
+			result, err := client.SyncMessages(t.Context(), SyncMessagesOptions{
+				MaxConversations: 1, // doesn't count
+				Choose: func(_ context.Context, all []SyncedConversation) ([]SyncedConversation, error) {
+					for _, chat := range all {
+						offered = append(offered, chat.ThreadID)
+					}
+					return []SyncedConversation{all[3], all[1], all[2], {ThreadID: "another"}}, nil
+				},
+			})
+			ended <- outcome{result, err}
+		}()
+		// The person and the group have the same number.
+		phone.send(phone.next(0), str(2, str(1, "AN")+num(2, 1)+num(4, 1))+str(2, str(1, "AN")+num(2, 2)+num(4, 2))+
+			str(2, str(1, "GONE")+num(2, 1)+num(4, 3))+str(2, str(1, "GR")+num(2, 2)+num(4, 4)))
+		phone.next(0)
+		r := phone.next(0)
+		var asked []string
+		for _, query := range r.Request.Queries {
+			asked = append(asked, query.Partition)
+		}
+		if !slices.Equal(asked, []string{"group/AN", "oneone/AN"}) {
+			t.Error("asked for", asked)
+		}
+		phone.send(r, "")
+		phone.next(0)
+		got := <-ended
+		if got.err != nil || len(got.Conversations) != 2 || got.Conversations[0].Type != model.ThreadGroup {
+			t.Errorf("got %+v", got)
+		}
+		if !slices.Equal(offered, []model.ID{"99900000000000gr", "", "99900000000000an", "99900000000000an"}) {
+			t.Error("offered", offered)
+		}
+	})
+
+	t.Run("choosing fails", func(t *testing.T) {
+		t.Parallel()
+		client, phone := startPhone(t)
+		failed := errors.New("failed")
+		ended := make(chan error, 1)
+		go func() {
+			_, err := client.SyncMessages(t.Context(), SyncMessagesOptions{
+				Choose: func(context.Context, []SyncedConversation) ([]SyncedConversation, error) { return nil, failed },
+			})
+			ended <- err
+		}()
+		phone.send(phone.next(0), str(2, str(1, "AN")+num(2, 1)+num(4, 1)))
+		phone.next(0)
+		if err := <-ended; !errors.Is(err, failed) {
+			t.Errorf("got %v", err)
+		}
+	})
+
 	t.Run("not listening", func(t *testing.T) {
 		client := login(t, fakezalo.New(t))
 		if _, err := client.SyncMessages(t.Context(), quick); !errors.Is(err, errs.ErrNotListening) {

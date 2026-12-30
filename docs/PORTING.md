@@ -113,6 +113,13 @@ These are from Zalo Web itself, so there is no recording to compare with. Their 
 | `GetStickerStore` | The file at `dataUrl` of `getStickerCategories` |
 | `UploadVoice` | `POST /api/message/voice/upload`, `/api/group/voice/upload`, and the event with `act_type` `voice_aac_success` |
 | `model.StickersChanged` | Event with `act_type` `sticker` and `act` `sync` |
+| `GetLastSeen` | `GET /api/preloadconvers/get-last-seen` |
+| `model.ReadElsewhere` | `clearUnreads` in the frames with messages and receipts. In the others they are about reactions |
+| `model.MuteChanged` | Event with `act_type` `mute` and `act` `set` or `unset` |
+| `model.UnreadMarkChanged` | Event with `act_type` `mark_unread` and `act` `add` or `remove`. What it says is in `content`, not in `data` |
+| `OldReactions.More`, `.LastActionID` | `more` and `lastActionId` of commands 610 and 611. zca-js calls the parameter of the request `lastMsgId`, but it is `lastActionId` |
+| `SyncMessagesOptions.Choose` | Zalo Web takes all chats |
+| Code 1 of a picture's upload | Counts as uploaded if there is a `photoId` |
 | `SyncSession`, `ErrDisconnected` | Zalo Web ends a sync when its connection drops ("Request lost on socket close"). With a session, `SyncMessages` can go on after it |
 
 ## Go rules

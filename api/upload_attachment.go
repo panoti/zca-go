@@ -110,11 +110,15 @@ func (c *Client) UploadAttachment(ctx context.Context, sources []model.Attachmen
 	return results, nil
 }
 
+// uploadedBefore is the error code for a picture that Zalo has already. The answer has its id all the same.
+const uploadedBefore = 1
+
 // upload sends a file in parts and fills in what Zalo says about it.
 func (c *Client) upload(ctx context.Context, source model.AttachmentSource, file *UploadedAttachment, threadID model.ID, threadType model.ThreadType) error {
 	size := cmp.Or(int(c.s.Settings.Features.ShareFile.ChunkSize), len(source.Data))
+	total := (len(source.Data) + size - 1) / size
 	params := map[string]any{
-		"totalChunk": (len(source.Data) + size - 1) / size,
+		"totalChunk": total,
 		"fileName":   source.Name,
 		"clientId":   c.s.NewClientID(),
 		"totalSize":  len(source.Data),
@@ -131,6 +135,7 @@ func (c *Client) upload(ctx context.Context, source model.AttachmentSource, file
 	switch file.FileType {
 	case FileImage:
 		request.path += "photo_original/upload"
+		request.allow = uploadedBefore
 	case FileVoice:
 		request.path += "voice/upload"
 		params["fileType"] = "aac"
@@ -147,10 +152,13 @@ func (c *Client) upload(ctx context.Context, source model.AttachmentSource, file
 		request.file = chunk(source.Name, part)
 		answer, err := invoke[uploadAnswer](ctx, c, request)
 		if err != nil {
-			return err
+			return fmt.Errorf("part %d of %d: %w", number, total, err)
 		}
 		// Only the last part has an id, the others have "-1".
 		if answer.FileID == "-1" || answer.PhotoID == "-1" {
+			continue
+		}
+		if file.FileType == FileImage && answer.PhotoID == "" {
 			continue
 		}
 		file.ClientFileID, done = answer.ClientFileID, true
