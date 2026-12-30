@@ -468,6 +468,16 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			_ = json.Unmarshal(content.Data, &file)
 			l.c.uploads.arrived(content.FileID, file.URL)
 			l.events.add(&model.UploadAttachment{FileURL: file.URL, FileID: content.FileID})
+		case "voice_aac_success":
+			// The numbers are the kinds of file: 5 is AMR, which older apps play, and 6 is AAC.
+			var voice struct {
+				AMR string `json:"5"`
+				AAC string `json:"6"`
+			}
+			_ = json.Unmarshal(content.Data, &voice)
+			address := cmp.Or(voice.AAC, voice.AMR)
+			l.c.uploads.arrived(content.FileID, address)
+			l.events.add(&model.UploadAttachment{FileURL: address, FileID: content.FileID})
 		case "group":
 			// Zalo sends "join" and "join_reject" when an admin lets someone in. The second one is wrong.
 			if content.Act != "join_reject" {

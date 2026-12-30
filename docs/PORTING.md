@@ -111,6 +111,7 @@ These are from Zalo Web itself, so there is no recording to compare with. Their 
 |---|---|
 | `GetInstalledStickers` | `GET /api/message/sticker/personalized/list` |
 | `GetStickerStore` | The file at `dataUrl` of `getStickerCategories` |
+| `UploadVoice` | `POST /api/message/voice/upload`, `/api/group/voice/upload`, and the event with `act_type` `voice_aac_success` |
 | `model.StickersChanged` | Event with `act_type` `sticker` and `act` `sync` |
 | `SyncSession`, `ErrDisconnected` | Zalo Web ends a sync when its connection drops ("Request lost on socket close"). With a session, `SyncMessages` can go on after it |
 

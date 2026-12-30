@@ -47,7 +47,7 @@ func (c *Client) SendVideo(ctx context.Context, options SendVideoOptions, thread
 	}, true)
 }
 
-// SendVoiceOptions describe a voice message. It must be on a server that Zalo can reach.
+// SendVoiceOptions describe a voice message. VoiceURL is the FileURL of UploadVoice.
 type SendVoiceOptions struct {
 	VoiceURL string
 	// TTL is the time in milliseconds after which the message disappears. 0 means never.

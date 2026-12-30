@@ -18,6 +18,7 @@ const (
 	FileImage  FileType = "image"
 	FileVideo  FileType = "video"
 	FileOthers FileType = "others"
+	FileVoice  FileType = "voice" // only from UploadVoice
 )
 
 // UploadedAttachment is a file on Zalo's servers that can be sent.
@@ -127,9 +128,15 @@ func (c *Client) upload(ctx context.Context, source model.AttachmentSource, file
 	} else {
 		params["toid"] = threadID
 	}
-	if file.FileType == FileImage {
+	switch file.FileType {
+	case FileImage:
 		request.path += "photo_original/upload"
-	} else {
+	case FileVoice:
+		request.path += "voice/upload"
+		params["fileType"] = "aac"
+		delete(params, "isE2EE")
+		delete(params, "jxl")
+	default:
 		request.path += "asyncfile/upload"
 	}
 	done := false
