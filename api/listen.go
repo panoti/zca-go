@@ -468,6 +468,11 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			if content.Act != "req" {
 				l.events.add(model.NewFriendEvent(l.c.s.UID, content.Act, content.Data))
 			}
+		case "sticker":
+			var changed model.StickersChanged
+			if content.Act == "sync" && wire.DecodeJSON(content.Data, &changed) == nil && changed.Version != 0 {
+				l.events.add(&changed)
+			}
 		case "transfer_sync2":
 			var of struct {
 				SyncID string `json:"syncId"`

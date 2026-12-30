@@ -5,7 +5,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net/http"
+	"slices"
+	"strings"
 
+	"github.com/panoti/zca-go/internal/session"
 	"github.com/panoti/zca-go/model"
 )
 
@@ -63,6 +67,47 @@ func (c *Client) GetStickerCategories(ctx context.Context) (StickerCategories, e
 	return invoke[StickerCategories](ctx, c, call{
 		service: "sticker", path: "/api/message/sticker/category/list/v2", params: map[string]any{},
 	})
+}
+
+// InstalledStickers are the sets of stickers that the account has in its picker.
+type InstalledStickers struct {
+	// CategoryIDs are the sets in the order of the picker.
+	CategoryIDs []model.Int `json:"sticker_cates"`
+	Version     model.Int   `json:"version"`
+	// ExpiredTime is how many seconds Zalo Web keeps the list.
+	ExpiredTime model.Int `json:"expired_time"`
+}
+
+// GetInstalledStickers returns the sets of stickers that the account has in its picker. zca-js doesn't have this call.
+// Listen reports a *model.StickersChanged when the list changes.
+func (c *Client) GetInstalledStickers(ctx context.Context) (InstalledStickers, error) {
+	return invoke[InstalledStickers](ctx, c, call{
+		service: "sticker", path: "/api/message/sticker/personalized/list", params: map[string]any{"imei": c.s.IMEI},
+	})
+}
+
+// GetStickerStore returns all sets of stickers that Zalo offers, without those it leaves out itself. It downloads the
+// list that GetStickerCategories names, so keep the result for a while. zca-js doesn't have this call.
+func (c *Client) GetStickerStore(ctx context.Context) ([]model.StickerCategoryInfo, error) {
+	where, err := c.GetStickerCategories(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if !strings.HasPrefix(where.DataURL, "https://") {
+		return nil, errors.New("zalo: Zalo gave no address for the list of stickers")
+	}
+	answer, err := c.s.Do(ctx, session.Request{Method: http.MethodGet, URL: where.DataURL, Bare: true})
+	if err != nil {
+		return nil, err
+	}
+	if err := answer.Check(); err != nil {
+		return nil, err
+	}
+	var sets []model.StickerCategoryInfo
+	if err := answer.Decode(&sets); err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(sets, func(set model.StickerCategoryInfo) bool { return slices.Contains(where.ExCateIDs, set.ID) }), nil
 }
 
 // GetStickerCategoryDetail returns the stickers of a set.

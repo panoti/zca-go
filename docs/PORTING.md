@@ -103,6 +103,16 @@ a public repo after 60 days without activity; it sends a mail, and the Actions p
 | `custom` | Adds a method | `Custom` makes the call |
 | Looking for updates | At every login | Never |
 
+## Not in zca-js
+
+These are from Zalo Web itself, so there is no recording to compare with. Their tests use made-up answers.
+
+| Here | Zalo Web |
+|---|---|
+| `GetInstalledStickers` | `GET /api/message/sticker/personalized/list` |
+| `GetStickerStore` | The file at `dataUrl` of `getStickerCategories` |
+| `model.StickersChanged` | Event with `act_type` `sticker` and `act` `sync` |
+
 ## Go rules
 
 [Effective Go](https://go.dev/doc/effective_go) and [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), with two

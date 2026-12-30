@@ -39,7 +39,8 @@ go get github.com/panoti/zca-go
 - Calls have the names of zca-js: `api.getUserInfo()` is `client.GetUserInfo()`, so its
   [documentation](https://zca-js.tdung.com) helps here too.
 - [`upstream/files.json`](upstream/files.json): what is ported, and from which zca-js commit.
-- [`docs/PORTING.md`](docs/PORTING.md): how to port a call, and where we differ from zca-js on purpose.
+- [`docs/PORTING.md`](docs/PORTING.md): how to port a call, where we differ from zca-js on purpose, and the few calls it doesn't
+  have.
 
 ## Basic Usages
 

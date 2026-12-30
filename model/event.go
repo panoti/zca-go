@@ -44,6 +44,13 @@ type SyncEvent struct {
 	Data JSONText `json:"data"`
 }
 
+// StickersChanged means that the account's sets of stickers changed, here or on another device.
+type StickersChanged struct {
+	Version Int `json:"version"`
+	// CategoryIDs are the sets in their order. If it is empty, ask with GetInstalledStickers.
+	CategoryIDs []Int `json:"stickerCates"`
+}
+
 func (*Connected) isEvent()         {}
 func (*Disconnected) isEvent()      {}
 func (*Message) isEvent()           {}
@@ -56,5 +63,6 @@ func (*OldMessages) isEvent()       {}
 func (*OldReactions) isEvent()      {}
 func (*UploadAttachment) isEvent()  {}
 func (*SyncEvent) isEvent()         {}
+func (*StickersChanged) isEvent()   {}
 func (*GroupEvent) isEvent()        {}
 func (*FriendEvent) isEvent()       {}
