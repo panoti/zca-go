@@ -534,6 +534,8 @@ func (l *liveConnection) addControls(list []json.RawMessage) {
 			l.addMute(content.Act, content.Data)
 		case "mark_unread":
 			l.addUnreadMarks(content.Act, content.Content)
+		case "pinned_convers":
+			l.addPinnedChats(content.Act, content.Data)
 		case "transfer_sync2":
 			var of struct {
 				SyncID string `json:"syncId"`
@@ -571,6 +573,27 @@ func (l *liveConnection) addMute(act string, data model.JSONText) {
 		}
 	}
 	l.events.add(changed)
+}
+
+func (l *liveConnection) addPinnedChats(act string, data model.JSONText) {
+	var pins struct {
+		PinIDs []model.ID `json:"pinIds"`
+		Action model.Int  `json:"action"`
+	}
+	if act != "update" || wire.DecodeJSON(data, &pins) != nil {
+		return
+	}
+	changed := &model.PinnedChatsChanged{Pinned: pins.Action == 1}
+	for _, id := range pins.PinIDs {
+		if group, ok := strings.CutPrefix(string(id), "g"); ok {
+			changed.Groups = append(changed.Groups, model.ID(group))
+		} else if user := strings.TrimPrefix(string(id), "u"); user != "" {
+			changed.Users = append(changed.Users, model.ID(user))
+		}
+	}
+	if len(changed.Users)+len(changed.Groups) > 0 {
+		l.events.add(changed)
+	}
 }
 
 func (l *liveConnection) addUnreadMarks(act string, content model.JSONText) {

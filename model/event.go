@@ -83,21 +83,29 @@ type UnreadMarkChanged struct {
 	Users, Groups []ID
 }
 
-func (*Connected) isEvent()         {}
-func (*Disconnected) isEvent()      {}
-func (*Message) isEvent()           {}
-func (*Undo) isEvent()              {}
-func (*Reaction) isEvent()          {}
-func (*Typing) isEvent()            {}
-func (*SeenMessages) isEvent()      {}
-func (*DeliveredMessages) isEvent() {}
-func (*OldMessages) isEvent()       {}
-func (*OldReactions) isEvent()      {}
-func (*UploadAttachment) isEvent()  {}
-func (*SyncEvent) isEvent()         {}
-func (*StickersChanged) isEvent()   {}
-func (*ReadElsewhere) isEvent()     {}
-func (*MuteChanged) isEvent()       {}
-func (*UnreadMarkChanged) isEvent() {}
-func (*GroupEvent) isEvent()        {}
-func (*FriendEvent) isEvent()       {}
+// PinnedChatsChanged means that chats were pinned to the top of the list or let go, here or on another device.
+type PinnedChatsChanged struct {
+	Pinned bool
+	// Users and Groups are the ids of the chats.
+	Users, Groups []ID
+}
+
+func (*Connected) isEvent()          {}
+func (*Disconnected) isEvent()       {}
+func (*Message) isEvent()            {}
+func (*Undo) isEvent()               {}
+func (*Reaction) isEvent()           {}
+func (*Typing) isEvent()             {}
+func (*SeenMessages) isEvent()       {}
+func (*DeliveredMessages) isEvent()  {}
+func (*OldMessages) isEvent()        {}
+func (*OldReactions) isEvent()       {}
+func (*UploadAttachment) isEvent()   {}
+func (*SyncEvent) isEvent()          {}
+func (*StickersChanged) isEvent()    {}
+func (*ReadElsewhere) isEvent()      {}
+func (*MuteChanged) isEvent()        {}
+func (*UnreadMarkChanged) isEvent()  {}
+func (*PinnedChatsChanged) isEvent() {}
+func (*GroupEvent) isEvent()         {}
+func (*FriendEvent) isEvent()        {}

@@ -19,6 +19,9 @@ const (
 	FriendPinUnpin
 	FriendPinCreate
 	FriendUnknown
+	// FriendPinReorder and FriendPinForceSync are not in zca-js. For the second one, Data has no chat but maybe a list.
+	FriendPinReorder
+	FriendPinForceSync
 )
 
 var friendEventTypes = map[string]FriendEventType{
@@ -26,6 +29,7 @@ var friendEventTypes = map[string]FriendEventType{
 	"block_call": FriendBlockCall, "unblock_call": FriendUnblockCall, "req_v2": FriendRequest,
 	"reject": FriendRejectRequest, "undo_req": FriendUndoRequest, "seen_fr_req": FriendSeenRequest,
 	"pin_unpin": FriendPinUnpin, "pin_create": FriendPinCreate,
+	"pin_reorder": FriendPinReorder, "pin_force_sync": FriendPinForceSync,
 }
 
 // FriendEventData has the fields of the friend events that carry more than an id.
@@ -37,11 +41,13 @@ type FriendEventData struct {
 	Message string `json:"message"`
 
 	// Pinned messages in a chat with one person. FriendPinUnpin sets only the topic's id and type, in Topic.TopicID.
-	ActorID        ID           `json:"actorId"`
-	OldVersion     Int          `json:"oldVersion"`
-	Version        Int          `json:"version"`
-	ConversationID ID           `json:"conversationId"`
-	Topic          *FriendTopic `json:"topic"`
+	ActorID        ID  `json:"actorId"`
+	OldVersion     Int `json:"oldVersion"`
+	Version        Int `json:"version"`
+	ConversationID ID  `json:"conversationId"`
+	// ConversationIDs is set for FriendPinForceSync. Empty means all chats.
+	ConversationIDs []ID         `json:"conversationIds"`
+	Topic           *FriendTopic `json:"topic"`
 }
 
 // FriendTopic is something pinned in a chat with one person.
@@ -79,7 +85,7 @@ func NewFriendEvent(uid ID, act string, raw []byte) *FriendEvent {
 		e.ThreadID, e.IsSelf = e.Data.ToUID, e.Data.FromUID == uid
 	case FriendSeenRequest:
 		e.ThreadID, e.IsSelf = uid, true
-	case FriendPinCreate, FriendPinUnpin:
+	case FriendPinCreate, FriendPinUnpin, FriendPinReorder:
 		e.ThreadID, e.IsSelf = e.Data.ConversationID, e.Data.ActorID == uid
 	}
 	return e

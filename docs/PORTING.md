@@ -117,6 +117,11 @@ These are from Zalo Web itself, so there is no recording to compare with. Their 
 | `model.ReadElsewhere` | `clearUnreads` in the frames with messages and receipts. In the others they are about reactions |
 | `model.MuteChanged` | Event with `act_type` `mute` and `act` `set` or `unset` |
 | `model.UnreadMarkChanged` | Event with `act_type` `mark_unread` and `act` `add` or `remove`. What it says is in `content`, not in `data` |
+| `model.PinnedChatsChanged` | Event with `act_type` `pinned_convers` and `act` `update` |
+| `GetPinnedMessages` | `GET /api/board/pin/list`, and for one person `GET /api/friendboard/list` as in `GetFriendBoardList` |
+| `PinMessage` | `POST /api/board/topic/createv2` with type 2, `GET /api/friendboard/create` |
+| `UnpinMessage` | `GET /api/board/unpinv2`, `GET /api/friendboard/multi_unpin` |
+| `FriendPinReorder`, `FriendPinForceSync` | `pin_reorder` and `pin_force_sync` of the events with `act_type` `fr` |
 | `OldReactions.More`, `.LastActionID` | `more` and `lastActionId` of commands 610 and 611. zca-js calls the parameter of the request `lastMsgId`, but it is `lastActionId` |
 | `SyncMessagesOptions.Choose` | Zalo Web takes all chats |
 | Code 1 of a picture's upload | Counts as uploaded if there is a `photoId` |
