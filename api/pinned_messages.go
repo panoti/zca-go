@@ -2,7 +2,9 @@ package api
 
 import (
 	"context"
+	"errors"
 
+	"github.com/panoti/zca-go/errs"
 	"github.com/panoti/zca-go/model"
 )
 
@@ -11,6 +13,9 @@ const (
 	CodePinsChanged = 183
 	// CodeNotFriends is the error code when something needs the other person to be a friend.
 	CodeNotFriends = -20017
+
+	// codeUpToDate is the answer when the version named is the newest one.
+	codeUpToDate = 265
 
 	pinnedMessageColor model.Color = -16777216
 )
@@ -27,6 +32,14 @@ type PinnedMessages struct {
 
 // GetPinnedMessages returns what is pinned to the top of a chat, for everybody in it.
 func (c *Client) GetPinnedMessages(ctx context.Context, threadID model.ID, threadType model.ThreadType) (PinnedMessages, error) {
+	list, err := c.getPinnedMessages(ctx, threadID, threadType)
+	if refused, ok := errors.AsType[*errs.APIError](err); ok && refused.Code == codeUpToDate {
+		return PinnedMessages{}, nil // version 0 is up to date where nothing was ever pinned
+	}
+	return list, err
+}
+
+func (c *Client) getPinnedMessages(ctx context.Context, threadID model.ID, threadType model.ThreadType) (PinnedMessages, error) {
 	if threadType == model.ThreadGroup {
 		answer, err := invoke[struct {
 			Items        []model.GroupTopic `json:"items"`

@@ -51,6 +51,21 @@ func TestGetPinnedMessages(t *testing.T) {
 	}
 }
 
+func TestNothingEverPinned(t *testing.T) {
+	for _, kind := range []model.ThreadType{model.ThreadGroup, model.ThreadUser} {
+		client, sent := newRecordedClient(t)
+		sent.answer = func(sentRequest) string { return `{"error_code":265,"error_message":"Your data is up to date"}` }
+		if got, err := client.GetPinnedMessages(t.Context(), "999", kind); err != nil || len(got.Items) != 0 || got.Version != 0 {
+			t.Errorf("up to date: %+v, %v", got, err)
+		}
+		client, sent = newRecordedClient(t)
+		sent.answer = func(sentRequest) string { return `{"error_code":164,"error_message":"no"}` }
+		if _, err := client.GetPinnedMessages(t.Context(), "999", kind); err == nil {
+			t.Error("a refusal counts as no pins")
+		}
+	}
+}
+
 func checkRequest(t *testing.T, sent *recorder, method, address, params string) {
 	t.Helper()
 	if len(sent.requests) != 1 {

@@ -118,7 +118,7 @@ These are from Zalo Web itself, so there is no recording to compare with. Their 
 | `model.MuteChanged` | Event with `act_type` `mute` and `act` `set` or `unset` |
 | `model.UnreadMarkChanged` | Event with `act_type` `mark_unread` and `act` `add` or `remove`. What it says is in `content`, not in `data` |
 | `model.PinnedChatsChanged` | Event with `act_type` `pinned_convers` and `act` `update` |
-| `GetPinnedMessages` | `GET /api/board/pin/list`, and for one person `GET /api/friendboard/list` as in `GetFriendBoardList` |
+| `GetPinnedMessages` | `GET /api/board/pin/list`, and for one person `GET /api/friendboard/list` as in `GetFriendBoardList`. Error 265 means that nothing was ever pinned |
 | `PinMessage` | `POST /api/board/topic/createv2` with type 2, `GET /api/friendboard/create` |
 | `UnpinMessage` | `GET /api/board/unpinv2`, `GET /api/friendboard/multi_unpin` |
 | `FriendPinReorder`, `FriendPinForceSync` | `pin_reorder` and `pin_force_sync` of the events with `act_type` `fr` |
